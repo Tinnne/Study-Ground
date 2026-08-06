@@ -1,0 +1,1 @@
+Never read, modify, or output the contents of .env, .env.local, or any other configuration files containing private credentials.

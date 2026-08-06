@@ -1,0 +1,25 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-export
+        name: export-requirements
+        entry: bash -c "uv export --format requirements-txt > requirements.txt && git add requirements.txt"
+        language: system
+        pass_filenames: false
+        stages: [commit]
+
+# repos:
+#   - repo: https://github.com/astral-sh/ruff-pre-commit
+#     rev: v0.4.4
+#     hooks:
+#       - id: ruff
+#         args: [ --fix ]  # Auto-fixes simple Python mistakes
+#       - id: ruff-format # Auto-formats your code to look professional
+
+#   - repo: https://github.com/pre-commit/pre-commit-hooks
+#     rev: v4.6.0
+#     hooks:
+#       - id: check-yaml
+#       - id: end-of-file-fixer
+#       - id: trailing-whitespace
+#       - id: detect-private-key  # Prevents you from accidentally committing API keys!

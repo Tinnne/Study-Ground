@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Scientist Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">DS.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Austin Kane</h1>
+                <h2 class="hero-title">Data Science Student & Machine Learning Enthusiast</h2>
+                <p class="hero-description">
+                    Data Science student passionate about code, data, and design. I specialize in building
+                    predictive models, analyzing complex datasets, and turning data into actionable insights.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/Tinnne" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://id.linkedin.com/in/tinnne" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Medium"><i class="fab fa-medium-m"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="floating-card card-1">
+                        <i class="fas fa-brain"></i>
+                        <span>ML Models</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-database"></i>
+                        <span>Big Data</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Passionate about uncovering insights from data</h2>
+                <p class="section-subtitle">
+                    Data Science student at Bina Nusantara University with hands-on experience in data analytics, 
+                    human resources development, and design. Currently working as a Data Analytics intern at BCA Finance.
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Education</h3>
+                    <p>Bachelor of Science<br />Data Science - BINUS</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Experience</h3>
+                    <p>Data Analytics Intern<br />BCA Finance</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Leadership</h3>
+                    <p>HR Development Manager<br />BNCC</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Skills</h3>
+                    <p>Python, Pandas<br />Design & Documentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Skills & Tools</span>
+                <h2 class="section-title">Technologies I work with</h2>
+                <p class="section-subtitle">
+                    A comprehensive toolkit spanning the entire data science lifecycle.
+                </p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming</h3>
+                    <div class="skill-items">
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">R</span>
+                        <span class="skill-badge">SQL</span>
+                        <span class="skill-badge">Julia</span>
+                        <span class="skill-badge">Scala</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-robot"></i> ML & AI</h3>
+                    <div class="skill-items">
+                        <span class="skill-badge">TensorFlow</span>
+                        <span class="skill-badge">PyTorch</span>
+                        <span class="skill-badge">Scikit-learn</span>
+                        <span class="skill-badge">XGBoost</span>
+                        <span class="skill-badge">Hugging Face</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-chart-pie"></i> Data & Analytics</h3>
+                    <div class="skill-items">
+                        <span class="skill-badge">Pandas</span>
+                        <span class="skill-badge">NumPy</span>
+                        <span class="skill-badge">Spark</span>
+                        <span class="skill-badge">Tableau</span>
+                        <span class="skill-badge">Power BI</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-cloud"></i> MLOps & Cloud</h3>
+                    <div class="skill-items">
+                        <span class="skill-badge">Docker</span>
+                        <span class="skill-badge">Kubernetes</span>
+                        <span class="skill-badge">AWS</span>
+                        <span class="skill-badge">GCP</span>
+                        <span class="skill-badge">MLflow</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Featured Projects</span>
+                <h2 class="section-title">Recent work I'm proud of</h2>
+                <p class="section-subtitle">
+                    Real-world solutions built with data science and machine learning.
+                </p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Machine Learning</span>
+                        <h3>Diamond Price Recommendation</h3>
+                        <p>Estimating diamond fair value based on carat, cut, color, clarity, and dimensions using regression models.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Jupyter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tinnne/Diamond-Price-Recommendation" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Deep Learning</span>
+                        <h3>Disaster Image Classification</h3>
+                        <p>Classifying disaster-scene images (flood, fire, earthquake) using deep-learning visual models for rapid response.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>TensorFlow</span><span>CNN</span><span>Jupyter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tinnne/Disaster-Image-Classification" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Classification</span>
+                        <h3>Hotel Booking Status Prediction</h3>
+                        <p>Forecasting hotel booking outcomes (cancelled vs confirmed) through ML classification models.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>XGBoost</span><span>Pandas</span><span>Jupyter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tinnne/Hotel-Booking-Status-Prediction" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">NLP</span>
+                        <h3>Sentiment Analysis</h3>
+                        <p>Indonesian sentiment analysis on text data using custom text cleaning, TF-IDF features, and XGBoost/ANN models.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>XGBoost</span><span>TF-IDF</span><span>Jupyter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Tinnne/Keluhan-Istri-Sentiment-Analysis" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Experience</span>
+                <h2 class="section-title">My Journey</h2>
+                <p class="section-subtitle">
+                    Professional experience in data analytics, human resources development, and design.
+                </p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Feb 2026 — Present</span>
+                        <h3>Data Analytics and Development Intern</h3>
+                        <h4>BCA Finance · Indonesia</h4>
+                        <p>Working with Python and Pandas for data analysis and development projects. Gaining hands-on experience in financial data analytics and business intelligence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Oct 2024 — Sep 2025</span>
+                        <h3>Human Resources Development Manager</h3>
+                        <h4>Bina Nusantara Computer Club</h4>
+                        <p>Managed HRD operations for 100+ staff and 200+ activists, leading recruitment, training, and talent development. Led 4 HRD Staff and 14 HRD Activists in delivering 20+ internal events, including soft/hard skill training, motivation, and team bonding.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Jan 2023 — Jul 2025</span>
+                        <h3>Design & Documentation Division Staff</h3>
+                        <h4>BNCC TechnoScape & CSR Events</h4>
+                        <p>Designed multiple event designs/posters, banners, presentation materials, and social media content to support branding and promotion. Coordinated with other divisions and documented events through photography and video coverage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">Let's work together</h2>
+                <p class="section-subtitle">
+                    Have a project in mind or just want to chat about data? I'd love to hear from you.
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:contact@example.com">contact@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>Resume</h4>
+                            <a href="#">Download CV (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Your Name" required />
+                        <input type="email" name="email" placeholder="Your Email" required />
+                    </div>
+                    <input type="text" name="subject" placeholder="Subject" required />
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Austin Kane. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/Tinnne" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://id.linkedin.com/in/tinnne" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Medium"><i class="fab fa-medium-m"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

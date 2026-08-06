@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Management</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/powerbi-client/2.22.2/powerbi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h2>Dashboard Management BCAF</h2>
+        </div>
+        <div class="user-selector">
+            <label for="userDropdown"><strong>View as:</strong></label>
+            <select id="userDropdown">
+                <option value="">-- Select a User --</option>
+            </select>
+            <span id="statusBadge" class="status-badge">Select User</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="loader">Loading Report...</div>
+        <div id="reportContainer"></div>
+    </main>
+
+    <!-- Local Script -->
+    <script src="script.js"></script>
+</body>
+</html>

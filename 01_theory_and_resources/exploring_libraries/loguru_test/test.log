@@ -1,0 +1,1527 @@
+2026-06-25 15:40:45.999 | INFO     | __main__:run_scraper:17 - Starting OLX Scraper v1.0.0
+2026-06-25 15:40:45.999 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:40:45.999 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 10
+2026-06-25 15:40:46.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 11
+2026-06-25 15:40:46.000 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:40:46.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 12
+2026-06-25 15:40:46.000 | ERROR    | __main__:run_scraper:27 - An error has been caught in function 'run_scraper', process 'MainProcess' (23244), thread 'MainThread' (20860):
+Traceback (most recent call last):
+
+  File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 34, in <module>
+    run_scraper()
+    └ <function run_scraper at 0x000001700FF46020>
+
+> File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 27, in run_scraper
+    process_listing(i)
+    │               └ 13
+    └ <function process_listing at 0x000001700FF0EDE0>
+
+  File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 10, in process_listing
+    raise ValueError("Simulated OLX ANTI BOT")
+
+ValueError: Simulated OLX ANTI BOT
+2026-06-25 15:40:46.003 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:40:46.004 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 14
+2026-06-25 15:40:46.004 | SUCCESS  | __main__:<module>:35 - Scraping session completed!
+2026-06-25 15:43:44.763 | INFO     | __main__:run_scraper:17 - Starting OLX Scraper v1.0.0
+2026-06-25 15:43:44.763 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.764 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 10
+2026-06-25 15:43:44.764 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 11
+2026-06-25 15:43:44.764 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.764 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 12
+2026-06-25 15:43:44.764 | ERROR    | __main__:run_scraper:27 - An error has been caught in function 'run_scraper', process 'MainProcess' (29984), thread 'MainThread' (10980):
+Traceback (most recent call last):
+
+  File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 34, in <module>
+    run_scraper()
+    └ <function run_scraper at 0x000002619B2E5A80>
+
+> File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 27, in run_scraper
+    process_listing(i)
+    │               └ 13
+    └ <function process_listing at 0x000002619B2BA840>
+
+  File "C:\Users\Internship\Documents\Intern\Belajar\loguru\test.py", line 10, in process_listing
+    raise ValueError("Simulated OLX ANTI BOT")
+
+ValueError: Simulated OLX ANTI BOT
+2026-06-25 15:43:44.766 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.766 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 14
+2026-06-25 15:43:44.766 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 15
+2026-06-25 15:43:44.766 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.766 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 16
+2026-06-25 15:43:44.766 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 17
+2026-06-25 15:43:44.766 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.767 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 18
+2026-06-25 15:43:44.767 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 19
+2026-06-25 15:43:44.767 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.767 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 20
+2026-06-25 15:43:44.767 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 21
+2026-06-25 15:43:44.767 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.768 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 22
+2026-06-25 15:43:44.768 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 23
+2026-06-25 15:43:44.768 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.768 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 24
+2026-06-25 15:43:44.768 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 25
+2026-06-25 15:43:44.769 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.769 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 26
+2026-06-25 15:43:44.769 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 27
+2026-06-25 15:43:44.770 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.770 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 28
+2026-06-25 15:43:44.771 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 29
+2026-06-25 15:43:44.771 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.771 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 30
+2026-06-25 15:43:44.771 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 31
+2026-06-25 15:43:44.771 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.771 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 32
+2026-06-25 15:43:44.771 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 33
+2026-06-25 15:43:44.771 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.773 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 34
+2026-06-25 15:43:44.773 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 35
+2026-06-25 15:43:44.773 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.773 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 36
+2026-06-25 15:43:44.773 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 37
+2026-06-25 15:43:44.774 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.774 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 38
+2026-06-25 15:43:44.774 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 39
+2026-06-25 15:43:44.775 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.775 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 40
+2026-06-25 15:43:44.775 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 41
+2026-06-25 15:43:44.776 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.776 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 42
+2026-06-25 15:43:44.777 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 43
+2026-06-25 15:43:44.777 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.777 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 44
+2026-06-25 15:43:44.777 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 45
+2026-06-25 15:43:44.778 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.778 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 46
+2026-06-25 15:43:44.778 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 47
+2026-06-25 15:43:44.778 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.778 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 48
+2026-06-25 15:43:44.779 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 49
+2026-06-25 15:43:44.779 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.779 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 50
+2026-06-25 15:43:44.779 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 51
+2026-06-25 15:43:44.779 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.780 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 52
+2026-06-25 15:43:44.780 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 53
+2026-06-25 15:43:44.780 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.780 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 54
+2026-06-25 15:43:44.780 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 55
+2026-06-25 15:43:44.781 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.781 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 56
+2026-06-25 15:43:44.781 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 57
+2026-06-25 15:43:44.781 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.781 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 58
+2026-06-25 15:43:44.782 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 59
+2026-06-25 15:43:44.784 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.784 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 60
+2026-06-25 15:43:44.785 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 61
+2026-06-25 15:43:44.785 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.785 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 62
+2026-06-25 15:43:44.786 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 63
+2026-06-25 15:43:44.786 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.786 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 64
+2026-06-25 15:43:44.787 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 65
+2026-06-25 15:43:44.787 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.787 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 66
+2026-06-25 15:43:44.787 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 67
+2026-06-25 15:43:44.788 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.788 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 68
+2026-06-25 15:43:44.788 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 69
+2026-06-25 15:43:44.788 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.788 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 70
+2026-06-25 15:43:44.789 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 71
+2026-06-25 15:43:44.789 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.789 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 72
+2026-06-25 15:43:44.789 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 73
+2026-06-25 15:43:44.789 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.790 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 74
+2026-06-25 15:43:44.790 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 75
+2026-06-25 15:43:44.790 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.791 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 76
+2026-06-25 15:43:44.791 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 77
+2026-06-25 15:43:44.791 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.791 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 78
+2026-06-25 15:43:44.791 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 79
+2026-06-25 15:43:44.791 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.791 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 80
+2026-06-25 15:43:44.792 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 81
+2026-06-25 15:43:44.792 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.792 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 82
+2026-06-25 15:43:44.793 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 83
+2026-06-25 15:43:44.793 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.793 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 84
+2026-06-25 15:43:44.793 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 85
+2026-06-25 15:43:44.794 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.794 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 86
+2026-06-25 15:43:44.794 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 87
+2026-06-25 15:43:44.794 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.794 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 88
+2026-06-25 15:43:44.795 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 89
+2026-06-25 15:43:44.795 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.795 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 90
+2026-06-25 15:43:44.795 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 91
+2026-06-25 15:43:44.795 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 92
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 93
+2026-06-25 15:43:44.796 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 94
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 95
+2026-06-25 15:43:44.796 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 96
+2026-06-25 15:43:44.796 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 97
+2026-06-25 15:43:44.796 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 98
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 99
+2026-06-25 15:43:44.798 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 100
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 101
+2026-06-25 15:43:44.798 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 102
+2026-06-25 15:43:44.798 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 103
+2026-06-25 15:43:44.799 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 104
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 105
+2026-06-25 15:43:44.799 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 106
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 107
+2026-06-25 15:43:44.799 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 108
+2026-06-25 15:43:44.799 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 109
+2026-06-25 15:43:44.801 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.801 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 110
+2026-06-25 15:43:44.801 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 111
+2026-06-25 15:43:44.801 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.802 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 112
+2026-06-25 15:43:44.802 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 113
+2026-06-25 15:43:44.802 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.802 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 114
+2026-06-25 15:43:44.802 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 115
+2026-06-25 15:43:44.803 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.803 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 116
+2026-06-25 15:43:44.803 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 117
+2026-06-25 15:43:44.803 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.803 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 118
+2026-06-25 15:43:44.803 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 119
+2026-06-25 15:43:44.804 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.804 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 120
+2026-06-25 15:43:44.805 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 121
+2026-06-25 15:43:44.805 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.805 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 122
+2026-06-25 15:43:44.805 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 123
+2026-06-25 15:43:44.805 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.806 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 124
+2026-06-25 15:43:44.806 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 125
+2026-06-25 15:43:44.806 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.806 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 126
+2026-06-25 15:43:44.806 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 127
+2026-06-25 15:43:44.806 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.806 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 128
+2026-06-25 15:43:44.807 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 129
+2026-06-25 15:43:44.807 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.807 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 130
+2026-06-25 15:43:44.807 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 131
+2026-06-25 15:43:44.807 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.807 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 132
+2026-06-25 15:43:44.808 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 133
+2026-06-25 15:43:44.808 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.808 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 134
+2026-06-25 15:43:44.808 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 135
+2026-06-25 15:43:44.808 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.809 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 136
+2026-06-25 15:43:44.809 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 137
+2026-06-25 15:43:44.809 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.809 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 138
+2026-06-25 15:43:44.809 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 139
+2026-06-25 15:43:44.809 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.809 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 140
+2026-06-25 15:43:44.811 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 141
+2026-06-25 15:43:44.811 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.811 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 142
+2026-06-25 15:43:44.812 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 143
+2026-06-25 15:43:44.812 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.812 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 144
+2026-06-25 15:43:44.812 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 145
+2026-06-25 15:43:44.812 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.812 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 146
+2026-06-25 15:43:44.813 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 147
+2026-06-25 15:43:44.813 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.813 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 148
+2026-06-25 15:43:44.813 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 149
+2026-06-25 15:43:44.813 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.813 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 150
+2026-06-25 15:43:44.814 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 151
+2026-06-25 15:43:44.814 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.814 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 152
+2026-06-25 15:43:44.814 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 153
+2026-06-25 15:43:44.814 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.814 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 154
+2026-06-25 15:43:44.814 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 155
+2026-06-25 15:43:44.815 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.815 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 156
+2026-06-25 15:43:44.815 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 157
+2026-06-25 15:43:44.815 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.815 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 158
+2026-06-25 15:43:44.815 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 159
+2026-06-25 15:43:44.816 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.816 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 160
+2026-06-25 15:43:44.816 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 161
+2026-06-25 15:43:44.817 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.817 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 162
+2026-06-25 15:43:44.817 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 163
+2026-06-25 15:43:44.817 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.817 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 164
+2026-06-25 15:43:44.817 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 165
+2026-06-25 15:43:44.818 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.818 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 166
+2026-06-25 15:43:44.818 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 167
+2026-06-25 15:43:44.818 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.818 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 168
+2026-06-25 15:43:44.818 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 169
+2026-06-25 15:43:44.819 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.819 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 170
+2026-06-25 15:43:44.819 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 171
+2026-06-25 15:43:44.819 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.819 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 172
+2026-06-25 15:43:44.819 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 173
+2026-06-25 15:43:44.820 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 174
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 175
+2026-06-25 15:43:44.820 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 176
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 177
+2026-06-25 15:43:44.820 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 178
+2026-06-25 15:43:44.820 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 179
+2026-06-25 15:43:44.821 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 180
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 181
+2026-06-25 15:43:44.821 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 182
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 183
+2026-06-25 15:43:44.821 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 184
+2026-06-25 15:43:44.821 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 185
+2026-06-25 15:43:44.823 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.823 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 186
+2026-06-25 15:43:44.823 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 187
+2026-06-25 15:43:44.823 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.823 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 188
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 189
+2026-06-25 15:43:44.824 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 190
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 191
+2026-06-25 15:43:44.824 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 192
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 193
+2026-06-25 15:43:44.824 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.824 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 194
+2026-06-25 15:43:44.825 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 195
+2026-06-25 15:43:44.825 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.825 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 196
+2026-06-25 15:43:44.825 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 197
+2026-06-25 15:43:44.826 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.826 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 198
+2026-06-25 15:43:44.826 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 199
+2026-06-25 15:43:44.827 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.827 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 200
+2026-06-25 15:43:44.827 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 201
+2026-06-25 15:43:44.828 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.828 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 202
+2026-06-25 15:43:44.828 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 203
+2026-06-25 15:43:44.828 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.828 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 204
+2026-06-25 15:43:44.828 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 205
+2026-06-25 15:43:44.828 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.829 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 206
+2026-06-25 15:43:44.829 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 207
+2026-06-25 15:43:44.829 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.829 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 208
+2026-06-25 15:43:44.829 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 209
+2026-06-25 15:43:44.829 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.829 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 210
+2026-06-25 15:43:44.830 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 211
+2026-06-25 15:43:44.830 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.830 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 212
+2026-06-25 15:43:44.830 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 213
+2026-06-25 15:43:44.830 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.831 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 214
+2026-06-25 15:43:44.831 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 215
+2026-06-25 15:43:44.831 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.831 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 216
+2026-06-25 15:43:44.831 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 217
+2026-06-25 15:43:44.833 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.833 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 218
+2026-06-25 15:43:44.833 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 219
+2026-06-25 15:43:44.833 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.834 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 220
+2026-06-25 15:43:44.834 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 221
+2026-06-25 15:43:44.834 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.834 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 222
+2026-06-25 15:43:44.834 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 223
+2026-06-25 15:43:44.835 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.835 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 224
+2026-06-25 15:43:44.835 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 225
+2026-06-25 15:43:44.835 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.835 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 226
+2026-06-25 15:43:44.836 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 227
+2026-06-25 15:43:44.836 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.836 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 228
+2026-06-25 15:43:44.836 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 229
+2026-06-25 15:43:44.836 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.836 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 230
+2026-06-25 15:43:44.837 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 231
+2026-06-25 15:43:44.837 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.837 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 232
+2026-06-25 15:43:44.837 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 233
+2026-06-25 15:43:44.837 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.837 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 234
+2026-06-25 15:43:44.838 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 235
+2026-06-25 15:43:44.838 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.838 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 236
+2026-06-25 15:43:44.838 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 237
+2026-06-25 15:43:44.838 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.839 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 238
+2026-06-25 15:43:44.839 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 239
+2026-06-25 15:43:44.839 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.839 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 240
+2026-06-25 15:43:44.839 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 241
+2026-06-25 15:43:44.840 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.840 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 242
+2026-06-25 15:43:44.840 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 243
+2026-06-25 15:43:44.840 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.840 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 244
+2026-06-25 15:43:44.840 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 245
+2026-06-25 15:43:44.841 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.841 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 246
+2026-06-25 15:43:44.841 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 247
+2026-06-25 15:43:44.841 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.841 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 248
+2026-06-25 15:43:44.842 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 249
+2026-06-25 15:43:44.842 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.842 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 250
+2026-06-25 15:43:44.842 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 251
+2026-06-25 15:43:44.843 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.843 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 252
+2026-06-25 15:43:44.843 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 253
+2026-06-25 15:43:44.844 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.844 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 254
+2026-06-25 15:43:44.844 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 255
+2026-06-25 15:43:44.844 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 256
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 257
+2026-06-25 15:43:44.845 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 258
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 259
+2026-06-25 15:43:44.845 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 260
+2026-06-25 15:43:44.845 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 261
+2026-06-25 15:43:44.845 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 262
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 263
+2026-06-25 15:43:44.847 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 264
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 265
+2026-06-25 15:43:44.847 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 266
+2026-06-25 15:43:44.847 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 267
+2026-06-25 15:43:44.847 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.848 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 268
+2026-06-25 15:43:44.848 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 269
+2026-06-25 15:43:44.848 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.849 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 270
+2026-06-25 15:43:44.849 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 271
+2026-06-25 15:43:44.849 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.849 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 272
+2026-06-25 15:43:44.849 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 273
+2026-06-25 15:43:44.850 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 274
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 275
+2026-06-25 15:43:44.850 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 276
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 277
+2026-06-25 15:43:44.850 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 278
+2026-06-25 15:43:44.850 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 279
+2026-06-25 15:43:44.852 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.852 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 280
+2026-06-25 15:43:44.852 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 281
+2026-06-25 15:43:44.852 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.852 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 282
+2026-06-25 15:43:44.853 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 283
+2026-06-25 15:43:44.853 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.853 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 284
+2026-06-25 15:43:44.853 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 285
+2026-06-25 15:43:44.853 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.853 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 286
+2026-06-25 15:43:44.854 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 287
+2026-06-25 15:43:44.854 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.854 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 288
+2026-06-25 15:43:44.854 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 289
+2026-06-25 15:43:44.854 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.854 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 290
+2026-06-25 15:43:44.855 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 291
+2026-06-25 15:43:44.855 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.855 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 292
+2026-06-25 15:43:44.855 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 293
+2026-06-25 15:43:44.855 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.855 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 294
+2026-06-25 15:43:44.855 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 295
+2026-06-25 15:43:44.856 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.856 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 296
+2026-06-25 15:43:44.856 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 297
+2026-06-25 15:43:44.856 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.856 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 298
+2026-06-25 15:43:44.856 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 299
+2026-06-25 15:43:44.856 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.857 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 300
+2026-06-25 15:43:44.857 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 301
+2026-06-25 15:43:44.857 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.857 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 302
+2026-06-25 15:43:44.857 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 303
+2026-06-25 15:43:44.857 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.858 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 304
+2026-06-25 15:43:44.858 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 305
+2026-06-25 15:43:44.858 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.858 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 306
+2026-06-25 15:43:44.858 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 307
+2026-06-25 15:43:44.858 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.859 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 308
+2026-06-25 15:43:44.859 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 309
+2026-06-25 15:43:44.859 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.859 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 310
+2026-06-25 15:43:44.859 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 311
+2026-06-25 15:43:44.860 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.860 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 312
+2026-06-25 15:43:44.860 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 313
+2026-06-25 15:43:44.860 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.860 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 314
+2026-06-25 15:43:44.861 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 315
+2026-06-25 15:43:44.861 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.861 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 316
+2026-06-25 15:43:44.861 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 317
+2026-06-25 15:43:44.861 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.862 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 318
+2026-06-25 15:43:44.862 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 319
+2026-06-25 15:43:44.862 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.862 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 320
+2026-06-25 15:43:44.862 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 321
+2026-06-25 15:43:44.862 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.862 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 322
+2026-06-25 15:43:44.863 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 323
+2026-06-25 15:43:44.863 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.863 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 324
+2026-06-25 15:43:44.863 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 325
+2026-06-25 15:43:44.863 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 326
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 327
+2026-06-25 15:43:44.864 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 328
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 329
+2026-06-25 15:43:44.864 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 330
+2026-06-25 15:43:44.864 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 331
+2026-06-25 15:43:44.866 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.866 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 332
+2026-06-25 15:43:44.866 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 333
+2026-06-25 15:43:44.866 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.866 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 334
+2026-06-25 15:43:44.866 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 335
+2026-06-25 15:43:44.867 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.867 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 336
+2026-06-25 15:43:44.867 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 337
+2026-06-25 15:43:44.867 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.867 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 338
+2026-06-25 15:43:44.868 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 339
+2026-06-25 15:43:44.868 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.868 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 340
+2026-06-25 15:43:44.868 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 341
+2026-06-25 15:43:44.868 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 342
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 343
+2026-06-25 15:43:44.869 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 344
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 345
+2026-06-25 15:43:44.869 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 346
+2026-06-25 15:43:44.869 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 347
+2026-06-25 15:43:44.870 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.870 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 348
+2026-06-25 15:43:44.870 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 349
+2026-06-25 15:43:44.870 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.870 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 350
+2026-06-25 15:43:44.870 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 351
+2026-06-25 15:43:44.871 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.871 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 352
+2026-06-25 15:43:44.871 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 353
+2026-06-25 15:43:44.871 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.871 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 354
+2026-06-25 15:43:44.871 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 355
+2026-06-25 15:43:44.872 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.872 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 356
+2026-06-25 15:43:44.872 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 357
+2026-06-25 15:43:44.872 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.872 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 358
+2026-06-25 15:43:44.872 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 359
+2026-06-25 15:43:44.872 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.873 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 360
+2026-06-25 15:43:44.873 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 361
+2026-06-25 15:43:44.873 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.873 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 362
+2026-06-25 15:43:44.874 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 363
+2026-06-25 15:43:44.874 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.874 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 364
+2026-06-25 15:43:44.874 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 365
+2026-06-25 15:43:44.874 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.874 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 366
+2026-06-25 15:43:44.874 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 367
+2026-06-25 15:43:44.875 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.875 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 368
+2026-06-25 15:43:44.875 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 369
+2026-06-25 15:43:44.875 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.875 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 370
+2026-06-25 15:43:44.875 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 371
+2026-06-25 15:43:44.876 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.876 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 372
+2026-06-25 15:43:44.876 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 373
+2026-06-25 15:43:44.876 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.876 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 374
+2026-06-25 15:43:44.877 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 375
+2026-06-25 15:43:44.877 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.877 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 376
+2026-06-25 15:43:44.878 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 377
+2026-06-25 15:43:44.878 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.878 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 378
+2026-06-25 15:43:44.878 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 379
+2026-06-25 15:43:44.878 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.879 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 380
+2026-06-25 15:43:44.879 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 381
+2026-06-25 15:43:44.879 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.879 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 382
+2026-06-25 15:43:44.879 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 383
+2026-06-25 15:43:44.880 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.880 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 384
+2026-06-25 15:43:44.880 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 385
+2026-06-25 15:43:44.880 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.880 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 386
+2026-06-25 15:43:44.880 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 387
+2026-06-25 15:43:44.881 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 388
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 389
+2026-06-25 15:43:44.881 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 390
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 391
+2026-06-25 15:43:44.881 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 392
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 393
+2026-06-25 15:43:44.881 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.881 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 394
+2026-06-25 15:43:44.882 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 395
+2026-06-25 15:43:44.882 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.882 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 396
+2026-06-25 15:43:44.882 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 397
+2026-06-25 15:43:44.882 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 398
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 399
+2026-06-25 15:43:44.883 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 400
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 401
+2026-06-25 15:43:44.883 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 402
+2026-06-25 15:43:44.883 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 403
+2026-06-25 15:43:44.883 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.885 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 404
+2026-06-25 15:43:44.885 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 405
+2026-06-25 15:43:44.885 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.885 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 406
+2026-06-25 15:43:44.885 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 407
+2026-06-25 15:43:44.885 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.886 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 408
+2026-06-25 15:43:44.886 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 409
+2026-06-25 15:43:44.886 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.886 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 410
+2026-06-25 15:43:44.886 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 411
+2026-06-25 15:43:44.886 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.887 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 412
+2026-06-25 15:43:44.887 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 413
+2026-06-25 15:43:44.887 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.887 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 414
+2026-06-25 15:43:44.887 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 415
+2026-06-25 15:43:44.887 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.888 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 416
+2026-06-25 15:43:44.888 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 417
+2026-06-25 15:43:44.888 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.888 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 418
+2026-06-25 15:43:44.888 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 419
+2026-06-25 15:43:44.888 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.889 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 420
+2026-06-25 15:43:44.889 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 421
+2026-06-25 15:43:44.889 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.889 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 422
+2026-06-25 15:43:44.889 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 423
+2026-06-25 15:43:44.889 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.889 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 424
+2026-06-25 15:43:44.890 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 425
+2026-06-25 15:43:44.890 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.890 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 426
+2026-06-25 15:43:44.890 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 427
+2026-06-25 15:43:44.890 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.890 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 428
+2026-06-25 15:43:44.890 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 429
+2026-06-25 15:43:44.891 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 430
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 431
+2026-06-25 15:43:44.891 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 432
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 433
+2026-06-25 15:43:44.891 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 434
+2026-06-25 15:43:44.891 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 435
+2026-06-25 15:43:44.891 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.892 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 436
+2026-06-25 15:43:44.892 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 437
+2026-06-25 15:43:44.892 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.892 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 438
+2026-06-25 15:43:44.893 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 439
+2026-06-25 15:43:44.893 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.893 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 440
+2026-06-25 15:43:44.894 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 441
+2026-06-25 15:43:44.894 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.894 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 442
+2026-06-25 15:43:44.894 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 443
+2026-06-25 15:43:44.894 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.895 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 444
+2026-06-25 15:43:44.895 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 445
+2026-06-25 15:43:44.895 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.895 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 446
+2026-06-25 15:43:44.895 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 447
+2026-06-25 15:43:44.895 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.896 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 448
+2026-06-25 15:43:44.896 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 449
+2026-06-25 15:43:44.896 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.896 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 450
+2026-06-25 15:43:44.896 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 451
+2026-06-25 15:43:44.897 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.897 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 452
+2026-06-25 15:43:44.897 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 453
+2026-06-25 15:43:44.897 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.897 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 454
+2026-06-25 15:43:44.897 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 455
+2026-06-25 15:43:44.897 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.897 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 456
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 457
+2026-06-25 15:43:44.899 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 458
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 459
+2026-06-25 15:43:44.899 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 460
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 461
+2026-06-25 15:43:44.899 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 462
+2026-06-25 15:43:44.899 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 463
+2026-06-25 15:43:44.900 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.900 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 464
+2026-06-25 15:43:44.900 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 465
+2026-06-25 15:43:44.900 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.900 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 466
+2026-06-25 15:43:44.900 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 467
+2026-06-25 15:43:44.900 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.901 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 468
+2026-06-25 15:43:44.901 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 469
+2026-06-25 15:43:44.901 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.901 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 470
+2026-06-25 15:43:44.901 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 471
+2026-06-25 15:43:44.901 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.902 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 472
+2026-06-25 15:43:44.902 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 473
+2026-06-25 15:43:44.902 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.902 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 474
+2026-06-25 15:43:44.902 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 475
+2026-06-25 15:43:44.902 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 476
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 477
+2026-06-25 15:43:44.903 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 478
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 479
+2026-06-25 15:43:44.903 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 480
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 481
+2026-06-25 15:43:44.903 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.903 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 482
+2026-06-25 15:43:44.905 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 483
+2026-06-25 15:43:44.905 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.905 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 484
+2026-06-25 15:43:44.905 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 485
+2026-06-25 15:43:44.905 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.905 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 486
+2026-06-25 15:43:44.906 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 487
+2026-06-25 15:43:44.906 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.906 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 488
+2026-06-25 15:43:44.906 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 489
+2026-06-25 15:43:44.906 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.906 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 490
+2026-06-25 15:43:44.906 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 491
+2026-06-25 15:43:44.907 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.907 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 492
+2026-06-25 15:43:44.907 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 493
+2026-06-25 15:43:44.907 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.907 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 494
+2026-06-25 15:43:44.907 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 495
+2026-06-25 15:43:44.908 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.908 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 496
+2026-06-25 15:43:44.908 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 497
+2026-06-25 15:43:44.908 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.908 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 498
+2026-06-25 15:43:44.908 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 499
+2026-06-25 15:43:44.908 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.909 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 500
+2026-06-25 15:43:44.909 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 501
+2026-06-25 15:43:44.909 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.909 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 502
+2026-06-25 15:43:44.909 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 503
+2026-06-25 15:43:44.910 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.910 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 504
+2026-06-25 15:43:44.911 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 505
+2026-06-25 15:43:44.911 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.911 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 506
+2026-06-25 15:43:44.911 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 507
+2026-06-25 15:43:44.911 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.913 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 508
+2026-06-25 15:43:44.913 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 509
+2026-06-25 15:43:44.913 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.913 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 510
+2026-06-25 15:43:44.914 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 511
+2026-06-25 15:43:44.914 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.914 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 512
+2026-06-25 15:43:44.914 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 513
+2026-06-25 15:43:44.914 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.915 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 514
+2026-06-25 15:43:44.915 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 515
+2026-06-25 15:43:44.915 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.915 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 516
+2026-06-25 15:43:44.915 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 517
+2026-06-25 15:43:44.916 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.916 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 518
+2026-06-25 15:43:44.916 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 519
+2026-06-25 15:43:44.916 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.916 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 520
+2026-06-25 15:43:44.916 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 521
+2026-06-25 15:43:44.916 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.917 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 522
+2026-06-25 15:43:44.917 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 523
+2026-06-25 15:43:44.917 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.917 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 524
+2026-06-25 15:43:44.917 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 525
+2026-06-25 15:43:44.917 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.918 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 526
+2026-06-25 15:43:44.918 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 527
+2026-06-25 15:43:44.918 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.918 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 528
+2026-06-25 15:43:44.918 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 529
+2026-06-25 15:43:44.918 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.919 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 530
+2026-06-25 15:43:44.919 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 531
+2026-06-25 15:43:44.919 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.919 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 532
+2026-06-25 15:43:44.919 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 533
+2026-06-25 15:43:44.919 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.919 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 534
+2026-06-25 15:43:44.920 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 535
+2026-06-25 15:43:44.920 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.920 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 536
+2026-06-25 15:43:44.920 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 537
+2026-06-25 15:43:44.920 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.920 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 538
+2026-06-25 15:43:44.920 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 539
+2026-06-25 15:43:44.921 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.921 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 540
+2026-06-25 15:43:44.921 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 541
+2026-06-25 15:43:44.921 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.921 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 542
+2026-06-25 15:43:44.921 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 543
+2026-06-25 15:43:44.921 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.922 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 544
+2026-06-25 15:43:44.922 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 545
+2026-06-25 15:43:44.922 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.922 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 546
+2026-06-25 15:43:44.922 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 547
+2026-06-25 15:43:44.922 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 548
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 549
+2026-06-25 15:43:44.923 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 550
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 551
+2026-06-25 15:43:44.923 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 552
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 553
+2026-06-25 15:43:44.923 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.923 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 554
+2026-06-25 15:43:44.924 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 555
+2026-06-25 15:43:44.924 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.924 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 556
+2026-06-25 15:43:44.924 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 557
+2026-06-25 15:43:44.924 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.924 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 558
+2026-06-25 15:43:44.924 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 559
+2026-06-25 15:43:44.925 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.925 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 560
+2026-06-25 15:43:44.925 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 561
+2026-06-25 15:43:44.925 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.925 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 562
+2026-06-25 15:43:44.926 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 563
+2026-06-25 15:43:44.926 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.926 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 564
+2026-06-25 15:43:44.927 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 565
+2026-06-25 15:43:44.927 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.927 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 566
+2026-06-25 15:43:44.928 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 567
+2026-06-25 15:43:44.928 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.928 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 568
+2026-06-25 15:43:44.928 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 569
+2026-06-25 15:43:44.928 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.929 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 570
+2026-06-25 15:43:44.929 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 571
+2026-06-25 15:43:44.929 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.929 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 572
+2026-06-25 15:43:44.929 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 573
+2026-06-25 15:43:44.929 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.930 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 574
+2026-06-25 15:43:44.930 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 575
+2026-06-25 15:43:44.930 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.930 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 576
+2026-06-25 15:43:44.930 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 577
+2026-06-25 15:43:44.930 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 578
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 579
+2026-06-25 15:43:44.931 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 580
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 581
+2026-06-25 15:43:44.931 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 582
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 583
+2026-06-25 15:43:44.931 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.931 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 584
+2026-06-25 15:43:44.933 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 585
+2026-06-25 15:43:44.933 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.933 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 586
+2026-06-25 15:43:44.933 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 587
+2026-06-25 15:43:44.933 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.933 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 588
+2026-06-25 15:43:44.934 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 589
+2026-06-25 15:43:44.934 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.934 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 590
+2026-06-25 15:43:44.934 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 591
+2026-06-25 15:43:44.934 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.934 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 592
+2026-06-25 15:43:44.935 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 593
+2026-06-25 15:43:44.935 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.935 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 594
+2026-06-25 15:43:44.935 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 595
+2026-06-25 15:43:44.935 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.935 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 596
+2026-06-25 15:43:44.935 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 597
+2026-06-25 15:43:44.936 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.936 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 598
+2026-06-25 15:43:44.936 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 599
+2026-06-25 15:43:44.936 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.936 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 600
+2026-06-25 15:43:44.936 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 601
+2026-06-25 15:43:44.936 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.937 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 602
+2026-06-25 15:43:44.937 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 603
+2026-06-25 15:43:44.937 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.937 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 604
+2026-06-25 15:43:44.937 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 605
+2026-06-25 15:43:44.937 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.938 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 606
+2026-06-25 15:43:44.938 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 607
+2026-06-25 15:43:44.938 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.938 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 608
+2026-06-25 15:43:44.938 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 609
+2026-06-25 15:43:44.938 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.938 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 610
+2026-06-25 15:43:44.939 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 611
+2026-06-25 15:43:44.939 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.939 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 612
+2026-06-25 15:43:44.939 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 613
+2026-06-25 15:43:44.939 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.939 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 614
+2026-06-25 15:43:44.939 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 615
+2026-06-25 15:43:44.940 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.940 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 616
+2026-06-25 15:43:44.940 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 617
+2026-06-25 15:43:44.940 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.940 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 618
+2026-06-25 15:43:44.940 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 619
+2026-06-25 15:43:44.941 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.941 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 620
+2026-06-25 15:43:44.941 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 621
+2026-06-25 15:43:44.941 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.941 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 622
+2026-06-25 15:43:44.941 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 623
+2026-06-25 15:43:44.941 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.941 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 624
+2026-06-25 15:43:44.942 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 625
+2026-06-25 15:43:44.942 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.942 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 626
+2026-06-25 15:43:44.942 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 627
+2026-06-25 15:43:44.942 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.942 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 628
+2026-06-25 15:43:44.942 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 629
+2026-06-25 15:43:44.943 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.943 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 630
+2026-06-25 15:43:44.943 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 631
+2026-06-25 15:43:44.943 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.944 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 632
+2026-06-25 15:43:44.944 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 633
+2026-06-25 15:43:44.944 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.944 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 634
+2026-06-25 15:43:44.944 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 635
+2026-06-25 15:43:44.945 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.945 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 636
+2026-06-25 15:43:44.945 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 637
+2026-06-25 15:43:44.945 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.945 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 638
+2026-06-25 15:43:44.947 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 639
+2026-06-25 15:43:44.947 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.947 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 640
+2026-06-25 15:43:44.947 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 641
+2026-06-25 15:43:44.947 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.948 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 642
+2026-06-25 15:43:44.948 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 643
+2026-06-25 15:43:44.948 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.948 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 644
+2026-06-25 15:43:44.948 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 645
+2026-06-25 15:43:44.948 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 646
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 647
+2026-06-25 15:43:44.949 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 648
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 649
+2026-06-25 15:43:44.949 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 650
+2026-06-25 15:43:44.949 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 651
+2026-06-25 15:43:44.950 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.950 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 652
+2026-06-25 15:43:44.950 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 653
+2026-06-25 15:43:44.950 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.950 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 654
+2026-06-25 15:43:44.950 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 655
+2026-06-25 15:43:44.950 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 656
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 657
+2026-06-25 15:43:44.951 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 658
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 659
+2026-06-25 15:43:44.951 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 660
+2026-06-25 15:43:44.951 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 661
+2026-06-25 15:43:44.952 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.952 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 662
+2026-06-25 15:43:44.952 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 663
+2026-06-25 15:43:44.952 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.952 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 664
+2026-06-25 15:43:44.952 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 665
+2026-06-25 15:43:44.952 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.952 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 666
+2026-06-25 15:43:44.953 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 667
+2026-06-25 15:43:44.953 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.953 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 668
+2026-06-25 15:43:44.953 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 669
+2026-06-25 15:43:44.953 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.954 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 670
+2026-06-25 15:43:44.954 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 671
+2026-06-25 15:43:44.954 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.954 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 672
+2026-06-25 15:43:44.954 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 673
+2026-06-25 15:43:44.955 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.955 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 674
+2026-06-25 15:43:44.955 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 675
+2026-06-25 15:43:44.955 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.955 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 676
+2026-06-25 15:43:44.955 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 677
+2026-06-25 15:43:44.955 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.956 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 678
+2026-06-25 15:43:44.956 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 679
+2026-06-25 15:43:44.956 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.956 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 680
+2026-06-25 15:43:44.956 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 681
+2026-06-25 15:43:44.957 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.957 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 682
+2026-06-25 15:43:44.957 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 683
+2026-06-25 15:43:44.957 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.957 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 684
+2026-06-25 15:43:44.957 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 685
+2026-06-25 15:43:44.958 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.958 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 686
+2026-06-25 15:43:44.958 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 687
+2026-06-25 15:43:44.958 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.959 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 688
+2026-06-25 15:43:44.959 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 689
+2026-06-25 15:43:44.960 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.960 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 690
+2026-06-25 15:43:44.960 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 691
+2026-06-25 15:43:44.961 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.961 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 692
+2026-06-25 15:43:44.961 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 693
+2026-06-25 15:43:44.961 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.962 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 694
+2026-06-25 15:43:44.962 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 695
+2026-06-25 15:43:44.962 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.962 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 696
+2026-06-25 15:43:44.963 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 697
+2026-06-25 15:43:44.963 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.963 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 698
+2026-06-25 15:43:44.963 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 699
+2026-06-25 15:43:44.963 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.963 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 700
+2026-06-25 15:43:44.963 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 701
+2026-06-25 15:43:44.963 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.965 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 702
+2026-06-25 15:43:44.965 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 703
+2026-06-25 15:43:44.965 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.965 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 704
+2026-06-25 15:43:44.965 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 705
+2026-06-25 15:43:44.965 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.966 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 706
+2026-06-25 15:43:44.966 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 707
+2026-06-25 15:43:44.966 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.966 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 708
+2026-06-25 15:43:44.966 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 709
+2026-06-25 15:43:44.967 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.967 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 710
+2026-06-25 15:43:44.967 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 711
+2026-06-25 15:43:44.967 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.967 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 712
+2026-06-25 15:43:44.968 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 713
+2026-06-25 15:43:44.968 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.968 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 714
+2026-06-25 15:43:44.968 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 715
+2026-06-25 15:43:44.968 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.968 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 716
+2026-06-25 15:43:44.969 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 717
+2026-06-25 15:43:44.969 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.969 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 718
+2026-06-25 15:43:44.969 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 719
+2026-06-25 15:43:44.969 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.969 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 720
+2026-06-25 15:43:44.970 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 721
+2026-06-25 15:43:44.970 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.970 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 722
+2026-06-25 15:43:44.970 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 723
+2026-06-25 15:43:44.970 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.970 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 724
+2026-06-25 15:43:44.970 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 725
+2026-06-25 15:43:44.971 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.971 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 726
+2026-06-25 15:43:44.971 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 727
+2026-06-25 15:43:44.971 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.971 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 728
+2026-06-25 15:43:44.971 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 729
+2026-06-25 15:43:44.971 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.972 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 730
+2026-06-25 15:43:44.972 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 731
+2026-06-25 15:43:44.972 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.972 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 732
+2026-06-25 15:43:44.972 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 733
+2026-06-25 15:43:44.972 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.973 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 734
+2026-06-25 15:43:44.973 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 735
+2026-06-25 15:43:44.973 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.973 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 736
+2026-06-25 15:43:44.973 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 737
+2026-06-25 15:43:44.974 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 738
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 739
+2026-06-25 15:43:44.974 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 740
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 741
+2026-06-25 15:43:44.974 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 742
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 743
+2026-06-25 15:43:44.974 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.974 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 744
+2026-06-25 15:43:44.975 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 745
+2026-06-25 15:43:44.975 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.975 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 746
+2026-06-25 15:43:44.975 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 747
+2026-06-25 15:43:44.975 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.976 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 748
+2026-06-25 15:43:44.976 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 749
+2026-06-25 15:43:44.976 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.976 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 750
+2026-06-25 15:43:44.977 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 751
+2026-06-25 15:43:44.978 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.978 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 752
+2026-06-25 15:43:44.978 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 753
+2026-06-25 15:43:44.978 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.978 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 754
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 755
+2026-06-25 15:43:44.979 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 756
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 757
+2026-06-25 15:43:44.979 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 758
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 759
+2026-06-25 15:43:44.979 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 760
+2026-06-25 15:43:44.979 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 761
+2026-06-25 15:43:44.981 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.981 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 762
+2026-06-25 15:43:44.981 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 763
+2026-06-25 15:43:44.981 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.981 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 764
+2026-06-25 15:43:44.981 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 765
+2026-06-25 15:43:44.981 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.982 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 766
+2026-06-25 15:43:44.982 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 767
+2026-06-25 15:43:44.982 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.982 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 768
+2026-06-25 15:43:44.982 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 769
+2026-06-25 15:43:44.982 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.982 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 770
+2026-06-25 15:43:44.983 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 771
+2026-06-25 15:43:44.983 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.983 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 772
+2026-06-25 15:43:44.983 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 773
+2026-06-25 15:43:44.983 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.983 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 774
+2026-06-25 15:43:44.984 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 775
+2026-06-25 15:43:44.984 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.984 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 776
+2026-06-25 15:43:44.984 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 777
+2026-06-25 15:43:44.984 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.984 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 778
+2026-06-25 15:43:44.984 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 779
+2026-06-25 15:43:44.984 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.985 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 780
+2026-06-25 15:43:44.985 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 781
+2026-06-25 15:43:44.985 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.985 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 782
+2026-06-25 15:43:44.985 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 783
+2026-06-25 15:43:44.985 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.985 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 784
+2026-06-25 15:43:44.986 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 785
+2026-06-25 15:43:44.986 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.986 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 786
+2026-06-25 15:43:44.986 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 787
+2026-06-25 15:43:44.986 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.986 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 788
+2026-06-25 15:43:44.986 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 789
+2026-06-25 15:43:44.986 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.987 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 790
+2026-06-25 15:43:44.987 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 791
+2026-06-25 15:43:44.987 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.987 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 792
+2026-06-25 15:43:44.987 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 793
+2026-06-25 15:43:44.987 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.987 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 794
+2026-06-25 15:43:44.988 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 795
+2026-06-25 15:43:44.988 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.988 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 796
+2026-06-25 15:43:44.988 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 797
+2026-06-25 15:43:44.988 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.988 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 798
+2026-06-25 15:43:44.989 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 799
+2026-06-25 15:43:44.989 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.989 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 800
+2026-06-25 15:43:44.989 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 801
+2026-06-25 15:43:44.989 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.989 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 802
+2026-06-25 15:43:44.989 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 803
+2026-06-25 15:43:44.990 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.990 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 804
+2026-06-25 15:43:44.990 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 805
+2026-06-25 15:43:44.990 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.990 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 806
+2026-06-25 15:43:44.990 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 807
+2026-06-25 15:43:44.990 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 808
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 809
+2026-06-25 15:43:44.991 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 810
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 811
+2026-06-25 15:43:44.991 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 812
+2026-06-25 15:43:44.991 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 813
+2026-06-25 15:43:44.992 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.992 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 814
+2026-06-25 15:43:44.992 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 815
+2026-06-25 15:43:44.992 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.992 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 816
+2026-06-25 15:43:44.992 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 817
+2026-06-25 15:43:44.994 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.994 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 818
+2026-06-25 15:43:44.994 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 819
+2026-06-25 15:43:44.995 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.995 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 820
+2026-06-25 15:43:44.995 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 821
+2026-06-25 15:43:44.995 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.995 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 822
+2026-06-25 15:43:44.996 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 823
+2026-06-25 15:43:44.996 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.996 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 824
+2026-06-25 15:43:44.996 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 825
+2026-06-25 15:43:44.996 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.996 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 826
+2026-06-25 15:43:44.997 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 827
+2026-06-25 15:43:44.997 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.997 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 828
+2026-06-25 15:43:44.997 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 829
+2026-06-25 15:43:44.997 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.997 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 830
+2026-06-25 15:43:44.997 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 831
+2026-06-25 15:43:44.998 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 832
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 833
+2026-06-25 15:43:44.998 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 834
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 835
+2026-06-25 15:43:44.998 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 836
+2026-06-25 15:43:44.998 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 837
+2026-06-25 15:43:44.999 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.999 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 838
+2026-06-25 15:43:44.999 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 839
+2026-06-25 15:43:44.999 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:44.999 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 840
+2026-06-25 15:43:44.999 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 841
+2026-06-25 15:43:44.999 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 842
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 843
+2026-06-25 15:43:45.000 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 844
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 845
+2026-06-25 15:43:45.000 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 846
+2026-06-25 15:43:45.000 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 847
+2026-06-25 15:43:45.002 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 848
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 849
+2026-06-25 15:43:45.002 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 850
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 851
+2026-06-25 15:43:45.002 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 852
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 853
+2026-06-25 15:43:45.002 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 854
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 855
+2026-06-25 15:43:45.002 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 856
+2026-06-25 15:43:45.002 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 857
+2026-06-25 15:43:45.004 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.004 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 858
+2026-06-25 15:43:45.004 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 859
+2026-06-25 15:43:45.037 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.046 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 860
+2026-06-25 15:43:45.046 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 861
+2026-06-25 15:43:45.054 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.055 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 862
+2026-06-25 15:43:45.055 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 863
+2026-06-25 15:43:45.058 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.059 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 864
+2026-06-25 15:43:45.059 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 865
+2026-06-25 15:43:45.060 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.060 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 866
+2026-06-25 15:43:45.060 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 867
+2026-06-25 15:43:45.060 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.060 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 868
+2026-06-25 15:43:45.060 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 869
+2026-06-25 15:43:45.060 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.062 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 870
+2026-06-25 15:43:45.062 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 871
+2026-06-25 15:43:45.062 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.062 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 872
+2026-06-25 15:43:45.062 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 873
+2026-06-25 15:43:45.063 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.063 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 874
+2026-06-25 15:43:45.063 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 875
+2026-06-25 15:43:45.063 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.063 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 876
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 877
+2026-06-25 15:43:45.064 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 878
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 879
+2026-06-25 15:43:45.064 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 880
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 881
+2026-06-25 15:43:45.064 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.064 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 882
+2026-06-25 15:43:45.065 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 883
+2026-06-25 15:43:45.065 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.065 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 884
+2026-06-25 15:43:45.065 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 885
+2026-06-25 15:43:45.065 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.065 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 886
+2026-06-25 15:43:45.065 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 887
+2026-06-25 15:43:45.065 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.067 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 888
+2026-06-25 15:43:45.068 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 889
+2026-06-25 15:43:45.074 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.074 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 890
+2026-06-25 15:43:45.074 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 891
+2026-06-25 15:43:45.075 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.076 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 892
+2026-06-25 15:43:45.078 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 893
+2026-06-25 15:43:45.078 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.078 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 894
+2026-06-25 15:43:45.078 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 895
+2026-06-25 15:43:45.079 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.079 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 896
+2026-06-25 15:43:45.079 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 897
+2026-06-25 15:43:45.080 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.080 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 898
+2026-06-25 15:43:45.080 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 899
+2026-06-25 15:43:45.080 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.080 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 900
+2026-06-25 15:43:45.080 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 901
+2026-06-25 15:43:45.080 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.080 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 902
+2026-06-25 15:43:45.081 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 903
+2026-06-25 15:43:45.081 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.081 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 904
+2026-06-25 15:43:45.081 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 905
+2026-06-25 15:43:45.081 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.081 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 906
+2026-06-25 15:43:45.082 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 907
+2026-06-25 15:43:45.082 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.082 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 908
+2026-06-25 15:43:45.082 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 909
+2026-06-25 15:43:45.083 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.083 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 910
+2026-06-25 15:43:45.083 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 911
+2026-06-25 15:43:45.083 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.084 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 912
+2026-06-25 15:43:45.084 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 913
+2026-06-25 15:43:45.084 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.084 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 914
+2026-06-25 15:43:45.084 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 915
+2026-06-25 15:43:45.085 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.085 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 916
+2026-06-25 15:43:45.085 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 917
+2026-06-25 15:43:45.085 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.085 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 918
+2026-06-25 15:43:45.085 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 919
+2026-06-25 15:43:45.085 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.085 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 920
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 921
+2026-06-25 15:43:45.086 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 922
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 923
+2026-06-25 15:43:45.086 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 924
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 925
+2026-06-25 15:43:45.086 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 926
+2026-06-25 15:43:45.086 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 927
+2026-06-25 15:43:45.088 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.088 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 928
+2026-06-25 15:43:45.088 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 929
+2026-06-25 15:43:45.088 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.088 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 930
+2026-06-25 15:43:45.088 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 931
+2026-06-25 15:43:45.088 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.088 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 932
+2026-06-25 15:43:45.089 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 933
+2026-06-25 15:43:45.089 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.089 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 934
+2026-06-25 15:43:45.089 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 935
+2026-06-25 15:43:45.089 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.089 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 936
+2026-06-25 15:43:45.090 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 937
+2026-06-25 15:43:45.090 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.090 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 938
+2026-06-25 15:43:45.090 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 939
+2026-06-25 15:43:45.090 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.090 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 940
+2026-06-25 15:43:45.090 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 941
+2026-06-25 15:43:45.091 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.091 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 942
+2026-06-25 15:43:45.091 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 943
+2026-06-25 15:43:45.091 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.091 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 944
+2026-06-25 15:43:45.091 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 945
+2026-06-25 15:43:45.092 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.092 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 946
+2026-06-25 15:43:45.092 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 947
+2026-06-25 15:43:45.092 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.092 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 948
+2026-06-25 15:43:45.092 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 949
+2026-06-25 15:43:45.092 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.093 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 950
+2026-06-25 15:43:45.093 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 951
+2026-06-25 15:43:45.093 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.093 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 952
+2026-06-25 15:43:45.093 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 953
+2026-06-25 15:43:45.094 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.094 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 954
+2026-06-25 15:43:45.094 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 955
+2026-06-25 15:43:45.094 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.094 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 956
+2026-06-25 15:43:45.094 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 957
+2026-06-25 15:43:45.094 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.095 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 958
+2026-06-25 15:43:45.095 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 959
+2026-06-25 15:43:45.095 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.095 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 960
+2026-06-25 15:43:45.095 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 961
+2026-06-25 15:43:45.095 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.096 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 962
+2026-06-25 15:43:45.096 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 963
+2026-06-25 15:43:45.096 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.096 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 964
+2026-06-25 15:43:45.096 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 965
+2026-06-25 15:43:45.097 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.097 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 966
+2026-06-25 15:43:45.098 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 967
+2026-06-25 15:43:45.098 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.098 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 968
+2026-06-25 15:43:45.098 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 969
+2026-06-25 15:43:45.098 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.098 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 970
+2026-06-25 15:43:45.098 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 971
+2026-06-25 15:43:45.099 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.099 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 972
+2026-06-25 15:43:45.099 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 973
+2026-06-25 15:43:45.099 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.099 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 974
+2026-06-25 15:43:45.099 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 975
+2026-06-25 15:43:45.100 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.100 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 976
+2026-06-25 15:43:45.100 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 977
+2026-06-25 15:43:45.100 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.100 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 978
+2026-06-25 15:43:45.100 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 979
+2026-06-25 15:43:45.100 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.101 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 980
+2026-06-25 15:43:45.101 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 981
+2026-06-25 15:43:45.101 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.101 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 982
+2026-06-25 15:43:45.101 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 983
+2026-06-25 15:43:45.101 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.102 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 984
+2026-06-25 15:43:45.102 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 985
+2026-06-25 15:43:45.102 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.102 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 986
+2026-06-25 15:43:45.102 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 987
+2026-06-25 15:43:45.102 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.102 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 988
+2026-06-25 15:43:45.103 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 989
+2026-06-25 15:43:45.103 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.103 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 990
+2026-06-25 15:43:45.103 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 991
+2026-06-25 15:43:45.103 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.103 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 992
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 993
+2026-06-25 15:43:45.104 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 994
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 995
+2026-06-25 15:43:45.104 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 996
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 997
+2026-06-25 15:43:45.104 | WARNING  | __main__:run_scraper:25 - Proxy latency high on 1.1.1.1
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 998
+2026-06-25 15:43:45.104 | INFO     | __main__:process_listing:12 - Succesfully processed listing: 999
+2026-06-25 15:43:45.106 | SUCCESS  | __main__:<module>:35 - Scraping session completed!

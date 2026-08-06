@@ -1,0 +1,11 @@
+# Ignore all virtual environments in any subfolder
+**/.venv/
+**/venv/
+**/env/
+
+# Ignore local environment/secrets files
+**/.env
+
+# Ignore Python cache files
+**/__pycache__/
+**/*.pyc
