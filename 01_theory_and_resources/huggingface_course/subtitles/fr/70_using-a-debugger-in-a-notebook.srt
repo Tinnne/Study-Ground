@@ -12,7 +12,7 @@ la section de classification des tokens. Téléchargeons le jeu de données Conl
 
 4
 00:00:27,600 --> 00:00:30,080
-Avant de charger un tokenizer pour prétraiter tout le jeu de données. 
+Avant de charger un tokenizer pour prétraiter tout le jeu de données.
 
 5
 00:00:32,640 --> 00:00:35,440

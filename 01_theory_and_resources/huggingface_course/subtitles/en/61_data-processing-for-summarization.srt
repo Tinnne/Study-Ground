@@ -218,4 +218,3 @@ on your current model.
 49
 00:02:01,520 --> 00:02:02,876
 (air whooshing)
-

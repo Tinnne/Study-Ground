@@ -95,7 +95,7 @@ For example, you can see that the hashtags
 
 20
 00:01:01,800 --> 00:01:04,260
-已被删除，并且 token 
+已被删除，并且 token
 have been removed, and the tokens
 
 21
@@ -145,7 +145,7 @@ First, create a training dataset.
 
 30
 00:01:36,690 --> 00:01:39,000
-第二, 创建和训练 tokenizer 
+第二, 创建和训练 tokenizer
 Second, create and train a tokenizer
 
 31
@@ -280,7 +280,7 @@ Here we choose 25,000.
 
 57
 00:03:17,910 --> 00:03:21,270
-我们还需要公布特殊 token 
+我们还需要公布特殊 token
 And we also need to announce the special tokens
 
 58
@@ -370,7 +370,7 @@ to define your own tokenizer with the tokenizer library.
 
 75
 00:04:30,960 --> 00:04:32,280
-现在我们有了一个全新的 tokenizer 
+现在我们有了一个全新的 tokenizer
 Now that we have a brand new tokenizer
 
 76
@@ -432,4 +432,3 @@ to choose the components for your brand new tokenizer.
 00:05:12,674 --> 00:05:15,341
 （空气呼啸）
 (air whooshing)
-

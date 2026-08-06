@@ -367,4 +367,3 @@ Now you know how to get answers from your model predictions.
 00:03:04,214 --> 00:03:06,797
 （微妙的爆炸）
 (subtle blast)
-

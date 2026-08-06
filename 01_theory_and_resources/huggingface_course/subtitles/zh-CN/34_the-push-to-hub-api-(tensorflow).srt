@@ -10,7 +10,7 @@
 
 3
 00:00:07,080 --> 00:00:09,420
-push_to_hub API 适用于 
+push_to_hub API 适用于
 about the push_to_hub API
 
 4
@@ -205,7 +205,7 @@ And you can even run inference
 
 42
 00:01:45,027 --> 00:01:47,730
-该回调所上传的模型存储点(checkpoint) 
+该回调所上传的模型存储点(checkpoint)
 with the checkpoints of your model
 
 43
@@ -860,12 +860,12 @@ even with the checkpoints that are uploaded during training,
 
 173
 00:07:12,810 --> 00:07:14,546
-能够看到在每个训练的 epoch 时 
+能够看到在每个训练的 epoch 时
 so it can be very interesting to see how
 
 174
 00:07:14,546 --> 00:07:17,690
-不同的样本输入所输出的预测结果  
+不同的样本输入所输出的预测结果
 the model's predictions for sample inputs change
 
 175
@@ -965,7 +965,7 @@ or do anything else you wanna do.
 
 194
 00:08:14,340 --> 00:08:17,700
-以上内容就是关于 
+以上内容就是关于
 So that was a quick overview of how,
 
 195
@@ -985,12 +985,12 @@ you can checkpoint there,
 
 198
 00:08:22,440 --> 00:08:24,240
-可以恢复训练， 
+可以恢复训练，
 you can resume training from there,
 
 199
 00:08:24,240 --> 00:08:26,790
-以及从所上传模型 
+以及从所上传模型
 and you can get inference results
 
 200
@@ -1007,4 +1007,3 @@ So thank you, and I hope to see you in a future video.
 00:08:32,852 --> 00:08:34,935
 （嗖嗖）
 (swoosh)
-

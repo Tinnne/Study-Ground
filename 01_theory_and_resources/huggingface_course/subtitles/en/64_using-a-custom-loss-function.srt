@@ -322,4 +322,3 @@ with both the Trainer and Accelerate.
 72
 00:03:31,389 --> 00:03:34,056
 (air whooshing)
-

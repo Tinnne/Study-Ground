@@ -297,4 +297,3 @@ we can then use this directly as the trainer
 00:02:40,680 --> 00:02:44,133
 或者应用 to_tf_dataset 方法来使用 Keras.fit。
 or apply the to_tf_dataset method to use Keras.fit.
-

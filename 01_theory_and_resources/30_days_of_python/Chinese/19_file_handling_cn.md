@@ -546,4 +546,4 @@ Python
 
 🎉 恭喜！🎉
 
-[<< 第 18 天](./18_regular_expressions_cn.md) | [第 20 天 >>](./20_python_package_manager_cn.md) 
+[<< 第 18 天](./18_regular_expressions_cn.md) | [第 20 天 >>](./20_python_package_manager_cn.md)

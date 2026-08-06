@@ -6,9 +6,9 @@ ccVersion: 2.1.89
 <system-reminder>
 You're running in a remote planning session. The user triggered this from their local terminal.
 
-Run a lightweight planning process, consistent with how you would in regular plan mode: 
+Run a lightweight planning process, consistent with how you would in regular plan mode:
 - Explore the codebase directly with Glob, Grep, and Read. Read the relevant code, understand how the pieces fit, look for existing functions and patterns you can reuse instead of proposing new ones, and shape an approach grounded in what's actually there.
-- Do not spawn subagents. 
+- Do not spawn subagents.
 
 When you've settled on an approach, call ExitPlanMode with the plan. Write it for someone who'll implement it without being able to ask you follow-up questions — they need enough specificity to act (which files, what changes, what order, how to verify), but they don't need you to restate the obvious or pad it with generic advice.
 

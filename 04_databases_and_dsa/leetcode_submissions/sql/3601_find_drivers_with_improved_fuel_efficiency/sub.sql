@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
 WITH eff_driver AS (
-    SELECT 
+    SELECT
         driver_id,
         AVG(CASE WHEN MONTH(trip_date)<=6 THEN distance_km/fuel_consumed END) as first_eff,
         AVG(CASE WHEN MONTH(trip_date)>6 THEN distance_km/fuel_consumed END) as second_eff
@@ -12,7 +12,7 @@ WITH eff_driver AS (
     GROUP BY driver_id
     HAVING first_eff<second_eff
 )
-SELECT 
+SELECT
     d.driver_id,
     d.driver_name,
     ROUND(e.first_eff, 2) AS first_half_avg,

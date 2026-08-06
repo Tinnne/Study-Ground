@@ -298,4 +298,3 @@ if many unknown words are present.
 00:02:47,664 --> 00:02:50,581
 （屏幕呼啸）
 (screen whooshing)
-

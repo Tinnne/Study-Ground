@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
 WITH RECURSIVE hierarchy AS (
-    SELECT 
+    SELECT
         employee_id,
         employee_name,
         manager_id,
@@ -10,18 +10,18 @@ WITH RECURSIVE hierarchy AS (
 
     UNION ALL
 
-    SELECT 
+    SELECT
         e.employee_id,
         e.employee_name,
-        e.manager_id, 
+        e.manager_id,
         h.level+1
     FROM employees e
     INNER JOIN hierarchy h on e.manager_id = h.employee_id
 ), full as (
     SELECT
         h.employee_id,
-        h.employee_name, 
-        h.manager_id, 
+        h.employee_name,
+        h.manager_id,
         h.salary,
         e.employee_id staff_id,
         e.employee_name staff_name,
@@ -33,10 +33,10 @@ WITH RECURSIVE hierarchy AS (
 
 )
 SELECT * FROM full
--- SELECT 
---     employee_id, 
---     employee_name, 
---     SUM(staff_salary IS NOT NULL) AS team_size, 
+-- SELECT
+--     employee_id,
+--     employee_name,
+--     SUM(staff_salary IS NOT NULL) AS team_size,
 --     salary+IFNULL(SUM(staff_salary), 0) AS budget
 -- FROM full
 -- GROUP BY employee_id
@@ -54,7 +54,3 @@ SELECT * FROM full
 --     from hierarchy h
 --     inner join teams t on h.employee_id = t.manager_id
 -- )
-
-
-
-

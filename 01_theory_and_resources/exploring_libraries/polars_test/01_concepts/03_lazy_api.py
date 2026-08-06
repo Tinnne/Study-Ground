@@ -16,7 +16,6 @@ def _(mo):
     mo.md(r"""
     ### Eager API
     """)
-    return
 
 
 @app.cell
@@ -25,7 +24,6 @@ def _(pl):
     df_small = df.filter(pl.col("sepal_length") > 5)
     df_agg = df_small.group_by("species").agg(pl.col("sepal_width").mean())
     df_agg
-    return
 
 
 @app.cell(hide_code=True)
@@ -33,7 +31,6 @@ def _(mo):
     mo.md(r"""
     ### Lazy API
     """)
-    return
 
 
 @app.cell
@@ -53,13 +50,11 @@ def _(pl):
 @app.cell
 def _(q):
     print(q.explain())
-    return
 
 
 @app.cell
 def _(pl):
     (pl.col(pl.Float64) * 1.1).name.suffix("*1.1")
-    return
 
 
 @app.cell
@@ -79,7 +74,6 @@ def _(pl):
         .select((pl.col(pl.Float64) * 1.1).name.suffix("*1.1"))
         .explain()
     )
-    return
 
 
 if __name__ == "__main__":

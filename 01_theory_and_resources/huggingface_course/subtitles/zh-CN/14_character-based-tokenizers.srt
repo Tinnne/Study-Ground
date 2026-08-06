@@ -21,7 +21,7 @@ requires understanding the flaws of word-based tokenization.
 
 5
 00:00:14,640 --> 00:00:16,320
-如果你还没有看过第一个视频, 
+如果你还没有看过第一个视频,
 If you haven't seen the first video
 
 6
@@ -227,7 +227,7 @@ but for others like roman-based languages,
 46
 00:02:15,360 --> 00:02:17,760
 该模型必须一次性理解多个分词
-the model will have to make sense of multiple tokens at a time 
+the model will have to make sense of multiple tokens at a time
 
 47
 00:02:17,760 --> 00:02:20,670
@@ -302,4 +302,3 @@ encountered in the word-based algorithm.
 00:02:56,107 --> 00:02:58,774
 （翻页）
 (page whirring)
-

@@ -317,4 +317,3 @@ or a simple model that you wrote out by hand.
 00:02:45,466 --> 00:02:48,049
 （欢快的音乐）
 (upbeat music)
-

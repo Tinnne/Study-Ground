@@ -246,7 +246,7 @@ we need to indicate to the attention layers
 
 50
 00:02:05,340 --> 00:02:08,070
-他们应该忽略那些填充 token 。 
+他们应该忽略那些填充 token 。
 that they should ignore those padding tokens.
 
 51
@@ -328,4 +328,3 @@ and create the appropriate attention mask.
 00:02:46,993 --> 00:02:49,576
 （微妙的爆炸）
 (subtle blast)
-

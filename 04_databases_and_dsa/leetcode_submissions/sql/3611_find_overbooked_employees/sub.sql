@@ -9,13 +9,13 @@ WITH meet_hours AS (
     HAVING week_meeting_hours>20
 )
 -- SELECT * FROM meet_hours
-SELECT 
+SELECT
     e.employee_id,
     e.employee_name,
-    e.department, 
+    e.department,
     count(*) meeting_heavy_weeks
 FROM employees e
 INNER JOIN meet_hours mh ON e.employee_id = mh.employee_id
 GROUP BY e.employee_id
-HAVING meeting_heavy_weeks > 1 
+HAVING meeting_heavy_weeks > 1
 ORDER BY meeting_heavy_weeks DESC, e.employee_name ASC

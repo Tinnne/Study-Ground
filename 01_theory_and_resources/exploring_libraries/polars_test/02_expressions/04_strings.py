@@ -28,16 +28,14 @@ def _(mo):
     mo.md(r"""
     ## Byte and Char Count
     """)
-    return
 
 
 @app.cell
 def _(df, pl):
     df.with_columns(
         pl.col("fruit").str.len_bytes().alias("byte_count"),
-        pl.col("fruit").str.len_chars().alias("letter_count")
+        pl.col("fruit").str.len_chars().alias("letter_count"),
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -45,7 +43,6 @@ def _(mo):
     mo.md(r"""
     # Parsing Strings
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -53,7 +50,6 @@ def _(mo):
     mo.md(r"""
     ## Existence of Pattern
     """)
-    return
 
 
 @app.cell
@@ -65,7 +61,6 @@ def _(df, pl):
         pl.col("fruit").str.contains("e+").alias("e+"),
         pl.col("fruit").str.ends_with("r").alias("ends_with_r"),
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -73,7 +68,6 @@ def _(mo):
     mo.md(r"""
     ## Extract Pattern
     """)
-    return
 
 
 @app.cell
@@ -90,7 +84,6 @@ def _(pl):
     url_df.select(
         pl.col("urls").str.extract(r"candidate=(\w+)", group_index=1),
     )
-    return
 
 
 @app.cell
@@ -99,7 +92,6 @@ def _(pl):
     nrs_df.select(
         pl.col("text").str.extract_all(r"(\d+)").alias("extracted_nrs"),
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -107,7 +99,6 @@ def _(mo):
     mo.md(r"""
     ## Replace Pattern
     """)
-    return
 
 
 @app.cell
@@ -118,7 +109,6 @@ def _(pl):
         pl.col("text").str.replace(r"\d", "-").alias("text_replace_one"),
         pl.col("text").str.replace_all(r"\d", "-").alias("text_replace_all"),
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -126,7 +116,6 @@ def _(mo):
     mo.md(r"""
     # Modifying Strings
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -134,7 +123,6 @@ def _(mo):
     mo.md(r"""
     ## Concatenating Strings
     """)
-    return
 
 
 @app.cell
@@ -147,7 +135,6 @@ def _(pl):
     ).with_columns(
         full_name=pl.col("first_name") + pl.lit(" ") + pl.col("last_name"),
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -155,7 +142,6 @@ def _(mo):
     mo.md(r"""
     ## Case Conversion
     """)
-    return
 
 
 @app.cell
@@ -185,7 +171,6 @@ def _(mo):
     mo.md(r"""
     ## Stripping characters from the ends
     """)
-    return
 
 
 @app.cell
@@ -201,7 +186,6 @@ def _(addresses, pl):
         addr.str.strip_suffix(", 158").alias("suffix"),
     )
     print(result)
-    return
 
 
 @app.cell
@@ -219,7 +203,6 @@ def _(pl):
         fruits.str.head(pl.col("n")).alias("head"),
         fruits.str.tail(pl.col("n")).alias("tail"),
     )
-    return
 
 
 if __name__ == "__main__":

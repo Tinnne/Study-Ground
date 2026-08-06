@@ -20,7 +20,7 @@ Chat templates are essential for structuring interactions between language model
 ## Model Types and Templates
 
 ### Base Models vs Instruct Models
-A base model is trained on raw text data to predict the next token, while an instruct model is fine-tuned specifically to follow instructions and engage in conversations. For example, [`SmolLM2-135M`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) is a base model, while [`SmolLM2-135M-Instruct`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) is its instruction-tuned variant.  
+A base model is trained on raw text data to predict the next token, while an instruct model is fine-tuned specifically to follow instructions and engage in conversations. For example, [`SmolLM2-135M`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) is a base model, while [`SmolLM2-135M-Instruct`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) is its instruction-tuned variant.
 
 Instruction tuned models are trained to follow a specific conversational structure, making them more suitable for chatbot applications. Moreover, instruct models can handle complex interactions, including tool use, multimodal inputs, and function calling.
 
@@ -66,7 +66,7 @@ Hi! How can I help you today?</s>
 ```
 
 Key differences between these formats include:
-1. **System Message Handling**: 
+1. **System Message Handling**:
    - Llama 2 wraps system messages in `<<SYS>>` tags
    - Llama 3 uses `<|system|>` tags with `</s>` endings
    - Mistral includes system message in the first instruction

@@ -1,8 +1,11 @@
 import sys
-from notebook import Notebook, Note
+
+from notebook import Notebook
+
 
 class Menu:
     """Display a menu and respond to choices when run."""
+
     def __init__(self):
         self.notebook = Notebook()
         self.choices = {
@@ -10,7 +13,7 @@ class Menu:
             "2": self.search_notes,
             "3": self.add_note,
             "4": self.modify_note,
-            "5": self.quit
+            "5": self.quit,
         }
 
     def display_menu(self):
@@ -54,8 +57,8 @@ class Menu:
         print("Your note has been added.")
 
     def modify_note(self):
-        id =  input("Enter a note id: ")
-        memo = input ("Enter a memo: ")
+        id = input("Enter a note id: ")
+        memo = input("Enter a memo: ")
         tags = input("Enter tags: ")
         if memo:
             self.notebook.modify_memo(id, memo)
@@ -65,6 +68,7 @@ class Menu:
     def quit(self):
         print("thank you for using your notebook today.")
         sys.exit(0)
+
 
 if __name__ == "__main__":
     Menu().run()

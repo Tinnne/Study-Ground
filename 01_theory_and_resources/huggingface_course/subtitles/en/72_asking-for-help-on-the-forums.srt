@@ -343,4 +343,3 @@ an answer pretty quickly.
 78
 00:03:04,344 --> 00:03:06,034
 (title fizzles)
-

@@ -1,5 +1,7 @@
 import asyncio
+
 from playwright.async_api import async_playwright
+
 
 async def main():
     async with async_playwright() as p:
@@ -8,5 +10,6 @@ async def main():
         await page.goto("https://apple.com")
         print(await page.title())
         await browser.close()
+
 
 asyncio.run(main())

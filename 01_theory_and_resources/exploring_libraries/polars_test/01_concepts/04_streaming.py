@@ -21,7 +21,6 @@ def _(pl):
     )
     df = q1.collect(engine="streaming")
     df
-    return
 
 
 @app.cell
@@ -37,7 +36,6 @@ def _(pl):
         .explain()
     )
     print(q2)
-    return
 
 
 @app.cell
@@ -53,7 +51,6 @@ def _(pl):
         .show_graph(plan_stage="physical", engine="streaming")
     )
     q3
-    return
 
 
 if __name__ == "__main__":

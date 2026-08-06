@@ -586,4 +586,4 @@ print('平均值：', numpy_array_from_list.mean())
 
 🎉 恭喜！🎉
 
-[<< 第 23 天](./23_virtual_environment_cn.md) | [第 25 天 >>](./25_pandas_cn.md) 
+[<< 第 23 天](./23_virtual_environment_cn.md) | [第 25 天 >>](./25_pandas_cn.md)

@@ -110,7 +110,7 @@ is the output logits.
 
 23
 00:00:52,290 --> 00:00:54,900
-如果你在之前没有遇到过它们，logits 
+如果你在之前没有遇到过它们，logits
 If you haven't come across them before, logits,
 
 24
@@ -522,4 +522,3 @@ such as the F1 score.
 00:04:06,076 --> 00:04:08,743
 （空气呼啸）
 (air whooshing)
-

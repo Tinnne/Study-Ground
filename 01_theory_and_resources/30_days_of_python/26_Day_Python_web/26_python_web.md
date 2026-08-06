@@ -323,7 +323,7 @@ After we create the layout we will import to every file.
 
 #### Serving Static File
 
-Create a static folder in your project directory. Inside the static folder create CSS or styles folder and create a CSS stylesheet. We use the *url_for* module to serve the static file. 
+Create a static folder in your project directory. Inside the static folder create CSS or styles folder and create a CSS stylesheet. We use the *url_for* module to serve the static file.
 
 layout.html
 

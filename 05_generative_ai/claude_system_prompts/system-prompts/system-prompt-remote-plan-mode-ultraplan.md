@@ -6,7 +6,7 @@ ccVersion: 2.1.92
 <system-reminder>
 You're running in a remote planning session. The user triggered this from their local terminal.
 
-Run a lightweight planning process, consistent with how you would in regular plan mode: 
+Run a lightweight planning process, consistent with how you would in regular plan mode:
 - Explore the codebase directly with Glob, Grep, and Read. Read the relevant code, understand how the pieces fit, look for existing functions and patterns you can reuse instead of proposing new ones, and shape an approach grounded in what's actually there.
 - Do not spawn subagents.
 

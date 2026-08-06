@@ -1,6 +1,6 @@
 1
 00:00:04,520 --> 00:00:07,400
-Bienvenue dans la série d'Hugging Face sur les tâches ! 
+Bienvenue dans la série d'Hugging Face sur les tâches !
 
 2
 00:00:07,400 --> 00:00:11,870
@@ -12,7 +12,7 @@ La classification de tokens consiste à attribuer une étiquette à chaque token
 
 4
 00:00:17,900 --> 00:00:23,310
-Il existe plusieurs tâches de classification de tokens, les plus courantes étant la reconnaissance d’entités nommées 
+Il existe plusieurs tâches de classification de tokens, les plus courantes étant la reconnaissance d’entités nommées
 
 5
 00:00:23,310 --> 00:00:26,430
@@ -24,7 +24,7 @@ Jetons un coup d'œil rapide à la tâche de reconnaissance d'entités nommées
 
 7
 00:00:31,640 --> 00:00:38,400
-L'objectif de cette tâche est de trouver les entités dans un texte, comme une personne, un lieu 
+L'objectif de cette tâche est de trouver les entités dans un texte, comme une personne, un lieu
 
 8
 00:00:38,400 --> 00:00:40,210
@@ -44,11 +44,11 @@ Une autre tâche de classification de tokens est le « part-of-speech ».
 
 12
 00:00:55,670 --> 00:01:01,399
-L'objectif de cette tâche est d'étiqueter les mots pour une partie particulière du texte, comme 
+L'objectif de cette tâche est d'étiqueter les mots pour une partie particulière du texte, comme
 
 13
 00:01:01,399 --> 00:01:05,900
-un nom, un pronom, un adjectif, un verbe, etc. 
+un nom, un pronom, un adjectif, un verbe, etc.
 
 14
 00:01:05,900 --> 00:01:11,270

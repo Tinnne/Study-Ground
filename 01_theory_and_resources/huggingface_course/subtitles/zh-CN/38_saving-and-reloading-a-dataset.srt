@@ -55,7 +55,7 @@ Now, the data is stored in the form of Arrow tables
 
 12
 00:00:31,170 --> 00:00:32,490
-通过访问数据集的 
+通过访问数据集的
 whose location can be found
 
 13
@@ -65,7 +65,7 @@ by accessing the dataset's cache_files attribute.
 
 14
 00:00:35,730 --> 00:00:38,430
-在这个例子中，我们从 Hugging Face Hub 
+在这个例子中，我们从 Hugging Face Hub
 In this example, we've downloaded the allocine dataset
 
 15
@@ -397,4 +397,3 @@ how to save your datasets in various formats.
 00:03:21,441 --> 00:03:24,358
 （过渡音乐）
 (transition music)
-

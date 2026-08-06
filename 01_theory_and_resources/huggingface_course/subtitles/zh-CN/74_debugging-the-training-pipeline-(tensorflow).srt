@@ -897,4 +897,3 @@ if your code is giving you a hard time.
 00:07:39,805 --> 00:07:42,472
 （空气呼啸）
 (air whooshing)
-

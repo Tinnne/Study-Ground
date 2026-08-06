@@ -61,7 +61,7 @@ we end up with a BertModel and similarly, for GPT-2 or BERT.
 
 13
 00:00:40,020 --> 00:00:42,360
-背后的信息是，这个 API 可以接受 
+背后的信息是，这个 API 可以接受
 Behind the scenes,this API can take the name
 
 14
@@ -72,7 +72,7 @@ of a checkpoint on the Hub
 15
 00:00:44,250 --> 00:00:46,980
 在这种情况下，它将下载和缓存配置文件
-in which case it will download and cache the configuration file 
+in which case it will download and cache the configuration file
 
 16
 00:00:46,980 --> 00:00:48,843
@@ -257,7 +257,7 @@ Once we have the configuration,
 52
 00:02:29,910 --> 00:02:31,950
 我们就可以创建一个和 checkpoint 有着同样架构的模型，
-we can create a model that does the same architecture as our checkpoint, 
+we can create a model that does the same architecture as our checkpoint,
 
 53
 00:02:31,950 --> 00:02:35,280
@@ -338,4 +338,3 @@ To learn how to easily approach this model
 00:03:11,250 --> 00:03:13,473
 请查看课程中的相关视频。
 to that, check out the push to a video.
-

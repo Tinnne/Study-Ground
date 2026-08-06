@@ -1,4 +1,4 @@
-# 🐍 30 днів з Python 
+# 🐍 30 днів з Python
 
 | № дня |                                                  Теми                                                   |
 |-------|:-------------------------------------------------------------------------------------------------------:|
@@ -15,11 +15,11 @@
 | 11    |                            [Functions](../11_Day_Functions/11_functions.md)                             |
 | 12    |                               [Modules](../12_Day_Modules/12_modules.md)                                |
 | 13    |               [List Comprehension](../13_Day_List_comprehension/13_list_comprehension.md)               |
-| 14    |         [Higher Order Functions](../14_Day_Higher_order_functions/14_higher_order_functions.md)         |     
-| 15    |               [Python Type Errors](../15_Day_Python_type_errors/15_python_type_errors.md)               | 
-| 16    |                  [Python Date time](../16_Day_Python_date_time/16_python_datetime.md)                   |     
-| 17    |               [Exception Handling](../17_Day_Exception_handling/17_exception_handling.md)               |    
-| 18    |             [Regular Expressions](../18_Day_Regular_expressions/18_regular_expressions.md)              |    
+| 14    |         [Higher Order Functions](../14_Day_Higher_order_functions/14_higher_order_functions.md)         |
+| 15    |               [Python Type Errors](../15_Day_Python_type_errors/15_python_type_errors.md)               |
+| 16    |                  [Python Date time](../16_Day_Python_date_time/16_python_datetime.md)                   |
+| 17    |               [Exception Handling](../17_Day_Exception_handling/17_exception_handling.md)               |
+| 18    |             [Regular Expressions](../18_Day_Regular_expressions/18_regular_expressions.md)              |
 | 19    |                      [File Handling](../19_Day_File_handling/19_file_handling.md)                       |
 | 20    |         [Python Package Manager](../20_Day_Python_package_manager/20_python_package_manager.md)         |
 | 21    |             [Classes and Objects](../21_Day_Classes_and_objects/21_classes_and_objects.md)              |
@@ -36,12 +36,12 @@
 🧡🧡🧡 ЩАСЛИВОГО ПРОГРАМУВАННЯ 🧡🧡🧡
 
 <div>
-<small>Підтримайте <strong>автора</strong>, щобм він створював більше навчальних матеріалів</small> <br />  
+<small>Підтримайте <strong>автора</strong>, щобм він створював більше навчальних матеріалів</small> <br />
 <a href = "https://www.paypal.me/asabeneh"><img src='../images/paypal_lg.png' alt='Paypal Logo' style="width:10%"/></a>
 </div>
 
 <div align="center">
-  <h1> 30 днів Python: День 1 - Вступ</h1>  
+  <h1> 30 днів Python: День 1 - Вступ</h1>
   <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
   <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social" alt="">
   </a>
@@ -95,7 +95,7 @@
 
 **Вітаємо** з прийняттям рішення про участь у 30-денному випробуванні з програмування на Python _(30DaysOfPython challenge). У цьому випробуванні ви дізнаєтеся все, що вам потрібно для того, щоб стати програмістом на python, і всю концепцію програмування. У кінці цього випробування ви отримаєте сертифікат про проходження випробування з програмування _30DaysOfPython_.
 
-Якщо ви бажаєте активно долучитися до випробуванні, ви можете приєднатися до групи у Telegram [30DaysOfPython challenge](https://t.me/ThirtyDaysOfPython).  
+Якщо ви бажаєте активно долучитися до випробуванні, ви можете приєднатися до групи у Telegram [30DaysOfPython challenge](https://t.me/ThirtyDaysOfPython).
 
 ## Вступ
 
@@ -326,7 +326,7 @@ Python is eating the world (Python поглинає світ)
 
 #### Dictionary (словник)
 
-Об'єкт словника Python - це невпорядкований набір даних у форматі пари ключ-значення. 
+Об'єкт словника Python - це невпорядкований набір даних у форматі пари ключ-значення.
 
 **Приклад:**
 
@@ -334,8 +334,8 @@ Python is eating the world (Python поглинає світ)
 {
 'first_name':'Asabeneh',
 'last_name':'Yetayeh',
-'country':'Finland', 
-'age':250, 
+'country':'Finland',
+'age':250,
 'is_married':True,
 'skills':['JS', 'React', 'Node', 'Python']
 }

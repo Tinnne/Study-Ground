@@ -7,14 +7,14 @@ WITH min_max_price AS (
     FROM inventory
     GROUP BY store_id
 )
-SELECT 
+SELECT
     i.store_id,
     s.store_name,
     s.location,
     MAX(CASE WHEN i.price = mm.max_price THEN i.product_name END) AS most_exp_product,
     MAX(CASE WHEN i.price = mm.min_price THEN i.product_name END) AS cheapest_product,
     ROUND(
-        MAX(CASE WHEN i.price = mm.min_price THEN i.quantity END) 
+        MAX(CASE WHEN i.price = mm.min_price THEN i.quantity END)
         /MAX(CASE WHEN i.price = mm.max_price THEN i.quantity END)
         ,2
     ) AS imbalance_ratio

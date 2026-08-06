@@ -1,6 +1,6 @@
 1
 00:00:04,400 --> 00:00:06,480
-Bienvenue dans la série d'Hugging Face sur les tâches ! 
+Bienvenue dans la série d'Hugging Face sur les tâches !
 
 2
 00:00:07,200 --> 00:00:10,080

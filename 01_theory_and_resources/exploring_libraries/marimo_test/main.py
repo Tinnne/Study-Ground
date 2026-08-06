@@ -19,16 +19,17 @@ def _():
 def _(np, pd):
     def create_data(filename="data.csv"):
         n = 1_000_000
-        df = pd.DataFrame({
-            "id": np.arange(n),
-            "group": np.random.choice(["A", "B", "C", "D"], n),
-            "value": np.random.randn(n),
-            "category": np.random.choice(["X","Y", "Z"], n)
-        })
+        df = pd.DataFrame(
+            {
+                "id": np.arange(n),
+                "group": np.random.choice(["A", "B", "C", "D"], n),
+                "value": np.random.randn(n),
+                "category": np.random.choice(["X", "Y", "Z"], n),
+            }
+        )
         df.to_csv(filename, index=False)
 
     create_data()
-    return
 
 
 @app.cell
@@ -40,9 +41,7 @@ def _(pd, time):
         df = pd.read_csv(filename)
 
         # Filter and Aggregate
-        (df[df['value'] > 0]
-        .groupby('group')
-        .agg({'value': 'mean'}))
+        (df[df["value"] > 0].groupby("group").agg({"value": "mean"}))
 
         end = time.perf_counter()
         return end - start
@@ -56,10 +55,10 @@ def _(pl, time):
         start = time.perf_counter()
         df = pl.read_csv(filename)
 
-        (df.filter(pl.col('value')>0).group_by('group').agg(pl.col('value').mean()))
+        (df.filter(pl.col("value") > 0).group_by("group").agg(pl.col("value").mean()))
 
         end = time.perf_counter()
-        return end-start
+        return end - start
 
     return (benchmark_polars_eager,)
 
@@ -69,10 +68,12 @@ def _(pl, time):
     def benchmark_polars_lazy(filename):
         start = time.perf_counter()
 
-        query = (pl.scan_csv(filename)
-                 .filter(pl.col('value') > 0)
-                 .group_by('group')
-                 .agg(pl.col('value').mean()))
+        query = (
+            pl.scan_csv(filename)
+            .filter(pl.col("value") > 0)
+            .group_by("group")
+            .agg(pl.col("value").mean())
+        )
 
         query.collect()
 
@@ -89,9 +90,12 @@ def _(benchmark_pandas, benchmark_polars_eager, benchmark_polars_lazy):
     t_polars_l = benchmark_polars_lazy("data.csv")
 
     print(f"Pandas Time:       {t_pandas:.4f}s")
-    print(f"Polars (Eager):    {t_polars_e:.4f}s  ({t_pandas/t_polars_e:.1f}x faster)")
-    print(f"Polars (Lazy):     {t_polars_l:.4f}s  ({t_pandas/t_polars_l:.1f}x faster)")
-    return
+    print(
+        f"Polars (Eager):    {t_polars_e:.4f}s  ({t_pandas / t_polars_e:.1f}x faster)"
+    )
+    print(
+        f"Polars (Lazy):     {t_polars_l:.4f}s  ({t_pandas / t_polars_l:.1f}x faster)"
+    )
 
 
 if __name__ == "__main__":

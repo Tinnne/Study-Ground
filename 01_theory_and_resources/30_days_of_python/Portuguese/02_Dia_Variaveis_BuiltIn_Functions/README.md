@@ -60,7 +60,7 @@ Regras da nomeclatura de variáveis no ​​​​Python
 - O nome de uma variável deve começar com uma letra ou underline
 - O nome de uma variável não pode começar com um número
 - Um nome de variável só pode conter caracteres alfanuméricos e underlines (A-z, 0-9 e \_ )
-- O interpretador Python ​​diferencia maiúsculas de minúsculas (nome, nome, nome e PRIMEIRO NOME) são variáveis ​​diferentes) então tome cuidado com isso. 
+- O interpretador Python ​​diferencia maiúsculas de minúsculas (nome, nome, nome e PRIMEIRO NOME) são variáveis ​​diferentes) então tome cuidado com isso.
 
 Aqui estão alguns exemplos de nomes de variáveis ​​válidos:
 
@@ -243,7 +243,7 @@ print(first_name_to_list)            # ['A', 's', 'a', 'b', 'e', 'n', 'e', 'h']
 
 Numeros e tipos de dados em python:
 
-1. Inteiros: Inteiros são considerados os(negativos, zero números positivos) 
+1. Inteiros: Inteiros são considerados os(negativos, zero números positivos)
    Exemplo:
    ... -3, -2, -1, 0, 1, 2, 3 ...
 
@@ -271,7 +271,7 @@ Numeros e tipos de dados em python:
 8. Declare uma variavel da sua idade e atribua um valor a ela
 9. Declare uma variavel ano e atribua um valor a ela
 10. Declare uma variavel is_married e atribua um valor a ela
-11. Declare uma variavel is_true e atribua um valor a ela 
+11. Declare uma variavel is_true e atribua um valor a ela
 12. Declare uma variavel is_light_on e atribua um valor a ela
 13. Declare multiplas variaveis em uma linha
 

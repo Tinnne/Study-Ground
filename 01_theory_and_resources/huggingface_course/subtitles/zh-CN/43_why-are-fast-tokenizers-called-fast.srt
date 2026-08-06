@@ -45,7 +45,7 @@ of a BERT tokenizer to process them all.
 
 10
 00:00:29,670 --> 00:00:31,380
-我们定义我们的快速和慢速的 tokenizer 
+我们定义我们的快速和慢速的 tokenizer
 We define our fast and slow token organizer
 
 11
@@ -110,7 +110,7 @@ which are backed by Rust, and thus able to prioritize
 
 23
 00:01:02,550 --> 00:01:05,370
-多个文本的 tokenization 。 
+多个文本的 tokenization 。
 the tokenization of multiple texts.
 
 24
@@ -145,7 +145,7 @@ with the batched=True argument of the map method.
 
 30
 00:01:22,620 --> 00:01:25,950
-现在这些都是令人印象深刻的结果，所以快速 tokenizer 
+现在这些都是令人印象深刻的结果，所以快速 tokenizer
 Now those are impressive results, so the fast tokenizer
 
 31
@@ -182,4 +182,3 @@ If you ever need to train a new tokenizer,
 00:01:40,710 --> 00:01:42,523
 它们也很快做到这一点。
 they do this very quickly too.
-

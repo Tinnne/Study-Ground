@@ -15,7 +15,6 @@ def _():
 def _(pl):
     s = pl.Series("ints", [1, 2, 3, 4, 5])
     s
-    return
 
 
 @app.cell
@@ -23,7 +22,6 @@ def _(pl):
     s1 = pl.Series("ints", [1, 2, 3, 4, 5])
     s2 = pl.Series("uints", [1, 2, 3, 4, 5], dtype=pl.UInt64)
     print(s1.dtype, s2.dtype)
-    return
 
 
 @app.cell
@@ -51,31 +49,26 @@ def _(pl):
 @app.cell
 def _(df):
     df.head(3)
-    return
 
 
 @app.cell
 def _(df):
     df.sample(2)
-    return
 
 
 @app.cell
 def _(df):
     df.glimpse()
-    return
 
 
 @app.cell
 def _(df):
     df.describe()
-    return
 
 
 @app.cell
 def _(df):
     df.schema
-    return
 
 
 @app.cell
@@ -88,7 +81,6 @@ def _(pl):
         schema={"name": None, "age": pl.UInt8},
     )
     df2
-    return
 
 
 @app.cell
@@ -101,7 +93,6 @@ def _(pl):
         schema_overrides={"age": pl.UInt8},
     )
     df3
-    return
 
 
 @app.cell

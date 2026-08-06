@@ -260,7 +260,7 @@ for index, i in enumerate(countries):
 A veces necesitamos combinar listas. Observa el ejemplo:
 
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon', 'lime']                    
+fruits = ['banana', 'orange', 'mango', 'lemon', 'lime']
 vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot']
 fruits_and_veges = []
 for f, v in zip(fruits, vegetables):

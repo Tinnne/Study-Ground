@@ -101,7 +101,7 @@ Check Logs, create alerts. etc. in [Application Insights](https://docs.microsoft
   ```kusto
     traces
   | extend mlflow_experiment_id = customDimensions.mlflow_experiment_id
-  | where timestamp > ago(30m) 
+  | where timestamp > ago(30m)
   | where mlflow_experiment_id == <mlflow experiment id>
   | limit 1000
   ```
@@ -112,7 +112,7 @@ Check Logs, create alerts. etc. in [Application Insights](https://docs.microsoft
   traces
   | extend mlflow_run_id = customDimensions.mlflow_run_id
   | extend mlflow_experiment_id = customDimensions.mlflow_experiment_id
-  | where timestamp > ago(30m) 
+  | where timestamp > ago(30m)
   | where mlflow_experiment_id == <mlflow experiment id>
   | where mlflow_run_id == "<mlflow run id>"
   | limit 1000
@@ -123,7 +123,7 @@ Check Logs, create alerts. etc. in [Application Insights](https://docs.microsoft
   Kusto Query for checking exception log if any
 
   ```kusto
-  exceptions 
+  exceptions
   | where timestamp > ago(30m)
   | limit 1000
   ```
@@ -133,8 +133,8 @@ Check Logs, create alerts. etc. in [Application Insights](https://docs.microsoft
   Sample Kusto Query for checking duration of different stages in MLOps
 
   ```kusto
-  dependencies 
-  | where timestamp > ago(30m) 
+  dependencies
+  | where timestamp > ago(30m)
   | where cloud_RoleName == 'TaxiFares_Training'
   | limit 1000
   ```
@@ -202,11 +202,11 @@ To correlate dependencies, exceptions and traces, `operation_Id` can be used a f
 
 ## Contributors
 
-- [Julien Chomarat](https://github.com/jchomarat)  
-- [Benjamin Guinebertière](https://github.com/benjguin)  
-- [Ankit Sinha](https://github.com/ankitbko)  
-- [Prabal Deb](https://github.com/prabdeb)  
-- [Megha Patil](https://github.com/meghapatilcode)  
-- [Srikantan Sankaran](https://github.com/ssrikantan)   
-- [Frédéric Le Coquil](https://github.com/flecoqui)  
+- [Julien Chomarat](https://github.com/jchomarat)
+- [Benjamin Guinebertière](https://github.com/benjguin)
+- [Ankit Sinha](https://github.com/ankitbko)
+- [Prabal Deb](https://github.com/prabdeb)
+- [Megha Patil](https://github.com/meghapatilcode)
+- [Srikantan Sankaran](https://github.com/ssrikantan)
+- [Frédéric Le Coquil](https://github.com/flecoqui)
 - [Anand Chugh](https://github.com/anandchugh)

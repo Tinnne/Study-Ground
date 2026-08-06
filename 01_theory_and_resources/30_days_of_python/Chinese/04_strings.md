@@ -309,7 +309,7 @@ print(challenge.capitalize()) # 'Thirty days of python'
 ```py
 challenge = 'thirty days of python'
 print(challenge.count('y')) # 3
-print(challenge.count('y', 7, 14)) # 1, 
+print(challenge.count('y', 7, 14)) # 1,
 print(challenge.count('th')) # 2`
 ```
 
@@ -605,5 +605,3 @@ The area of a circle with radius 10 is 314 meters square.
 🎉 恭喜 ! 🎉
 
 [<< 第三天](./03_operators.md) | [第五天 >>](./05_lists.md)
-
-

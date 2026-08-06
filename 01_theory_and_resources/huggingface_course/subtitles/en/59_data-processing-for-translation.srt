@@ -244,4 +244,3 @@ on your Keras model.
 55
 00:02:21,057 --> 00:02:23,724
 (air whooshing)
-

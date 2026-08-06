@@ -339,4 +339,3 @@ and we take the answer with the best score
 76
 00:03:14,910 --> 00:03:16,203
 as a final solution.
-

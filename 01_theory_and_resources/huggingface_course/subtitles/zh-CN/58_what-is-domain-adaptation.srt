@@ -175,7 +175,7 @@ The dataset picked for the fine-tuning is a dataset
 
 36
 00:01:33,780 --> 00:01:36,660
-一个包含技术文本的数据集  
+一个包含技术文本的数据集
 of technical texts where special attention was picked
 
 37
@@ -197,4 +197,3 @@ and translated both plugin and email.
 00:01:45,942 --> 00:01:50,592
 （空气呼啸）
 (air whooshing)
-

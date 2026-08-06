@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select name 
+select name
 from employee
 where id in (
     select managerid

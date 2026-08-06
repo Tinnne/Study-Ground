@@ -142,7 +142,7 @@ def power(x):
 
 cube = power(2)(3)   # تابع power اکنون برای اجرا به ۲ آرگومان نیاز دارد، در پرانتزهای جداگانه
 print(cube)          # 8
-two_power_of_five = power(2)(5) 
+two_power_of_five = power(2)(5)
 print(two_power_of_five)  # 32
 ```
 

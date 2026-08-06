@@ -38,7 +38,7 @@ Et à droite, c'est un modèle pré-entraîné finetuné.
 Comme nous pouvons le constater, l'utilisation de l'apprentissage par transfert sur le modèle pré-entraîné donne de meilleurs résultats.
 
 0:01:04.360,0:01:06.159
-Et ce n'est même pas important si vous entraînez plus longtemps. 
+Et ce n'est même pas important si vous entraînez plus longtemps.
 
 0:01:06.159,0:01:14.240
 L'entraînement à partir de zéro est maintenu autour de 70% de précision alors que le modèle de ré-entraîné bat facilement les 86%.
@@ -47,7 +47,7 @@ L'entraînement à partir de zéro est maintenu autour de 70% de précision alor
 En effet, les modèles pré-entraînés sont généralement entraînés sur de grandes quantités de données, mais fournissent un modèle avec une compréhension statistique de la langue utilisée pendant le pré-entraînement.
 
 0:01:24.240,0:01:30.000
-Dans le domaine de la vision par ordinateur, l'apprentissage par transfert est appliqué avec succès depuis près de 10 ans. 
+Dans le domaine de la vision par ordinateur, l'apprentissage par transfert est appliqué avec succès depuis près de 10 ans.
 
 0:01:30.000,0:01:36.880
 Les modèles sont fréquemment ré-entraînés sur ImageNet, un jeu de données contenant 1,2 million d'images photographiques.

@@ -70,7 +70,7 @@ a language from another century for example.
 
 15
 00:00:56,490 --> 00:00:58,320
-如果我让 tokenizer 训练在 
+如果我让 tokenizer 训练在
 If I take the tokenizer trained on
 
 16
@@ -195,7 +195,7 @@ with accents and capital letters with unknown tokens.
 
 40
 00:02:22,050 --> 00:02:24,770
-最后，如果我们再次使用这个 tokenizer 
+最后，如果我们再次使用这个 tokenizer
 Finally, if we use again this tokenizer
 
 41
@@ -215,7 +215,7 @@ four for paracetamol, and four for pharyngitis.
 
 44
 00:02:37,110 --> 00:02:39,360
-目前的大多数 tokenizer 被 
+目前的大多数 tokenizer 被
 Most of the tokenizers used by the current
 
 45
@@ -515,7 +515,7 @@ to re-train a tokenizer similar to GPT-2 one.
 
 104
 00:05:55,110 --> 00:05:57,660
-使用 GPT-2 的原始 tokenizer 
+使用 GPT-2 的原始 tokenizer
 With the original tokenizer of GPT-2
 
 105
@@ -562,4 +562,3 @@ you now know how to train your very own tokenizers now.
 00:06:19,498 --> 00:06:22,165
 （空气呼啸）
 (air whooshing)
-

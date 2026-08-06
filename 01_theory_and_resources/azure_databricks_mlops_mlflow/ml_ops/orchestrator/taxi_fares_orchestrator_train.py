@@ -1,5 +1,6 @@
 # Databricks notebook source
 """Orchestrator notebook for taxifares training."""
+
 # Initialization of dbutils to avoid linting errors during developing in vscode
 from pyspark.sql import SparkSession
 
@@ -40,8 +41,7 @@ dbutils.widgets.text("training_num_rounds", "100")
 # COMMAND ----------
 
 # Get wheel package parameters
-wheel_package_dbfs_base_path = dbutils.widgets.get(
-    "wheel_package_dbfs_base_path")
+wheel_package_dbfs_base_path = dbutils.widgets.get("wheel_package_dbfs_base_path")
 wheel_package_taxi_fares_version = dbutils.widgets.get(
     "wheel_package_taxi_fares_version"
 )
@@ -51,31 +51,30 @@ wheel_package_taxi_fares_mlops_version = dbutils.widgets.get(
 
 # COMMAND ----------
 
-# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares-$wheel_package_taxi_fares_version-py3-none-any.whl # noqa: E501
-# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares_mlops-$wheel_package_taxi_fares_mlops_version-py3-none-any.whl # noqa: E501
+# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares-$wheel_package_taxi_fares_version-py3-none-any.whl
+# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares_mlops-$wheel_package_taxi_fares_mlops_version-py3-none-any.whl
 
 # COMMAND ----------
 
 # Imports
-import shutil  # noqa: E402
-from datetime import datetime  # noqa: E402
-from pathlib import Path  # noqa: E402
+import shutil
+from datetime import datetime
+from pathlib import Path
 
-import mlflow  # noqa: E402
-from databricks import feature_store  # noqa: E402
-from databricks.feature_store import FeatureLookup  # noqa: E402
-from monitoring.app_logger import AppLogger, get_disabled_logger  # noqa: E402
-from taxi_fares.utils.pyspark_utils import rounded_taxi_data  # noqa: E402
-from taxi_fares_mlops.feature_engineering import run as run_feature_engineering  # noqa
-from taxi_fares_mlops.publish_model import run as run_publish_model  # noqa: E402
-from taxi_fares_mlops.training import run as run_training  # noqa: E402
+import mlflow
+from databricks import feature_store
+from databricks.feature_store import FeatureLookup
+from monitoring.app_logger import AppLogger, get_disabled_logger
+from taxi_fares.utils.pyspark_utils import rounded_taxi_data
+from taxi_fares_mlops.feature_engineering import run as run_feature_engineering
+from taxi_fares_mlops.publish_model import run as run_publish_model
+from taxi_fares_mlops.training import run as run_training
 
 # COMMAND ----------
 
 # Get other parameters
 mlflow_experiment_id = dbutils.widgets.get("mlflow_experiment_id")
-execute_feature_engineering = dbutils.widgets.get(
-    "execute_feature_engineering")
+execute_feature_engineering = dbutils.widgets.get("execute_feature_engineering")
 training_data_start_date = dbutils.widgets.get("training_data_start_date")
 training_data_end_date = dbutils.widgets.get("training_data_end_date")
 taxi_fares_raw_data = dbutils.widgets.get("taxi_fares_raw_data")
@@ -161,8 +160,7 @@ if execute_feature_engineering == "true":
         with tracer.span("run_feature_engineering"):
             feature_engineered_data = run_feature_engineering(
                 df_input=raw_data,
-                start_date=datetime.strptime(
-                    training_data_start_date, "%Y-%m-%d"),
+                start_date=datetime.strptime(training_data_start_date, "%Y-%m-%d"),
                 end_date=datetime.strptime(training_data_end_date, "%Y-%m-%d"),
                 mlflow=mlflow,
                 mlflow_log_tmp_dir=mlflow_log_tmp_dir,
@@ -219,10 +217,8 @@ if execute_feature_engineering == "true":
         )
     except Exception as ex:
         clean()
-        logger.exception(
-            f"ERROR - in feature saving into feature store - {ex}")
-        raise Exception(
-            f"ERROR - in feature saving into feature store - {ex}") from ex
+        logger.exception(f"ERROR - in feature saving into feature store - {ex}")
+        raise Exception(f"ERROR - in feature saving into feature store - {ex}") from ex
 else:
     logger.info("Skipping feature saving into feature store")
 
@@ -247,8 +243,7 @@ try:
     dropoff_feature_lookups = [
         FeatureLookup(
             table_name=dropoff_features_table,
-            feature_names=["count_trips_window_30m_dropoff_zip",
-                           "dropoff_is_weekend"],
+            feature_names=["count_trips_window_30m_dropoff_zip", "dropoff_is_weekend"],
             lookup_key=["dropoff_zip", "rounded_dropoff_datetime"],
         ),
     ]
@@ -272,15 +267,14 @@ try:
     training_df = training_set.load_df()
 
     logger.info(
-        f"Shape of training dataframe, rows: {training_df.count()}, cols: {len(training_df.columns)}"  # noqa: E501
+        f"Shape of training dataframe, rows: {training_df.count()}, cols: {len(training_df.columns)}"
     )
     mlflow.log_param("training_data_rows", training_df.count())
     mlflow.log_param("training_data_columns", len(training_df.columns))
 except Exception as ex:
     clean()
     logger.exception(f"ERROR - in feature loading from feature store - {ex}")
-    raise Exception(
-        f"ERROR - in feature loading from feature store - {ex}") from ex
+    raise Exception(f"ERROR - in feature loading from feature store - {ex}") from ex
 
 # COMMAND ----------
 

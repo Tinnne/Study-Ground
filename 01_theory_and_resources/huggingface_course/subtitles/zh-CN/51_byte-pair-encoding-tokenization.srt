@@ -325,7 +325,7 @@ Here, we stopped when our vocabulary reached 21 tokens.
 
 66
 00:04:11,040 --> 00:04:13,920
-我们现在可以看到，比起训练开始时 
+我们现在可以看到，比起训练开始时
 We can see now that the words of our corpus
 
 67
@@ -432,4 +432,3 @@ has no more secret for you!
 00:05:17,739 --> 00:05:20,406
 （空气呼啸）
 (air whooshing)
-

@@ -1,15 +1,15 @@
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
-🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)  
-🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)  
-🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)  
-🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)  
-🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)  
-🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)  
-🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)  
-🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)  
-🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)  
-🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)  
+🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)
+🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)
+🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)
+🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)
+🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)
+🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)
+🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
+🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)
+🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)
+🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 
 ---
 
@@ -178,10 +178,10 @@ d = time(10, 30, 50, 200555)
 print("d =", d)
 ```
 
-output  
-a = 00:00:00  
-b = 10:30:50  
-c = 10:30:50  
+output
+a = 00:00:00
+b = 10:30:50
+c = 10:30:50
 d = 10:30:50.200555
 
 ### Difference between two datetime
@@ -461,7 +461,7 @@ The country Finland has been found at index 1.
 ## Zip
 Sometimes we like to combine to lists when we loop through. See the example below:
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon']                    
+fruits = ['banana', 'orange', 'mango', 'lemon']
 vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot']
 fruits_and_veges = []
 for f, v in zip(fruits, vegetables):
@@ -487,7 +487,7 @@ import re
 ```
 ### re functions
 To find a pattern we use different set of *re* functions that allows to search a string for match.
-* *re.match()*:searches only in the beginning of the first line of the string and return match object if found, else return none. 
+* *re.match()*:searches only in the beginning of the first line of the string and return match object if found, else return none.
 * *re.search*:Returns a Match object if there is a match anywhere in the string including or in multiline string.
 * *re.findall*:Returns a list containing all matches
 * *re.split*:	Returns a list where the string has been split at each match
@@ -617,7 +617,7 @@ print(re.split('\n', txt))
 ```
 ## Writing RegEx pattern
 To declare a string variable we use a single or double quote. To declare RegEx variable *r''*.
-The following pattern only identifies apple with lowercase, to make it case insensitive either we should rewrite our pattern or we should add a flag.  
+The following pattern only identifies apple with lowercase, to make it case insensitive either we should rewrite our pattern or we should add a flag.
 ```py
 regex_pattern = r'apple'
 txt = 'Apple and banana are fruits. An old cliche says an apple a day a doctor way has been replaced by a banana a day keeps the doctor far far away. '
@@ -709,7 +709,7 @@ txt = '''Apple and banana are fruits'''
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['an', 'an', 'an', 'a ', 'ar']
 
-regex_pattern = r'[a].+'  # . any character, + any character one or more times 
+regex_pattern = r'[a].+'  # . any character, + any character one or more times
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['and banana are fruits']
 
@@ -718,7 +718,7 @@ print(matches)  # ['and banana are fruits']
 Zero or many times. The pattern could may not occur or it can occur many times.
 ```py
 
-regex_pattern = r'[a].*'  # . any character, + any character one or more times 
+regex_pattern = r'[a].*'  # . any character, + any character one or more times
 txt = '''Apple and banana are fruits'''
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['and banana are fruits']
@@ -750,7 +750,7 @@ print(matches)  # ['6', '2019']
 ```
 ### Cart ^
 * Starts with
-  
+
 ```py
 txt = 'This regular expression example was made in December 6,  2019.'
 regex_pattern = r'^This'  # ^ means starts with
@@ -816,9 +816,7 @@ distance = 12
     I am a teacher and I love teaching There is nothing as more rewarding as educating and empowering people I found teaching more interesting than any other jobs Does this motivate you to be a teacher
     print(most_frequent_words(cleaned_text)) # [(3, 'I'), (2, 'teaching'), (2, 'teacher')]
     ```
-   
+
 [<< Part 5 ](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md) | [Part 7 >>](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
 
 ---
-
-

@@ -275,7 +275,7 @@ WordPiece follows these rules.
 
 56
 00:03:20,310 --> 00:03:22,530
-我们将寻找最长的 token 
+我们将寻找最长的 token
 We will look for the longest possible token
 
 57
@@ -295,7 +295,7 @@ and so on until we reach the end.
 
 60
 00:03:32,100 --> 00:03:35,973
-就是这样。 Huggingface 分为四个子 token 。 
+就是这样。 Huggingface 分为四个子 token 。
 And that's it. Huggingface is divided into four sub-tokens.
 
 61
@@ -317,4 +317,3 @@ what is behind the work, WordPiece.
 00:03:45,114 --> 00:03:47,864
 （空气呼啸）
 (air whooshing)
-

@@ -629,4 +629,4 @@ db.students.drop()
 
 🎉 恭喜！🎉
 
-[<< 第 26 天](./26_python_web_cn.md) | [第 28 天 >>](./28_API_cn.md) 
+[<< 第 26 天](./26_python_web_cn.md) | [第 28 天 >>](./28_API_cn.md)

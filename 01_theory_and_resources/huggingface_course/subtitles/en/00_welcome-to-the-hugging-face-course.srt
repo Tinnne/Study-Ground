@@ -452,4 +452,3 @@ I worked as a Data Scientist
 00:04:23,460 --> 00:04:26,733
 in Switzerland and have taught
 Data Science at University.
-

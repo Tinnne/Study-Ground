@@ -320,4 +320,3 @@ very similar words
 00:03:20,700 --> 00:03:23,103
 by recognizing similar
 tokens, making them up.
-

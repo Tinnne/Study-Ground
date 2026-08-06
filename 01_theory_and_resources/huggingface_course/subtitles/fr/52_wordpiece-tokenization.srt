@@ -120,4 +120,4 @@ fin ! Et c'est tout, « huggingface » est divisé en 4 sous-tokens. Cette vid�
 
 31
 00:03:38,240 --> 00:03:43,040
-terminer, j'espère qu'elle vous a aidé à mieux comprendre ce qui se cache derrière le mot WordPiece ! 
+terminer, j'espère qu'elle vous a aidé à mieux comprendre ce qui se cache derrière le mot WordPiece !

@@ -660,7 +660,7 @@ to go into the specifics of that or why we do it.
 
 133
 00:05:33,903 --> 00:05:36,660
-如果你好奇的话，可以随时查看原始的 
+如果你好奇的话，可以随时查看原始的
 You can always check out the original BERT paper
 
 134
@@ -732,4 +732,3 @@ and which one to choose for your specific task.
 00:06:11,765 --> 00:06:14,598
 （嘶嘶声）
 (whooshing sound)
-

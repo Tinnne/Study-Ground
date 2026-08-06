@@ -152,7 +152,7 @@ Généralement, l'ajout de fichiers est plus simple lorsque vous utilisez la bib
 
 39
 00:02:42,670 --> 00:02:47,310
-Nous allons montrer comment faire cela en utilisant la bibliothèque Python `huggingface-hub` 
+Nous allons montrer comment faire cela en utilisant la bibliothèque Python `huggingface-hub`
 
 40
 00:02:47,310 --> 00:02:53,560

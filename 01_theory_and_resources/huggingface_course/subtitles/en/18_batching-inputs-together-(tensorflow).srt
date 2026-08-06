@@ -278,4 +278,3 @@ to the smaller sentences
 63
 00:02:42,180 --> 00:02:44,373
 and create the appropriate attention mask.
-

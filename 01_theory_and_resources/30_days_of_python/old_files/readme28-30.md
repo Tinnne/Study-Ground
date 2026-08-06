@@ -1,15 +1,15 @@
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
-🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)  
-🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)  
-🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)  
-🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)  
-🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)  
-🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)  
-🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)  
-🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)  
-🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)  
-🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)  
+🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)
+🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)
+🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)
+🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)
+🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)
+🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)
+🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
+🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)
+🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)
+🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 - [📘 Day 28](#%f0%9f%93%98-day-28)
 - [Application Programming Interface(API)](#application-programming-interfaceapi)
   - [API](#api)
@@ -39,22 +39,22 @@
 ## API
 Application Programming Interface(API). The kind of API will cover in this section is going to be Web APIS.
 Web APIs are the defined interfaces through which interactions happen between an enterprise and applications that use its assets, which also is a Service Level Agreement (SLA) to specify the functional provider and expose the service path or URL for its API users.
-In the context of web development, an API is defined as a set of specifications, such as Hypertext Transfer Protocol (HTTP) request messages, along with a definition of the structure of response messages, usually in an XML or a JavaScript Object Notation (JSON) format. 
+In the context of web development, an API is defined as a set of specifications, such as Hypertext Transfer Protocol (HTTP) request messages, along with a definition of the structure of response messages, usually in an XML or a JavaScript Object Notation (JSON) format.
 Web API has been moving away from Simple Object Access Protocol (SOAP) based web services and service-oriented architecture (SOA) towards more direct representational state transfer (REST) style web resources.
 Social media services, web APIs have allowed web communities to share content and data between communities and different platforms. Using API, content that is created in one place dynamically can be posted and updated to multiple locations on the web.
 For example, Twitter's REST API allows developers to access core Twitter data and the Search API provides methods for developers to interact with Twitter Search and trends data. Many applications provide API end points. An example [API](https://restcountries.eu/rest/v2/all).
 In this section, we will cove a RESTful API that uses HTTP request methods to GET, PUT, POST and DELETE data.
 
 ## Building API
-RESTful API is an application program interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. In the previous sections, we have learned about python, flask and mongoDB. We will use the knowledge we acquire to develop a RESTful API using python flask and mongoDB. Every application which has CRUD(Create, Read, Update, Delete) operation has an API to create data, to get data, to update data or to delete data from database. 
+RESTful API is an application program interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. In the previous sections, we have learned about python, flask and mongoDB. We will use the knowledge we acquire to develop a RESTful API using python flask and mongoDB. Every application which has CRUD(Create, Read, Update, Delete) operation has an API to create data, to get data, to update data or to delete data from database.
 
 To build an API, it is good to understand HTTP protocol.
 ## HTTP(Hypertext Transfer Protocol)
-HTTP is an established communication protocol between a client and a server. A client in this case is a browser and server is the place where you access data. HTTP is a network protocol used to deliver resources which could be files on the World Wide Web, whether they're HTML files, image files, query results, scripts, or other file types. 
+HTTP is an established communication protocol between a client and a server. A client in this case is a browser and server is the place where you access data. HTTP is a network protocol used to deliver resources which could be files on the World Wide Web, whether they're HTML files, image files, query results, scripts, or other file types.
 
-A browser is an HTTP client because it sends requests to an HTTP server (Web server), which then sends responses back to the client. 
+A browser is an HTTP client because it sends requests to an HTTP server (Web server), which then sends responses back to the client.
 
-## Structure of HTTP 
+## Structure of HTTP
 HTTP uses client-server model. An HTTP client opens a connection and sends a request message to an HTTP server and the HTTP server returns message which is the requested resources. When the request response cycle completes the server closes the connection.
 
 ![HTTP request response cycle](./images/http_request_response_cycle.png)
@@ -71,16 +71,16 @@ Let's an example of request and response messages by navigating this site:https:
 ![Request and Response header](./images/request_response_header.png)
 
 ## Initial Request Line(Status Line)
-The initial request line is different from  the response. 
-A request line has three parts, separated by spaces: 
+The initial request line is different from  the response.
+A request line has three parts, separated by spaces:
 * method name(GET, POST, HEAD)
-* path of the requested resource, 
+* path of the requested resource,
 * the version of HTTP being used. eg GET / HTTP/1.1
-* 
+*
 GET is the most common HTTP to get or read resource and POST a common request method to create resource.
 
 ### Initial Response Line(Status Line)
-The initial response line, called the status line, also has three parts separated by spaces: 
+The initial response line, called the status line, also has three parts separated by spaces:
 * HTTP version
 * Response status code that gives the result of the request, and a reason which describes the status code. Example of  status lines are:
 HTTP/1.0 200 OK
@@ -127,7 +127,7 @@ The GET, POST, PUT and DELETE are the HTTP request methods which we are going to
 
 3. PUT: Replaces all current representations of the target resource with the uploaded content and we use it modify or update data.
 
-4. DELETE: Removes data 
+4. DELETE: Removes data
 
 
 ## 💻 Exercises: Day 28
@@ -140,7 +140,7 @@ The GET, POST, PUT and DELETE are the HTTP request methods which we are going to
 An example [API](https://restcountries.eu/rest/v2/all).
 In this section, we will cove a RESTful API that uses HTTP request methods to GET, PUT, POST and DELETE data.
 
-RESTful API is an application program interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. In the previous sections, we have learned about python, flask and mongoDB. We will use the knowledge we acquire to develop a RESTful API using python flask and mongoDB. Every application which has CRUD(Create, Read, Update, Delete) operation has an API to create data, to get data, to update data or to delete data from database. 
+RESTful API is an application program interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. In the previous sections, we have learned about python, flask and mongoDB. We will use the knowledge we acquire to develop a RESTful API using python flask and mongoDB. Every application which has CRUD(Create, Read, Update, Delete) operation has an API to create data, to get data, to update data or to delete data from database.
 
 The browser can handle only get request. Therefore, we have to have a tool which can help us to handle all request methods(GET, POST, PUT, DELETE). [Postman](https://www.getpostman.com/) is a very popular tool when it comes to API development. So, if you like to do this section you need to [download postman](https://www.getpostman.com/)
 ![Postman](./images/postman.png)
@@ -180,7 +180,7 @@ import json
 
 app = Flask(__name__)
 
-@app.route('/api/v1.0/students', methods = ['GET']) 
+@app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
     student_list = [
         {
@@ -204,7 +204,7 @@ def students ():
     ]
     return Response(json.dumps(student_list), mimetype='application/json')
 
-   
+
 if __name__ == '__main__':
     # for deployment
     # to make it work for both production and development
@@ -232,17 +232,17 @@ import pymongo
 
 app = Flask(__name__)
 
-# 
+#
 MONGODB_URI='mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
 
 @app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
-    
+
     return Response(json.dumps(student), mimetype='application/json')
 
-   
+
 if __name__ == '__main__':
     # for deployment
     # to make it work for both production and development
@@ -298,20 +298,20 @@ import pymongo
 
 app = Flask(__name__)
 
-# 
+#
 MONGODB_URI='mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
 
-@app.route('/api/v1.0/students', methods = ['GET']) 
+@app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
-    
+
     return Response(json.dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students/<id>', methods = ['GET']) 
+@app.route('/api/v1.0/students/<id>', methods = ['GET'])
 def single_student (id):
     student = db.students.find({'_id':ObjectId(id)})
     return Response(dumps(student), mimetype='application/json')
-   
+
 if __name__ == '__main__':
     # for deployment
     # to make it work for both production and development
@@ -348,20 +348,20 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# 
+#
 MONGODB_URI='mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
 
-@app.route('/api/v1.0/students', methods = ['GET']) 
+@app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
-    
+
     return Response(json.dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students/<id>', methods = ['GET']) 
+@app.route('/api/v1.0/students/<id>', methods = ['GET'])
 def single_student (id):
     student = db.students.find({'_id':ObjectId(id)})
     return Response(dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students', methods = ['POST']) 
+@app.route('/api/v1.0/students', methods = ['POST'])
 def create_student ():
     name = request.form['name']
     country = request.form['country']
@@ -404,20 +404,20 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# 
+#
 MONGODB_URI='mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
 
-@app.route('/api/v1.0/students', methods = ['GET']) 
+@app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
-    
+
     return Response(json.dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students/<id>', methods = ['GET']) 
+@app.route('/api/v1.0/students/<id>', methods = ['GET'])
 def single_student (id):
     student = db.students.find({'_id':ObjectId(id)})
     return Response(dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students', methods = ['POST']) 
+@app.route('/api/v1.0/students', methods = ['POST'])
 def create_student ():
     name = request.form['name']
     country = request.form['country']
@@ -437,7 +437,7 @@ def create_student ():
 
     }
     db.students.insert_one(student)
-    return 
+    return
 @app.route('/api/v1.0/students/<id>', methods = ['PUT']) # this decorator create the home route
 def update_student (id):
     query = {"_id":ObjectId(id)}
@@ -460,7 +460,7 @@ def update_student (id):
     }
     db.students.update_one(query, student)
     # return Response(dumps({"result":"a new student has been created"}), mimetype='application/json')
-    return 
+    return
 def update_student (id):
 if __name__ == '__main__':
     # for deployment
@@ -484,20 +484,20 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# 
+#
 MONGODB_URI='mongodb+srv://asabeneh:your_password@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
 
-@app.route('/api/v1.0/students', methods = ['GET']) 
+@app.route('/api/v1.0/students', methods = ['GET'])
 def students ():
-    
+
     return Response(json.dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students/<id>', methods = ['GET']) 
+@app.route('/api/v1.0/students/<id>', methods = ['GET'])
 def single_student (id):
     student = db.students.find({'_id':ObjectId(id)})
     return Response(dumps(student), mimetype='application/json')
-@app.route('/api/v1.0/students', methods = ['POST']) 
+@app.route('/api/v1.0/students', methods = ['POST'])
 def create_student ():
     name = request.form['name']
     country = request.form['country']
@@ -517,7 +517,7 @@ def create_student ():
 
     }
     db.students.insert_one(student)
-    return 
+    return
 @app.route('/api/v1.0/students/<id>', methods = ['PUT']) # this decorator create the home route
 def update_student (id):
     query = {"_id":ObjectId(id)}
@@ -540,7 +540,7 @@ def update_student (id):
     }
     db.students.update_one(query, student)
     # return Response(dumps({"result":"a new student has been created"}), mimetype='application/json')
-    return 
+    return
 @app.route('/api/v1.0/students/<id>', methods = ['PUT']) # this decorator create the home route
 def update_student (id):
     query = {"_id":ObjectId(id)}
@@ -564,7 +564,7 @@ def update_student (id):
     db.students.update_one(query, student)
     # return Response(dumps({"result":"a new student has been created"}), mimetype='application/json')
     return ;
-@app.route('/api/v1.0/students/<id>', methods = ['DELETE']) 
+@app.route('/api/v1.0/students/<id>', methods = ['DELETE'])
 def delete_student (id):
     db.students.delete_one({"_id":ObjectId(id)})
     return
@@ -589,5 +589,3 @@ GIVE FEEDBACK: http://thirtydayofpython-api.herokuapp.com/feedback
 [<< Part 9 ](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-25.md) | [Part 10 >>](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 
 ---
-
-

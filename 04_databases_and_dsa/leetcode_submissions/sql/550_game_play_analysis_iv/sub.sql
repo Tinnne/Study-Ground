@@ -1,7 +1,7 @@
 # Write your MySQL query statement below
 
 with logins as(
-    select 
+    select
         player_id,
         event_date,
         lead(event_date) over(partition by player_id order by event_date) next_login,

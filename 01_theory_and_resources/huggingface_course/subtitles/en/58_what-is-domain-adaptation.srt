@@ -182,4 +182,3 @@ and translated both plugin and email.
 41
 00:01:49,181 --> 00:01:50,592
 (air whooshing)
-

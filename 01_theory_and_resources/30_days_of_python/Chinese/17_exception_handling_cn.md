@@ -261,7 +261,7 @@ for index, i in enumerate(countries):
 有时，我们可能需要将列表组合起来。看看以下示例：
 
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon', 'lime']                    
+fruits = ['banana', 'orange', 'mango', 'lemon', 'lime']
 vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot']
 fruits_and_veges = []
 for f, v in zip(fruits, vegetables):
@@ -282,4 +282,4 @@ print(fruits_and_veges)
 
 🎉 恭喜！🎉
 
-[<< 第 16 天](./16_python_datetime_cn.md) | [第 18 天 >>](./18_regular_expressions_cn.md) 
+[<< 第 16 天](./16_python_datetime_cn.md) | [第 18 天 >>](./18_regular_expressions_cn.md)

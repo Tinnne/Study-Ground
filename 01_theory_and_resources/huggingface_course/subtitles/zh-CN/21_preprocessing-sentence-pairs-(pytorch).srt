@@ -205,7 +205,7 @@ to the tokenizer.
 
 42
 00:01:53,430 --> 00:01:55,470
-在我们已经研究过的输入 ID 
+在我们已经研究过的输入 ID
 On top of the input IDs and the attention mask
 
 43
@@ -322,4 +322,3 @@ and attention masks for the two sentences.
 00:02:54,900 --> 00:02:57,573
 然后就可以通过我们的模型了。
 This is then all ready to pass through our model.
-

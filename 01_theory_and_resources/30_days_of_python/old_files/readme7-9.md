@@ -1,15 +1,15 @@
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
-🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)  
-🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)  
-🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)  
-🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)  
-🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)  
-🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)  
-🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)  
-🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)  
-🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)  
-🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md) 
+🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)
+🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)
+🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)
+🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)
+🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)
+🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)
+🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
+🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)
+🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)
+🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 
 ---
 - [📘 Day 7](#%f0%9f%93%98-day-7)
@@ -65,7 +65,7 @@ We use curly bracket, {}  to create a set.
 * Creating an empty set
 ```py
 # syntax
-st = {} 
+st = {}
 # or
 st = set()
 ```
@@ -237,7 +237,7 @@ dragon = {'d', 'r', 'a', 'g', 'o','n'}
 python.intersection(dragon)     # {'o', 'n'}
 ```
 
-### Checking subset and super set 
+### Checking subset and super set
 A set can be a subset or super set of other sets:
 * Subset: *issubset()*
 * Super set: *issuperset*
@@ -261,7 +261,7 @@ dragon = {'d', 'r', 'a', 'g', 'o','n'}
 python.issubset(dragon)     # False
 ```
 
-### Checking difference between two sets 
+### Checking difference between two sets
 It return the difference between the two sets.
 
 ```py
@@ -282,7 +282,7 @@ python.difference(dragon)     # {'p', 'y', 't'}
 dragon.difference(python)     # {'d', 'r', 'a', 'g'}
 ```
 
-### Finding Symmetric difference between two sets 
+### Finding Symmetric difference between two sets
 It return the the symmetric difference between the two sets, it means that it return a set that contains all items from both sets, except items that are present in both set, mathematically: (A\B) U (B\A)
 
 ```py
@@ -342,7 +342,7 @@ age = [22, 19, 24, 25, 26, 24, 25, 24]
 10. Join A with B and B with A
 11. What is the symmetric difference between A and B
 12. Delete the sets completely
-13. Convert the ages to set and compare the length of the list and the set, which is larger ? 
+13. Convert the ages to set and compare the length of the list and the set, which is larger ?
 14. Explain the difference among the following data types: string, list, tuple and set
 15. *I am a teacher and I love to inspire and teach people.* How many unique words have been used in the sentence.
 
@@ -608,7 +608,7 @@ print(values)     # dict_values(['item1', 'item2', 'item3', 'item4'])
 ## Conditionals
 By default , statements in python script executed sequentially from top to bottom. If the processing logic require so, the sequential flow of execution can be altered in two way:
 * Conditional execution: a block of one or more statements will be executed if a certain expression is true
-* Repetitive execution: a block of one or more statements will be repetitively executed as long as a certain expression is true. In this section, we will cover *if*, *else* , *elif* statements. The comparison and logical operator we learned in the previous sections will be useful here. 
+* Repetitive execution: a block of one or more statements will be repetitively executed as long as a certain expression is true. In this section, we will cover *if*, *else* , *elif* statements. The comparison and logical operator we learned in the previous sections will be useful here.
 
 ### If condition
 In python and other programming languages the key word *if* use to check if a condition is true and to execute the block code. Remember the indentation after the colon.
@@ -627,7 +627,7 @@ if a > 0:
 As you can see in the above condition, 3 is greater than 0 and it is a positive number. The condition was true and the block code was executed. However, if the condition is false, we do not see a result. In order to see the result of the falsy condition, we should have another block, which is going to be *else*.
 
 ### If Else
-If condition is true the first block will be executed, if not the else condition will run. 
+If condition is true the first block will be executed, if not the else condition will run.
 ```py
 # syntax
 if condition:
@@ -715,7 +715,7 @@ a = 0
 if a > 0 and a % 2 == 0:
         print('A is even positive integer')
 elif a > 0 and a % 2 !== 0:
-     print('A is positive integer') 
+     print('A is positive integer')
 elif a == 0:
     print('Zero')
 else:
@@ -776,7 +776,7 @@ June, July or August, the season is Summer
     fruits = ['banana', 'orange', 'mango', 'lemon']
     ```
     If a fruit doesn't exist in the list add the fruit in the list and print the modified list but if the fruit exists print('A fruit already exist in the list')
-1. Here we have a person dictionary. 
+1. Here we have a person dictionary.
     ```py
     person = {
     'first_name':'Asabeneh',
@@ -793,8 +793,8 @@ June, July or August, the season is Summer
     ```
 * Check if the person dictionary has skills,  if it has skills key check print out the middle skill in the skills list.
 * Check if the person dictionary has skills,  if it has skills key check if the person has 'Python' skill and print the skill.
-* If a person skills has only JavaScript and React,  print('He is a front end developer'), if the person skills has Node, Python, MongoDB, print ('He is a backend developer'), if the person skills has React, Node and MongoDB, Print('He is a fullstack developer'), else print('unknown title') 
-* If the person is married and if he lives in Finland, print the following: 
+* If a person skills has only JavaScript and React,  print('He is a front end developer'), if the person skills has Node, Python, MongoDB, print ('He is a backend developer'), if the person skills has React, Node and MongoDB, Print('He is a fullstack developer'), else print('unknown title')
+* If the person is married and if he lives in Finland, print the following:
     ```py
     Asabeneh Yetayeh lives in Finland. He is married.
     ```

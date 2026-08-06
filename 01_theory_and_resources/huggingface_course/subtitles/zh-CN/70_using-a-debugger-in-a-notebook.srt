@@ -357,4 +357,3 @@ in the terminal.
 00:03:23,850 --> 00:03:25,943
 查看下面的视频链接以了解操作方法。
 Check out the video link below to learn how.
-

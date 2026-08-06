@@ -1,4 +1,5 @@
 """This module is used to log traces into Azure Application Insights."""
+
 import logging
 import uuid
 from os import getenv
@@ -20,8 +21,7 @@ class CustomDimensionsFilter(logging.Filter):
 
     def filter(self, record):
         """Add the default custom_dimensions into the current log record."""
-        dim = {**self.custom_dimensions, **
-               getattr(record, "custom_dimensions", {})}
+        dim = {**self.custom_dimensions, **getattr(record, "custom_dimensions", {})}
         record.custom_dimensions = dim
         return True
 
@@ -44,7 +44,6 @@ class AppLogger:
         self.config = {"log_level": logging.INFO, "logging_enabled": "true"}
         self.APPINSIGHTS_INSTRUMENTATION_KEY = "APPINSIGHTS_INSTRUMENTATION_KEY"
         self.update_config(config)
-        pass
 
     def _initialize_azure_log_handler(self, component_name, custom_dimensions):
         """Initialize azure log handler."""
@@ -72,8 +71,7 @@ class AppLogger:
         log_exporter = AzureExporter(
             connection_string=app_insights_cs, export_interval=0.0
         )
-        log_exporter.add_telemetry_processor(
-            self._get_callback(component_name))
+        log_exporter.add_telemetry_processor(self._get_callback(component_name))
         return log_exporter
 
     def _initialize_logger(self, log_handler, component_name):
@@ -98,8 +96,7 @@ class AppLogger:
             Logger: A logger.
         """
         self.update_config(self.config)
-        handler = self._initialize_azure_log_handler(
-            component_name, custom_dimensions)
+        handler = self._initialize_azure_log_handler(component_name, custom_dimensions)
         return self._initialize_logger(handler, component_name)
 
     def get_tracer(self, component_name="TaxiFaresMlOps", parent_tracer=None):
@@ -166,6 +163,5 @@ def get_disabled_logger():
         AppLogger: A disabled AppLogger
     """
     return AppLogger(
-        config={"logging_enabled": "false",
-                "app_insights_key": str(uuid.uuid1())}
+        config={"logging_enabled": "false", "app_insights_key": str(uuid.uuid1())}
     )

@@ -8,7 +8,7 @@ WITH ranked AS (
     GROUP BY user_id
     HAVING COUNT(*) >= 5 AND AVG(course_rating) >= 4
 )
-SELECT 
+SELECT
     a.course_name AS first_course,
     b.course_name AS second_course,
     count(*) AS transition_count

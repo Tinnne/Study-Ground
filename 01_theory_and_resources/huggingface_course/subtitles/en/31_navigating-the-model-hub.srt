@@ -340,4 +340,3 @@ For BERT, this is transformers.
 77
 00:03:50,208 --> 00:03:52,791
 (upbeat music)
-

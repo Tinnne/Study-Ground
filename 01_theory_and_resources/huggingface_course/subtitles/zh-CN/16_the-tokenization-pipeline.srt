@@ -242,7 +242,7 @@ in which case, allow me to refresh your memory.
 49
 00:02:10,680 --> 00:02:15,350
 我们有缺少开头的数字和一个结尾的数字
-We had a the number at the beginning and a number at the end, that are missing,  
+We had a the number at the beginning and a number at the end, that are missing,
 
 50
 00:02:15,350 --> 00:02:17,130
@@ -378,4 +378,3 @@ look at the "Process pairs of sentences" video.
 00:03:18,003 --> 00:03:20,920
 （物体呼啸）
 (object whooshing)
-

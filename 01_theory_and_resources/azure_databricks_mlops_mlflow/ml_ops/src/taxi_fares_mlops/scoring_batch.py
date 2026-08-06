@@ -65,8 +65,7 @@ def run(
             ]
             score_df_reordered = score_df.select(cols)
             if trained_model_version is None or trained_model_version == "":
-                trained_model_version = get_latest_model_version(
-                    trained_model_name)
+                trained_model_version = get_latest_model_version(trained_model_name)
             else:
                 trained_model_version = int(trained_model_version)
             model_uri = f"models:/{trained_model_name}/{trained_model_version}"

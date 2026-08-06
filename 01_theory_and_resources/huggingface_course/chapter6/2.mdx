@@ -35,8 +35,8 @@ raw_datasets["train"]
 
 ```python out
 Dataset({
-    features: ['repository_name', 'func_path_in_repository', 'func_name', 'whole_func_string', 'language', 
-      'func_code_string', 'func_code_tokens', 'func_documentation_string', 'func_documentation_tokens', 'split_name', 
+    features: ['repository_name', 'func_path_in_repository', 'func_name', 'whole_func_string', 'language',
+      'func_code_string', 'func_code_tokens', 'func_documentation_string', 'func_documentation_tokens', 'split_name',
       'func_code_url'
     ],
     num_rows: 412178
@@ -66,7 +66,7 @@ def handle_simple_responses(
     return self._accept_responses('OKAY', info_cb, timeout_ms=timeout_ms)
 ```
 
-The first thing we need to do is transform the dataset into an _iterator_ of lists of texts -- for instance, a list of list of texts. Using lists of texts will enable our tokenizer to go faster (training on batches of texts instead of processing individual texts one by one), and it should be an iterator if we want to avoid having everything in memory at once. If your corpus is huge, you will want to take advantage of the fact that 🤗 Datasets does not load everything into RAM but stores the elements of the dataset on disk. 
+The first thing we need to do is transform the dataset into an _iterator_ of lists of texts -- for instance, a list of list of texts. Using lists of texts will enable our tokenizer to go faster (training on batches of texts instead of processing individual texts one by one), and it should be an iterator if we want to avoid having everything in memory at once. If your corpus is huge, you will want to take advantage of the fact that 🤗 Datasets does not load everything into RAM but stores the elements of the dataset on disk.
 
 Doing the following would create a list of lists of 1,000 texts each, but would load everything in memory:
 

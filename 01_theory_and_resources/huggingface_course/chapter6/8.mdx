@@ -51,7 +51,7 @@ def get_training_corpus():
         yield dataset[i : i + 1000]["text"]
 ```
 
-The function `get_training_corpus()` is a generator that will yield batches of 1,000 texts, which we will use to train the tokenizer. 
+The function `get_training_corpus()` is a generator that will yield batches of 1,000 texts, which we will use to train the tokenizer.
 
 🤗 Tokenizers can also be trained on text files directly. Here's how we can generate a text file containing all the texts/inputs from WikiText-2 that we can use locally:
 
@@ -112,7 +112,7 @@ hello how are u?
 ```
 
 > [!TIP]
-> **To go further** If you test the two versions of the previous normalizers on a string containing the unicode character `u"\u0085"` you will surely notice that these two normalizers are not exactly equivalent. 
+> **To go further** If you test the two versions of the previous normalizers on a string containing the unicode character `u"\u0085"` you will surely notice that these two normalizers are not exactly equivalent.
 > To not over-complicate the version with `normalizers.Sequence` too much , we haven't included the Regex replacements that the `BertNormalizer` requires when the `clean_text` argument is set to `True` - which is the default behavior. But don't worry: it is possible to get exactly the same normalization without using the handy `BertNormalizer` by adding two `normalizers.Replace`'s to the normalizers sequence.
 
 Next is the pre-tokenization step. Again, there is a prebuilt `BertPreTokenizer` that we can use:
@@ -210,7 +210,7 @@ print(cls_token_id, sep_token_id)
 (2, 3)
 ```
 
-To write the template for the `TemplateProcessor`, we have to specify how to treat a single sentence and a pair of sentences. For both, we write the special tokens we want to use; the first (or single) sentence is represented by `$A`, while the second sentence (if encoding a pair) is represented by `$B`. For each of these (special tokens and sentences), we also specify the corresponding token type ID after a colon. 
+To write the template for the `TemplateProcessor`, we have to specify how to treat a single sentence and a pair of sentences. For both, we write the special tokens we want to use; the first (or single) sentence is represented by `$A`, while the second sentence (if encoding a pair) is represented by `$B`. For each of these (special tokens and sentences), we also specify the corresponding token type ID after a colon.
 
 The classic BERT template is thus defined as follows:
 
@@ -248,7 +248,7 @@ print(encoding.type_ids)
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
 ```
 
-We've almost finished building this tokenizer from scratch -- the last step is to include a decoder: 
+We've almost finished building this tokenizer from scratch -- the last step is to include a decoder:
 
 ```python
 tokenizer.decoder = decoders.WordPiece(prefix="##")
@@ -340,7 +340,7 @@ trainer = trainers.BpeTrainer(vocab_size=25000, special_tokens=["<|endoftext|>"]
 tokenizer.train_from_iterator(get_training_corpus(), trainer=trainer)
 ```
 
-Like with the `WordPieceTrainer`, as well as the `vocab_size` and `special_tokens`, we can specify the `min_frequency` if we want to, or if we have an end-of-word suffix (like `</w>`), we can set it with `end_of_word_suffix`. 
+Like with the `WordPieceTrainer`, as well as the `vocab_size` and `special_tokens`, we can specify the `min_frequency` if we want to, or if we have an end-of-word suffix (like `</w>`), we can set it with `end_of_word_suffix`.
 
 This tokenizer can also be trained on text files:
 
@@ -522,7 +522,7 @@ print(encoding.type_ids)
 ```
 
 ```python out
-['▁Let', "'", 's', '▁test', '▁this', '▁to', 'ken', 'izer', '.', '.', '.', '<sep>', '▁', 'on', '▁', 'a', '▁pair', 
+['▁Let', "'", 's', '▁test', '▁this', '▁to', 'ken', 'izer', '.', '.', '.', '<sep>', '▁', 'on', '▁', 'a', '▁pair',
   '▁of', '▁sentence', 's', '!', '<sep>', '<cls>']
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2]
 ```

@@ -177,7 +177,7 @@ fruits.pop()  # یک آیتم تصادفی را از مجموعه حذف می‌
 
 ```py
 fruits = {'banana', 'orange', 'mango', 'lemon'}
-removed_item = fruits.pop() 
+removed_item = fruits.pop()
 ```
 
 ### پاک کردن آیتم‌ها در یک مجموعه

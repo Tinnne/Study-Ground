@@ -6,11 +6,11 @@ app = marimo.App()
 
 @app.cell
 def _():
-    import msal
-    import requests
-
     import os
+
+    import msal
     import pandas as pd
+    import requests
     from dotenv import load_dotenv
 
     load_dotenv()
@@ -19,7 +19,9 @@ def _():
 
 @app.cell
 def _(msal, os, requests):
-    def get_powerbi_embed_config(workspace_id, report_id, dataset_id, rls_role, user_email):
+    def get_powerbi_embed_config(
+        workspace_id, report_id, dataset_id, rls_role, user_email
+    ):
         """
         Generates a Power BI Embed URL and Embed Token with Dynamic RLS.
         """
@@ -102,34 +104,36 @@ def _(get_powerbi_embed_config, os, pd):
     all_configs = []
 
     for email in user_emails:
-
         result = get_powerbi_embed_config(
             workspace_id=os.getenv("WORKSPACE_ID"),
             report_id=os.getenv("REPORT_ID"),
             dataset_id=os.getenv("DATASET_ID"),
             rls_role=os.getenv("RLS_ROLE_NAME"),
-            user_email=email
+            user_email=email,
         )
 
         if "error" not in result:
-            all_configs.append({
-                "UserEmail": email,
-                "EmbedURL": result["embed_url"],
-                "EmbedToken": result["embed_token"],
-                "Status": "Success"
-            })
+            all_configs.append(
+                {
+                    "UserEmail": email,
+                    "EmbedURL": result["embed_url"],
+                    "EmbedToken": result["embed_token"],
+                    "Status": "Success",
+                }
+            )
         else:
-            all_configs.append({
-                "UserEmail": email,
-                "EmbedURL": None,
-                "EmbedToken": None,
-                "Status": f"Error: {result['error']}"
-            })
+            all_configs.append(
+                {
+                    "UserEmail": email,
+                    "EmbedURL": None,
+                    "EmbedToken": None,
+                    "Status": f"Error: {result['error']}",
+                }
+            )
 
     df = pd.DataFrame(all_configs)
     df.to_csv("pbi_tokens.csv", index=False)
     df
-    return
 
 
 @app.cell

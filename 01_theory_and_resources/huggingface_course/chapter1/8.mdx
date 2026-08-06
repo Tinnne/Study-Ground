@@ -13,7 +13,7 @@ In this page, we'll explore the core concepts behind LLM inference, providing a 
 
 ## Understanding the Basics
 
-Let's start with the fundamentals. Inference is the process of using a trained LLM to generate human-like text from a given input prompt. Language models use their knowledge from training to formulate responses one word at a time. The model leverages learned probabilities from billions of parameters to predict and generate the next token in a sequence. This sequential generation is what allows LLMs to produce coherent and contextually relevant text. 
+Let's start with the fundamentals. Inference is the process of using a trained LLM to generate human-like text from a given input prompt. Language models use their knowledge from training to formulate responses one word at a time. The model leverages learned probabilities from billions of parameters to predict and generate the next token in a sequence. This sequential generation is what allows LLMs to produce coherent and contextually relevant text.
 
 ## The Role of Attention
 
@@ -84,7 +84,7 @@ The decode phase involves several key steps that happen for each new token:
 3. **Token Selection**: Choosing the next token based on these probabilities
 4. **Continuation Check**: Deciding whether to continue or stop generation
 
-This phase is memory-intensive because the model needs to keep track of all previously generated tokens and their relationships. 
+This phase is memory-intensive because the model needs to keep track of all previously generated tokens and their relationships.
 
 ## Sampling Strategies
 
@@ -103,7 +103,7 @@ You can interact with the basic decoding process yourself with SmolLM2 in this S
 
 When the model needs to choose the next token, it starts with raw probabilities (called logits) for every word in its vocabulary. But how do we turn these probabilities into actual choices? Let's break down the process:
 
-![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/1.png)  
+![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/1.png)
 
 1. **Raw Logits**: Think of these as the model's initial gut feelings about each possible next word
 2. **Temperature Control**: Like a creativity dial - higher settings (>1.0) make choices more random and creative, lower settings (<1.0) make them more focused and deterministic
@@ -117,7 +117,7 @@ One common challenge with LLMs is their tendency to repeat themselves - much lik
 1. **Presence Penalty**: A fixed penalty applied to any token that has appeared before, regardless of how often. This helps prevent the model from reusing the same words.
 2. **Frequency Penalty**: A scaling penalty that increases based on how often a token has been used. The more a word appears, the less likely it is to be chosen again.
 
-![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/2.png)  
+![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/2.png)
 
 These penalties are applied early in the token selection process, adjusting the raw probabilities before other sampling strategies are applied. Think of them as gentle nudges encouraging the model to explore new vocabulary.
 
@@ -132,13 +132,13 @@ We can control generation length in several ways:
 
 For example, if we want to generate a single paragraph, we might set a maximum of 100 tokens and use "\n\n" as a stop sequence. This ensures our output stays focused and appropriately sized for its purpose.
 
-![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/3.png)  
+![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/3.png)
 
 ### Beam Search: Looking Ahead for Better Coherence
 
 While the strategies we've discussed so far make decisions one token at a time, beam search takes a more holistic approach. Instead of committing to a single choice at each step, it explores multiple possible paths simultaneously - like a chess player thinking several moves ahead.
 
-![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/4.png)  
+![image](https://huggingface.co/reasoning-course/images/resolve/main/inference/4.png)
 
 Here's how it works:
 1. At each step, maintain multiple candidate sequences (typically 5-10)
@@ -179,59 +179,59 @@ One of the most significant challenges in LLM inference is managing context leng
 - **Processing Speed**: Decreases linearly with longer contexts
 - **Resource Allocation**: Requires careful balancing of VRAM usage
 
-Recent models like [Qwen2.5-1M](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M) offer impressive 1M token context windows, but this comes at the cost of significantly slower inference times. The key is finding the right balance for your specific use case.  
+Recent models like [Qwen2.5-1M](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-1M) offer impressive 1M token context windows, but this comes at the cost of significantly slower inference times. The key is finding the right balance for your specific use case.
 
 
-<div style="max-width: 800px; margin: 20px auto; padding: 20px; 
+<div style="max-width: 800px; margin: 20px auto; padding: 20px;
 font-family: system-ui;">
-    <div style="border: 2px solid #ddd; border-radius: 8px; 
+    <div style="border: 2px solid #ddd; border-radius: 8px;
     padding: 20px; margin-bottom: 20px;">
-        <div style="display: flex; align-items: center; 
+        <div style="display: flex; align-items: center;
         margin-bottom: 15px;">
-            <div style="flex: 1; text-align: center; padding: 
+            <div style="flex: 1; text-align: center; padding:
             10px; background: #f0f0f0; border-radius: 4px;">
                 Input Text (Raw)
             </div>
             <div style="margin: 0 10px;">→</div>
-            <div style="flex: 1; text-align: center; padding: 
+            <div style="flex: 1; text-align: center; padding:
             10px; background: #e1f5fe; border-radius: 4px;">
                 Tokenized Input
             </div>
         </div>
         <div style="display: flex; margin-bottom: 15px;">
-            <div style="flex: 1; border: 1px solid #ccc; 
-            padding: 10px; margin: 5px; background: #e8f5e9; 
+            <div style="flex: 1; border: 1px solid #ccc;
+            padding: 10px; margin: 5px; background: #e8f5e9;
             border-radius: 4px; text-align: center;">
                 Context Window<br/>(e.g., 4K tokens)
                 <div style="display: flex; margin-top: 10px;">
-                    <div style="flex: 1; background: #81c784; 
-                    margin: 2px; height: 20px; border-radius: 
+                    <div style="flex: 1; background: #81c784;
+                    margin: 2px; height: 20px; border-radius:
                     2px;"></div>
-                    <div style="flex: 1; background: #81c784; 
-                    margin: 2px; height: 20px; border-radius: 
+                    <div style="flex: 1; background: #81c784;
+                    margin: 2px; height: 20px; border-radius:
                     2px;"></div>
-                    <div style="flex: 1; background: #81c784; 
-                    margin: 2px; height: 20px; border-radius: 
+                    <div style="flex: 1; background: #81c784;
+                    margin: 2px; height: 20px; border-radius:
                     2px;"></div>
-                    <div style="flex: 1; background: #81c784; 
-                    margin: 2px; height: 20px; border-radius: 
+                    <div style="flex: 1; background: #81c784;
+                    margin: 2px; height: 20px; border-radius:
                     2px;"></div>
                 </div>
             </div>
         </div>
-        <div style="display: flex; justify-content: 
-        space-between; text-align: center; font-size: 0.9em; 
+        <div style="display: flex; justify-content:
+        space-between; text-align: center; font-size: 0.9em;
         color: #666;">
             <div style="flex: 1;">
-                <div style="border: 1px solid #ffcc80; padding: 
-                8px; margin: 5px; background: #fff3e0; 
+                <div style="border: 1px solid #ffcc80; padding:
+                8px; margin: 5px; background: #fff3e0;
                 border-radius: 4px;">
                     Memory Usage<br/>∝ Length²
                 </div>
             </div>
             <div style="flex: 1;">
-                <div style="border: 1px solid #90caf9; padding: 
-                8px; margin: 5px; background: #e3f2fd; 
+                <div style="border: 1px solid #90caf9; padding:
+                8px; margin: 5px; background: #e3f2fd;
                 border-radius: 4px;">
                     Processing Time<br/>∝ Length
                 </div>

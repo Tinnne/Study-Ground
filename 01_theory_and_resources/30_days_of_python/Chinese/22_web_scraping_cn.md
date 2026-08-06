@@ -86,4 +86,4 @@ for td in table.find('tr').find_all('td'):
 
 🎉 恭喜！🎉
 
-[<< 第 21 天](./21_classes_and_objects_cn.md) | [第 23 天 >>](./23_virtual_environment_cn.md) 
+[<< 第 21 天](./21_classes_and_objects_cn.md) | [第 23 天 >>](./23_virtual_environment_cn.md)

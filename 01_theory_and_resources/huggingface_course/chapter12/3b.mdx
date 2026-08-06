@@ -31,11 +31,11 @@ For each question \\( q \\), the model will generate  \\( G \\) outputs (group s
 
 To make this concrete, let's look at a simple arithmetic problem:
 
-**Question** 
+**Question**
 
 \\( q \\) : \\( \text{Calculate}\space2 + 2 \times 6 \\)
 
-**Outputs** 
+**Outputs**
 
 \\( (G = 8) \\): \\( \{o_1:14 \text{ (correct)}, o_2:16 \text{ (wrong)}, o_3:10 \text{ (wrong)}, \ldots, o_8:14 \text{ (correct)}\} \\)
 
@@ -96,14 +96,14 @@ The GRPO update function combines several techniques to ensure stable and effect
 
 The probability ratio is defined as:
 
-\\( \left(\frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}\right) \\) 
+\\( \left(\frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}\right) \\)
 
 Intuitively, the formula compares how much the new model's response probability differs from the old model's response probability while incorporating a preference for responses that improve the expected outcome.
 
 #### Interpretation
 
 - If  \\( \text{ratio} > 1 \\), the new model assigns a higher probability to response \\( o_i \\) than the old model.
-- If  \\( \text{ratio} < 1 \\), the new model assigns a lower probability to \\( o_i \\) 
+- If  \\( \text{ratio} < 1 \\), the new model assigns a lower probability to \\( o_i \\)
 
 This ratio allows us to control how much the model changes at each step, which leads us to the next component.
 
@@ -111,7 +111,7 @@ This ratio allows us to control how much the model changes at each step, which l
 
 The clipping function is defined as:
 
-\\( \text{clip}\left( \frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}, 1 - \epsilon, 1 + \epsilon\right) \\) 
+\\( \text{clip}\left( \frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)}, 1 - \epsilon, 1 + \epsilon\right) \\)
 
 Limit the ratio discussed above to be within \\( [1 - \epsilon, 1 + \epsilon] \\) to avoid/control drastic changes or crazy updates and stepping too far off from the old policy. In other words, it limit how much the probability ratio can increase to help maintaining stability by avoiding updates that push the new model too far from the old one.
 
@@ -119,8 +119,8 @@ Limit the ratio discussed above to be within \\( [1 - \epsilon, 1 + \epsilon] \\
 
 Let's look at two different scenarios to better understand this clipping function:
 
-- **Case 1**: if the new policy has a probability of 0.9 for a specific response and the old policy has a probabiliy of 0.5, it means this response is getting reinforeced by the new policy to have higher probability, but within a controlled limit which is the clipping to tight up its hands to not get drastic 
-	- \\( \text{Ratio}: \frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} = \frac{0.9}{0.5} = 1.8  → \text{Clip}\space1.2 \\) (upper bound limit 1.2) 
+- **Case 1**: if the new policy has a probability of 0.9 for a specific response and the old policy has a probabiliy of 0.5, it means this response is getting reinforeced by the new policy to have higher probability, but within a controlled limit which is the clipping to tight up its hands to not get drastic
+	- \\( \text{Ratio}: \frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} = \frac{0.9}{0.5} = 1.8  → \text{Clip}\space1.2 \\) (upper bound limit 1.2)
 - **Case 2**: If the new policy is not in favour of a response (lower probability e.g. 0.2), meaning if the response is not beneficial the increase might be incorrect, and the model would be penalized.
 	- \\( \text{Ratio}: \frac{\pi_{\theta}(o_i|q)}{\pi_{\theta_{old}}(o_i|q)} = \frac{0.2}{0.5} = 0.4  →\text{Clip}\space0.8 \\) (lower bound limit 0.8)
 
@@ -202,7 +202,7 @@ Finally, we update our model to reinforce the correct responses:
 
 - Assuming the probability of old policy (\\( \pi_{\theta_{old}} \\)) for a correct output \\( o_1 \\) is \\( 0.5 \\) and the new policy increases it to \\( 0.7 \\) then:
 $$\text{Ratio}: \frac{0.7}{0.5} = 1.4  →\text{after Clip}\space1.2 \space (\epsilon = 0.2)$$
-- Then when the target function is re-weighted, the model tends to reinforce the generation of correct output, and the \\( \text{KL Divergence} \\)  limits the deviation from the reference policy. 
+- Then when the target function is re-weighted, the model tends to reinforce the generation of correct output, and the \\( \text{KL Divergence} \\)  limits the deviation from the reference policy.
 
 With the theoretical understanding in place, let's see how GRPO can be implemented in code.
 
@@ -268,11 +268,11 @@ Output 8: 5.0
 
 Now, we need to determine which responses are correct and assign rewards accordingly:
 
-With GRPO, with the same sample prompt, we generate multiple completions. So for instance, for our prompts of `"Solve y = 2x + 1 for x = 2, y = "` and `Solve y = 2x + 1 for x = 4, y = "` we have two group of generated outputs for the given prompt one is say 
-- `[5, 6, 7, 5]` and the other is 
-- `[10, 2, 9, 9]` while the correct answer is 5 and 9. 
+With GRPO, with the same sample prompt, we generate multiple completions. So for instance, for our prompts of `"Solve y = 2x + 1 for x = 2, y = "` and `Solve y = 2x + 1 for x = 4, y = "` we have two group of generated outputs for the given prompt one is say
+- `[5, 6, 7, 5]` and the other is
+- `[10, 2, 9, 9]` while the correct answer is 5 and 9.
 
-Note that in practice these reward scores are achieved by a rule-based reward function that assigns rewards based on the correctness of the response or a more complex neural network-based model that can be trained to assign rewards based on the correctness of the response or a mixed of both. But for sake of simplicity let's say our reward per response is 1 if the response is correct and 0 if it is wrong, therefore;  
+Note that in practice these reward scores are achieved by a rule-based reward function that assigns rewards based on the correctness of the response or a more complex neural network-based model that can be trained to assign rewards based on the correctness of the response or a mixed of both. But for sake of simplicity let's say our reward per response is 1 if the response is correct and 0 if it is wrong, therefore;
 ```python
 reward_1 = [1, 0, 0, 1]
 reward_2 = [0, 0, 1, 1]

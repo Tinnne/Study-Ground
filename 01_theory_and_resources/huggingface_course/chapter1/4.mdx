@@ -44,14 +44,14 @@ The [Transformer architecture](https://arxiv.org/abs/1706.03762) was introduced 
 This list is far from comprehensive, and is just meant to highlight a few of the different kinds of Transformer models. Broadly, they can be grouped into three categories:
 
 - GPT-like (also called _auto-regressive_ Transformer models)
-- BERT-like (also called _auto-encoding_ Transformer models) 
+- BERT-like (also called _auto-encoding_ Transformer models)
 - T5-like (also called _sequence-to-sequence_ Transformer models)
 
 We will dive into these families in more depth later on.
 
 ## Transformers are language models[[transformers-are-language-models]]
 
-All the Transformer models mentioned above (GPT, BERT, T5, etc.) have been trained as *language models*. This means they have been trained on large amounts of raw text in a self-supervised fashion. 
+All the Transformer models mentioned above (GPT, BERT, T5, etc.) have been trained as *language models*. This means they have been trained on large amounts of raw text in a self-supervised fashion.
 
 Self-supervised learning is a type of training in which the objective is automatically computed from the inputs of the model. That means that humans are not needed to label the data!
 
@@ -112,7 +112,7 @@ This pretraining is usually done on very large amounts of data. Therefore, it re
 
 *Fine-tuning*, on the other hand, is the training done **after** a model has been pretrained. To perform fine-tuning, you first acquire a pretrained language model, then perform additional training with a dataset specific to your task. Wait -- why not simply train the model for your final use case from the start (**scratch**)? There are a couple of reasons:
 
-*  The pretrained model was already trained on a dataset that has some similarities with the fine-tuning dataset. The fine-tuning process is thus able to take advantage of knowledge acquired by the initial model during pretraining (for instance, with NLP problems, the pretrained model will have some kind of statistical understanding of the language you are using for your task). 
+*  The pretrained model was already trained on a dataset that has some similarities with the fine-tuning dataset. The fine-tuning process is thus able to take advantage of knowledge acquired by the initial model during pretraining (for instance, with NLP problems, the pretrained model will have some kind of statistical understanding of the language you are using for your task).
 *  Since the pretrained model was already trained on lots of data, the fine-tuning requires way less data to get decent results.
 *  For the same reason, the amount of time and resources needed to get good results are much lower.
 
@@ -143,7 +143,7 @@ The model is primarily composed of two blocks:
 <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface-course/documentation-images/resolve/main/en/chapter1/transformers_blocks-dark.svg" alt="Architecture of a Transformers models">
 </div>
 
-Each of these parts can be used independently, depending on the task: 
+Each of these parts can be used independently, depending on the task:
 
 * **Encoder-only models**: Good for tasks that require understanding of the input, such as sentence classification and named entity recognition.
 * **Decoder-only models**: Good for generative tasks such as text generation.
@@ -180,9 +180,9 @@ The *attention mask* can also be used in the encoder/decoder to prevent the mode
 
 ##  Architectures vs. checkpoints[[architecture-vs-checkpoints]]
 
-As we dive into Transformer models in this course, you'll see mentions of *architectures* and *checkpoints* as well as *models*. These terms all have slightly different meanings: 
+As we dive into Transformer models in this course, you'll see mentions of *architectures* and *checkpoints* as well as *models*. These terms all have slightly different meanings:
 
-* **Architecture**: This is the skeleton of the model -- the definition of each layer and each operation that happens within the model. 
+* **Architecture**: This is the skeleton of the model -- the definition of each layer and each operation that happens within the model.
 * **Checkpoints**: These are the weights that will be loaded in a given architecture.
 * **Model**: This is an umbrella term that isn't as precise as "architecture" or "checkpoint": it can mean both. This course will specify *architecture* or *checkpoint* when it matters to reduce ambiguity.
 

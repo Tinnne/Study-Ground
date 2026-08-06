@@ -65,7 +65,7 @@ In this video, we'll take a look
 
 14
 00:00:30,930 --> 00:00:32,550
-我们如何将数据格式快速切换到 Pandas DataFrames 
+我们如何将数据格式快速切换到 Pandas DataFrames
 at how we can quickly switch our data
 
 15
@@ -240,7 +240,7 @@ we change __getitem__ to return DataFrames instead.
 
 49
 00:01:52,080 --> 00:01:54,690
-如果你想做格式转换  
+如果你想做格式转换
 The Datasets library also provides a to_pandas method
 
 50
@@ -317,4 +317,3 @@ and we can tokenize without problem.
 00:02:27,513 --> 00:02:30,346
 （嘶嘶声）
 (whooshing sound)
-

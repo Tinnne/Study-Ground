@@ -288,4 +288,3 @@ and create the appropriate attention mask.
 66
 00:02:46,993 --> 00:02:49,576
 (subtle blast)
-

@@ -76,4 +76,3 @@ You can close the server by pressing `Ctrl-C` in the terminal window.
 This will remove the container so you can start a new one later (but it will not remove the image or the notebooks, don't worry!).
 
 Have fun!
-

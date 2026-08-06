@@ -244,7 +244,7 @@ recommande de consulter les notes de cours pour voir cela plus en détail et d'e
 
 62
 00:07:20,720 --> 00:07:28,840
-le code vous-même pour regarder à quoi l'erreur ressemble et comment l'approcher. 
+le code vous-même pour regarder à quoi l'erreur ressemble et comment l'approcher.
 
 63
 00:07:20,720 --> 00:07:28,840

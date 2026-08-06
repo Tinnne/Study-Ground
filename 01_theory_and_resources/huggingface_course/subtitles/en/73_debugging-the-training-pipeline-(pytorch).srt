@@ -445,4 +445,3 @@ as well as the optimizer step.
 00:04:05,850 --> 00:04:08,823
 With all of this, good luck
 debugging your own trainings!
-

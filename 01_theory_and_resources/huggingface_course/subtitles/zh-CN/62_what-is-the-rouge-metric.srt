@@ -81,7 +81,7 @@ If we compare the generated summary
 17
 00:00:39,168 --> 00:00:40,260
 和一些人工的摘要相比较，
-to some reference human summaries, 
+to some reference human summaries,
 
 18
 00:00:40,260 --> 00:00:42,841
@@ -385,7 +385,7 @@ is the longest common subsequence between the two summaries.
 
 78
 00:03:06,930 --> 00:03:08,610
-而相比 ROUGE-1 或 ROUGE-2 
+而相比 ROUGE-1 或 ROUGE-2
 And the main advantage of ROUGE L
 
 79
@@ -507,4 +507,3 @@ as the average of individual sentences.
 00:04:04,166 --> 00:04:06,916
 （徽标呼啸而过）
 (logo whooshing)
-

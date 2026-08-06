@@ -468,4 +468,3 @@ you can easily tweak them to your needs.
 106
 00:04:47,524 --> 00:04:50,274
 (logo whooshing)
-

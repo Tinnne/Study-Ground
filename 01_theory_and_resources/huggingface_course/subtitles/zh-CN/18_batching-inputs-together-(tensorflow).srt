@@ -313,4 +313,3 @@ with the proper value to the smaller sentences
 00:02:42,180 --> 00:02:44,373
 并创建适当的注意掩码。
 and create the appropriate attention mask.
-

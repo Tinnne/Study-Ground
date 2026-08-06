@@ -5,7 +5,7 @@
 
 2
 00:00:05,460 --> 00:00:07,470
-- 增强你的 PyTorch 训练循环 
+- 增强你的 PyTorch 训练循环
 - Supercharge your PyTorch training loop
 
 3
@@ -367,4 +367,3 @@ to launch your training.
 00:03:15,186 --> 00:03:17,853
 （空气呼啸）
 (air whooshing)
-

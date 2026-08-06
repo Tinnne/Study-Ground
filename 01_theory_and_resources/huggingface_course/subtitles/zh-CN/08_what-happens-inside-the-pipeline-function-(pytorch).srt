@@ -111,7 +111,7 @@ The tokenization process has several steps.
 
 23
 00:01:00,360 --> 00:01:04,950
-首先，文本被分成小块, 称之为 token。 
+首先，文本被分成小块, 称之为 token。
 *[译者注: 后面 token-* 均翻译成 分词-*]
 First, the text is split into small chunks called tokens.
 
@@ -529,4 +529,3 @@ you can easily tweak them to your needs.
 00:04:47,524 --> 00:04:50,274
 （徽标呼啸而过）
 (logo whooshing)
-

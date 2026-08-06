@@ -12,12 +12,12 @@ WITH first_pos AS (
         fp.first_positive,
         MIN(test_date) AS first_negative
     FROM covid_tests ct
-    LEFT JOIN first_pos fp on ct.patient_id = fp.patient_id 
+    LEFT JOIN first_pos fp on ct.patient_id = fp.patient_id
     WHERE ct.result = 'Negative' AND test_date>first_positive
     GROUP BY ct.patient_id
     HAVING fp.first_positive AND first_negative
 )
-SELECT 
+SELECT
     p.patient_id,
     p.patient_name,
     p.age,

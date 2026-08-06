@@ -352,4 +352,3 @@ This is then all ready to pass through our model!
 00:03:03,799 --> 00:03:06,466
 （空气呼啸）
 (air whooshing)
-

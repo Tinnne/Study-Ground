@@ -324,7 +324,7 @@ txt = '''Apple and banana are fruits'''
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['an', 'an', 'an', 'a ', 'ar']
 
-regex_pattern = r'[a].+'  # . هر کاراکتر، + هر کاراکتر یک یا چند بار 
+regex_pattern = r'[a].+'  # . هر کاراکتر، + هر کاراکتر یک یا چند بار
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['and banana are fruits']
 ```
@@ -334,7 +334,7 @@ print(matches)  # ['and banana are fruits']
 صفر یا چند بار. الگو ممکن است وجود نداشته باشد یا می‌تواند چندین بار تکرار شود.
 
 ```py
-regex_pattern = r'[a].*'  # . هر کاراکتر، * هر کاراکتر صفر یا چند بار 
+regex_pattern = r'[a].*'  # . هر کاراکتر، * هر کاراکتر صفر یا چند بار
 txt = '''Apple and banana are fruits'''
 matches = re.findall(regex_pattern, txt)
 print(matches)  # ['and banana are fruits']
@@ -371,7 +371,7 @@ print(matches)  # ['6', '2019', '8', '2021']
 ### کلاه ^
 
 - شروع می‌شود با
-  
+
 ```py
 txt = 'This regular expression example was made on December 6,  2019 and revised on July 8, 2021'
 regex_pattern = r'^This'  # ^ به معنی شروع می‌شود با

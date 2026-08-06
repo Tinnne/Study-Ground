@@ -180,7 +180,7 @@ like in the text classification pipeline.
 
 37
 00:01:31,020 --> 00:01:32,310
-我们只是掩蔽 token 
+我们只是掩蔽 token
 We just mask the tokens
 
 38
@@ -190,7 +190,7 @@ that are not part of the context before doing that,
 
 39
 00:01:35,940 --> 00:01:38,310
-不掩蔽初始 CLS token 
+不掩蔽初始 CLS token
 leaving the initial CLS token unmasked
 
 40
@@ -231,7 +231,7 @@ will give a score that is a product
 47
 00:01:57,540 --> 00:01:58,680
 开始概率和结束概率
-of the start probabilities and end probabilities 
+of the start probabilities and end probabilities
 
 48
 00:01:59,680 --> 00:02:00,873
@@ -300,7 +300,7 @@ the whole answer, being truncated.
 
 61
 00:02:32,190 --> 00:02:34,020
-所以我们不丢弃截断的 token 
+所以我们不丢弃截断的 token
 So we don't discard the truncated tokens
 
 62
@@ -407,4 +407,3 @@ as a final solution.
 00:03:23,089 --> 00:03:26,506
 （轻过渡音乐）
 (light transition music)
-

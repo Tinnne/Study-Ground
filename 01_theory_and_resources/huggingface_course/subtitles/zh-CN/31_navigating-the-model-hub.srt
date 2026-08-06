@@ -382,4 +382,3 @@ For BERT, this is transformers.
 00:03:50,208 --> 00:03:52,791
 （欢快的音乐）
 (upbeat music)
-

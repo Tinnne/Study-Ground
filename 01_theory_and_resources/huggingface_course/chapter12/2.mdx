@@ -1,6 +1,6 @@
 # Introduction to Reinforcement Learning and its Role in LLMs
 
-Welcome to the first page! 
+Welcome to the first page!
 
 We're going to start our journey into the exciting world of Reinforcement Learning (RL) and discover how it's revolutionizing the way we train Language Models like the ones you might use every day.
 
@@ -25,7 +25,7 @@ This is our learner. In the dog example, the dog is the agent. In the context of
 
 ### Environment
 
-This is the world the agent lives in and interacts with. For the dog, the environment is your house and you. For an LLM, the environment is a bit more abstract – it could be the users it interacts with, or a simulated scenario we set up for it. The environment provides feedback to the agent. 
+This is the world the agent lives in and interacts with. For the dog, the environment is your house and you. For an LLM, the environment is a bit more abstract – it could be the users it interacts with, or a simulated scenario we set up for it. The environment provides feedback to the agent.
 
 ### Action
 
@@ -33,11 +33,11 @@ These are the choices the agent can make in the environment. The dog's actions a
 
 ### Reward
 
-This is the feedback the environment gives to the agent after it takes an action. Rewards are usually numbers. 
+This is the feedback the environment gives to the agent after it takes an action. Rewards are usually numbers.
 
-**Positive rewards** are like treats and praise – they tell the agent "good job, you did something right!". 
+**Positive rewards** are like treats and praise – they tell the agent "good job, you did something right!".
 
-**Negative rewards** (or penalties) are like a gentle "no" – they tell the agent "that wasn't quite right, try something else". For the dog, the treat is the reward. 
+**Negative rewards** (or penalties) are like a gentle "no" – they tell the agent "that wasn't quite right, try something else". For the dog, the treat is the reward.
 
 For an LLM, rewards are designed to reflect how well the LLM is doing at a specific task – maybe it's how helpful, truthful, or harmless its response is.
 
@@ -63,14 +63,14 @@ Think about learning to ride a bike. You might wobble and fall at first (negativ
 
 ## Role of RL in Large Language Models (LLMs)
 
-Now, why is RL so important for Large Language Models? 
+Now, why is RL so important for Large Language Models?
 
 Well, training really good LLMs is tricky. We can train them on massive amounts of text from the internet, and they become very good at predicting the next word in a sentence. This is how they learn to generate fluent and grammatically correct text, as we learned in [chapter 2](/course/chapter2/1).
 
 However, just being fluent isn't enough. We want our LLMs to be more than just good at stringing words together. We want them to be:
 
-* **Helpful:** Provide useful and relevant information.  
-* **Harmless:** Avoid generating toxic, biased, or harmful content.  
+* **Helpful:** Provide useful and relevant information.
+* **Harmless:** Avoid generating toxic, biased, or harmful content.
 * **Aligned with Human Preferences:** Respond in ways that humans find natural, helpful, and engaging.
 
 Pre-training LLM methods, which mostly rely on predicting the next word from text data, sometimes fall short on these aspects.
@@ -91,7 +91,7 @@ A very popular technique for aligning language models is **Reinforcement Learnin
 
 3. **Fine-tune the LLM with RL:** Now we use the reward model as the environment for our LLM agent. The LLM generates responses (actions), and the reward model scores these responses (provides rewards). In essence, we're training the LLM to produce text that our reward model (which learned from human preferences) thinks is good.
 
-![RL Basic Concept](https://huggingface.co/reasoning-course/images/resolve/main/grpo/2.jpg)  
+![RL Basic Concept](https://huggingface.co/reasoning-course/images/resolve/main/grpo/2.jpg)
 
 From a general perspective, let's look at the benefits of using RL in LLMs:
 
@@ -237,4 +237,3 @@ In the next module, we'll get our hands dirty and dive into the DeepSeek R1 pape
         }
     ]}
 />
-

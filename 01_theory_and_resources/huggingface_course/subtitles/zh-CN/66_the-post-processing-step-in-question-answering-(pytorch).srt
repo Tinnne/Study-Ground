@@ -30,7 +30,7 @@ which may or may not contain the answer.
 
 7
 00:00:21,000 --> 00:00:22,740
-由于我们的标签是词元的索引  
+由于我们的标签是词元的索引
 Passing those features through the model
 
 8
@@ -100,7 +100,7 @@ the information of where the context is
 
 21
 00:00:58,350 --> 00:01:00,690
-将所保留的 offset mapping 
+将所保留的 offset mapping
 by setting the offsets of the special tokens
 
 22
@@ -382,4 +382,3 @@ Now you know how to get answers from your model prediction.
 00:03:11,007 --> 00:03:13,674
 （空气呼啸）
 (air whooshing)
-

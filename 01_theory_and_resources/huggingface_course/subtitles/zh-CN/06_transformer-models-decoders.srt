@@ -432,4 +432,3 @@ and the decoder would still have some memory
 00:04:19,050 --> 00:04:21,003
 有一些记忆。
 of the first words in this sequence.
-

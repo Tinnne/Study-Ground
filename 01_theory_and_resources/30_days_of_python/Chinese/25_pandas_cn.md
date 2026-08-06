@@ -23,7 +23,7 @@
   - [检查列值的数据类型](#检查列值的数据类型)
     - [布尔索引](#布尔索引)
   - [练习：第25天](#练习第25天)
-  
+
 # 📘 第25天
 
 ## Pandas
@@ -61,11 +61,11 @@ Pandas数据结构基于*系列（Series）*和*数据框（DataFrames）*。
 
 名称Pandas系列
 
-![pandas series](../images/pandas-series-1.png) 
+![pandas series](../images/pandas-series-1.png)
 
 国家系列
 
-![pandas series](../images/pandas-series-2.png) 
+![pandas series](../images/pandas-series-2.png)
 
 城市系列
 
@@ -203,7 +203,7 @@ Pandas数据框可以以不同的方式创建：
 
 ```python
 data = [
-    ['Asabeneh', 'Finland', 'Helsinki'], 
+    ['Asabeneh', 'Finland', 'Helsinki'],
     ['David', 'UK', 'London'],
     ['John', 'Sweden', 'Stockholm']
 ]
@@ -548,4 +548,4 @@ print(df[(df['age'] > 20) & (df['在职'] == True)])
 
 🎉 恭喜！🎉
 
-[<< 第 24 天](./24_statistics_cn.md) | [第 26 天 >>](./26_python_web_cn.md) 
+[<< 第 24 天](./24_statistics_cn.md) | [第 26 天 >>](./26_python_web_cn.md)

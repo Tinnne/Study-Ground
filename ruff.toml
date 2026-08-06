@@ -1,0 +1,7 @@
+exclude = [
+    "01_theory_and_resources",
+    "**/data/**",
+]
+
+[lint]
+ignore = ["B018", "DTZ", "ASYNC"]

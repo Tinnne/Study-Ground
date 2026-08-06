@@ -96,7 +96,7 @@ Je sais que le nom est « polynomial » et vous vous sentez trompés, on vous av
 
 25
 00:02:24,120 --> 00:02:34,120
-Calmez-vous, c'est ok. Car bien sûr, les fonctions linéaires sont justes des cas particuliers avec un polynôme de premier ordre. 
+Calmez-vous, c'est ok. Car bien sûr, les fonctions linéaires sont justes des cas particuliers avec un polynôme de premier ordre.
 
 26
 00:02:34,120 --> 00:02:40,120

@@ -339,4 +339,3 @@ from your model prediction.
 77
 00:03:11,007 --> 00:03:13,674
 (air whooshing)
-

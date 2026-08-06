@@ -7,6 +7,7 @@ app = marimo.App()
 @app.cell
 def _():
     import datetime as dt
+
     import polars as pl
 
     return dt, pl
@@ -34,14 +35,12 @@ def _(dt, pl):
 @app.cell
 def _(df):
     df.write_csv("data/output.csv")
-    return
 
 
 @app.cell
 def _(pl):
     df_csv = pl.read_csv("data/output.csv")
     df_csv
-    return
 
 
 @app.cell
@@ -49,10 +48,9 @@ def _(df, pl):
     result = df.select(
         pl.col("name").alias("Name"),
         pl.col("birthdate").dt.year().alias("Birth Year"),
-        (pl.col("weight") / pl.col("height") ** 2).round(2).alias("BMI")
+        (pl.col("weight") / pl.col("height") ** 2).round(2).alias("BMI"),
     )
     result
-    return
 
 
 @app.cell
@@ -62,48 +60,41 @@ def _(df, pl):
         (pl.col("weight", "height") * 0.95).round(2).name.suffix(" - 5%"),
     )
     result2
-    return
 
 
 @app.cell
 def _(df, pl):
     result3 = df.filter(pl.col("birthdate").dt.year() < 1990)
     result3
-    return
 
 
 @app.cell
 def _(df, dt, pl):
     result4 = df.filter(
         pl.col("birthdate").is_between(dt.date(1982, 12, 31), dt.date(1996, 1, 1)),
-        pl.col("height") > 1.7
+        pl.col("height") > 1.7,
     )
     result4
-    return
 
 
 @app.cell
 def _(df, pl):
     result5 = df.group_by(
-        (pl.col("birthdate").dt.year() // 10 *10).alias("decade"),
-        maintain_order=True
+        (pl.col("birthdate").dt.year() // 10 * 10).alias("decade"), maintain_order=True
     ).len()
     result5
-    return
 
 
 @app.cell
 def _(df, pl):
     result6 = df.group_by(
-        (pl.col("birthdate").dt.year() // 10 * 10).alias("decade"),
-        maintain_order=True
+        (pl.col("birthdate").dt.year() // 10 * 10).alias("decade"), maintain_order=True
     ).agg(
         pl.len().alias("sample_size"),
         pl.col("weight").mean().round(2).alias("avg_weight"),
-        pl.col("height").max().alias("tallest")
+        pl.col("height").max().alias("tallest"),
     )
     result6
-    return
 
 
 @app.cell
@@ -111,22 +102,16 @@ def _(df, pl):
     result7 = (
         df.with_columns(
             (pl.col("birthdate").dt.year() // 10 * 10).alias("decade"),
-            pl.col("name").str.split(by=" ").list.first()
+            pl.col("name").str.split(by=" ").list.first(),
         )
-        .select(
-            pl.all().exclude("birthdate")
-        )
-        .group_by(
-            pl.col("decade"),
-            maintain_order=True
-        )
+        .select(pl.all().exclude("birthdate"))
+        .group_by(pl.col("decade"), maintain_order=True)
         .agg(
             pl.col("name"),
-            pl.col("weight", "height").mean().round(2).name.prefix("avg_")
+            pl.col("weight", "height").mean().round(2).name.prefix("avg_"),
         )
     )
     result7
-    return
 
 
 @app.cell
@@ -140,7 +125,6 @@ def _(df, pl):
     )
 
     df.join(df2, on="name", how="left")
-    return
 
 
 @app.cell
@@ -160,7 +144,6 @@ def _(df, dt, pl):
     )
 
     pl.concat([df, df3], how="vertical")
-    return
 
 
 @app.cell

@@ -136,10 +136,10 @@ d = time(10, 30, 50, 200555)
 print("d =", d)
 ```
 
-Salida:  
-a = 00:00:00  
-b = 10:30:50  
-c = 10:30:50  
+Salida:
+a = 00:00:00
+b = 10:30:50
+c = 10:30:50
 d = 10:30:50.200555
 
 ### Calcular la diferencia entre dos puntos en el tiempo

@@ -36,7 +36,7 @@
 🧡🧡🧡 Feliz codificación 🧡🧡🧡
 
 <div>
-<small>Ayuda al <strong>autor</strong> a crear más material educativo</small> <br />  
+<small>Ayuda al <strong>autor</strong> a crear más material educativo</small> <br />
 <a href="https://www.paypal.me/asabeneh"><img src='.././images/paypal_lg.png' alt='Paypal Logo' style="width:10%"/></a>
 </div>
 

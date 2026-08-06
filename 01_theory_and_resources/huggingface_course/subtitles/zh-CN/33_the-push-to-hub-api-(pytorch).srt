@@ -200,7 +200,7 @@ When your first commit is finished,
 
 41
 00:01:52,950 --> 00:01:55,650
-你可以通过查看你的 namespace 
+你可以通过查看你的 namespace
 you can go inspect your model on the Hub
 
 42
@@ -410,7 +410,7 @@ to this report, and we can look at them
 
 83
 00:03:34,560 --> 00:03:36,000
-通过点击子菜单中的 
+通过点击子菜单中的
 directly from the model hub
 
 84
@@ -460,12 +460,12 @@ between integer and label names.
 
 93
 00:03:57,030 --> 00:03:58,740
-当推送模型配置到 hub 时，  
+当推送模型配置到 hub 时，
 We can fix this in the configuration
 
 94
 00:03:58,740 --> 00:04:01,350
-我们可以通过将 label2id 
+我们可以通过将 label2id
 by setting the label2id,
 
 95
@@ -542,4 +542,3 @@ to easily share your model with the rest of the world.
 00:05:01,151 --> 00:05:03,818
 （空气呼啸）
 (air whooshing)
-

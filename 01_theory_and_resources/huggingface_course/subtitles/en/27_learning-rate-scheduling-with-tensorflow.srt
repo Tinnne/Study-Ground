@@ -465,4 +465,3 @@ and decaying down to zero.
 107
 00:04:12,059 --> 00:04:13,395
 (screen swishing)
-

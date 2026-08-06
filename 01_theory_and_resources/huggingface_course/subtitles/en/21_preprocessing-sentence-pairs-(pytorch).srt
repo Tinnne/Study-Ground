@@ -291,4 +291,3 @@ and attention masks for the two sentences.
 00:02:54,900 --> 00:02:57,573
 This is then all ready to
 pass through our model.
-

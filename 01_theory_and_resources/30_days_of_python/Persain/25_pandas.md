@@ -41,14 +41,14 @@
   - [بررسی نوع داده‌های مقادیر ستون](#بررسی-نوع-دادههای-مقادیر-ستون)
     - [ایندکس‌گذاری بولین](#ایندکسگذاری-بولین)
   - [تمرینات: روز ۲۵](#تمرینات-روز-۲۵)
-  
+
 # 📘 روز ۲۵
 
 ## Pandas
 
 Pandas یک کتابخانه متن‌باز، با کارایی بالا و با ساختارهای داده و ابزارهای تحلیل داده آسان برای زبان برنامه‌نویسی پایتون است.
 Pandas ساختارهای داده و ابزارهایی را اضافه می‌کند که برای کار با داده‌های جدولی مانند *Series* و *DataFrames* طراحی شده‌اند.
-Pandas ابزارهایی برای دستکاری داده‌ها فراهم می‌کند: 
+Pandas ابزارهایی برای دستکاری داده‌ها فراهم می‌کند:
 
 - تغییر شکل (reshaping)
 - ادغام (merging)
@@ -79,11 +79,11 @@ pip install pandas
 
 Names Pandas Series
 
-![pandas series](../images/pandas-series-1.png) 
+![pandas series](../images/pandas-series-1.png)
 
 Countries Series
 
-![pandas series](../images/pandas-series-2.png) 
+![pandas series](../images/pandas-series-2.png)
 
 Cities Series
 
@@ -215,7 +215,7 @@ DataFrameهای Pandas را می‌توان به روش‌های مختلفی ا
 
 ```python
 data = [
-    ['Asabeneh', 'Finland', 'Helsink'], 
+    ['Asabeneh', 'Finland', 'Helsink'],
     ['David', 'UK', 'London'],
     ['John', 'Sweden', 'Stockholm']
 ]
@@ -486,7 +486,7 @@ print(heights)
     2       74.110105
     3       71.730978
     4       69.881796
-              ...    
+              ...
     9995    66.172652
     9996    67.067155
     9997    63.867992
@@ -509,7 +509,7 @@ print(weights)
     2       212.740856
     3       220.042470
     4       206.349801
-               ...    
+               ...
     9995    136.777454
     9996    170.867906
     9997    128.475319
@@ -826,7 +826,7 @@ def calculate_bmi ():
         b = w/(h*h)
         bmi.append(b)
     return bmi
-    
+
 bmi = calculate_bmi()
 
 ```

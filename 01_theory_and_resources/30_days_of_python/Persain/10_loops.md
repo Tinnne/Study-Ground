@@ -291,7 +291,7 @@ print('outside the loop')
 ایجاد دنباله‌ها با استفاده از range
 
 ```py
-lst = list(range(11)) 
+lst = list(range(11))
 print(lst) # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 st = set(range(1, 11))    # ۲ آرگومان، شروع و پایان دنباله را مشخص می‌کنند، گام به طور پیش‌فرض ۱ است
 print(st) # {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
@@ -434,9 +434,9 @@ for number in range(6):
 ۶. با استفاده از حلقه for، لیست ['Python', 'Numpy','Pandas','Django', 'Flask'] را پیمایش کرده و آیتم‌ها را چاپ کنید.
 ۷. از حلقه for برای پیمایش از ۰ تا ۱۰۰ استفاده کنید و فقط اعداد زوج را چاپ کنید.
 ۸. از حلقه for برای پیمایش از ۰ تا ۱۰۰ استفاده کنید و فقط اعداد فرد را چاپ کنید.
-   
+
 ### تمرین‌ها: سطح ۲
-    
+
 ۱.  با استفاده از حلقه for از ۰ تا ۱۰۰ پیمایش کنید و مجموع همه اعداد را چاپ کنید.
 
 ```sh
@@ -453,7 +453,7 @@ The sum of all evens is 2550. And the sum of all odds is 2500.
 
 ۱. به پوشه data بروید و از فایل [countries.py](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/countries.py) استفاده کنید. کشورها را پیمایش کرده و همه کشورهایی که شامل کلمه _land_ هستند را استخراج کنید.
 ۱. این یک لیست میوه است: ['banana', 'orange', 'mango', 'lemon']. ترتیب آن را با استفاده از حلقه معکوس کنید.
-۲. به پوشه data بروید و از فایل [countries_data.py](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/countries-data.py) استفاده کنید. 
+۲. به پوشه data بروید و از فایل [countries_data.py](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/data/countries-data.py) استفاده کنید.
    ۱. تعداد کل زبان‌ها در داده‌ها چقدر است؟
    ۲. ده زبان پرگویشور از داده‌ها را پیدا کنید.
    ۳. ۱۰ کشور پرجمعیت جهان را پیدا کنید.

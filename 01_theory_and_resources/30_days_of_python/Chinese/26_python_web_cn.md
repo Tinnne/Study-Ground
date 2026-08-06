@@ -814,4 +814,4 @@ asabeneh@Asabeneh:~/Desktop/python_for_web$
 
 🎉 恭喜！🎉
 
-[<< 第 25 天](./25_pandas_cn.md) | [第 27 天 >>](./27_python_with_mongodb_cn.md) 
+[<< 第 25 天](./25_pandas_cn.md) | [第 27 天 >>](./27_python_with_mongodb_cn.md)

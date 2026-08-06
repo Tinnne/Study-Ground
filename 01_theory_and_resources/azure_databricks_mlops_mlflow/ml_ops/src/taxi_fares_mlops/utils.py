@@ -6,6 +6,5 @@ def get_latest_model_version(model_name: str) -> int:
     mlflow_client = MlflowClient()
     for mv in mlflow_client.search_model_versions(f"name='{model_name}'"):
         version_int = int(mv.version)
-        if version_int > latest_version:
-            latest_version = version_int
+        latest_version = max(latest_version, version_int)
     return latest_version

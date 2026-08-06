@@ -272,4 +272,3 @@ before using model.fit () on your Keras model.
 00:02:21,057 --> 00:02:23,724
 （空气呼啸）
 (air whooshing)
-

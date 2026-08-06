@@ -323,4 +323,3 @@ or use the to_tf_dataset method
 73
 00:03:13,320 --> 00:03:15,333
 and the fit method of your model.
-

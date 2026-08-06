@@ -10,7 +10,7 @@ WITH preprocess AS (
 )
 SELECT customer_id
 FROM preprocess
-WHERE 
+WHERE
     purchase_count >= 3
     AND active_time >=30
     AND refund_rate <0.2

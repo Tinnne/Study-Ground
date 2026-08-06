@@ -1,0 +1,26 @@
+repos:
+  # 1. Standard Git & File Hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ['--maxkb=10240']       # 10 MB limit for datasets
+      - id: end-of-file-fixer           # Ensures files end with a newline
+      - id: trailing-whitespace         # Trims unnecessary whitespace at the end of lines
+      - id: check-yaml                  # Validates YAML syntax (configs)
+      - id: check-toml                  # Validates TOML syntax (pyproject.toml)
+      - id: check-merge-conflict        # Blocks commits with unresolved conflict markers (e.g. <<<<<<<)
+
+  # 2. Modern Python Formatting & Linting (Ruff)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff                       # Linter and import sorter
+        args: [ --fix ]                # Automatically fixes issues like unused imports
+      - id: ruff-format                # Code formatter (makes your code look standardized)
+
+  # 3. Jupyter Notebook Cleanliness (Crucial for Data Scientists)
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.1
+    hooks:
+      - id: nbstripout                 # Clears notebook cell outputs before committing to Git

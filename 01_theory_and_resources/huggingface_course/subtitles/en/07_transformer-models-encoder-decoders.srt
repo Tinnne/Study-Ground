@@ -618,4 +618,3 @@ on these specific tasks.
 142
 00:06:42,613 --> 00:06:44,696
 (swoosh)
-

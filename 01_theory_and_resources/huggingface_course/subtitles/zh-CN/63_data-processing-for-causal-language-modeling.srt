@@ -156,7 +156,7 @@ after the first context window.
 32
 00:01:25,500 --> 00:01:28,410
 使用 return_overflowing_tokens 标志，
-Using the return overflowing token flag, 
+Using the return overflowing token flag,
 
 33
 00:01:28,410 --> 00:01:30,960
@@ -467,4 +467,3 @@ and it only requires a few simple steps.
 00:04:28,854 --> 00:04:31,771
 （过渡音乐）
 (transition music)
-

@@ -84,7 +84,7 @@ Pour obtenir ces statistiques, nous allons d'abord rassembler les prédictions s
 
 22
 00:02:05,520 --> 00:02:11,760
-méthode `predict`. Cela renvoie un tuple nommé avec trois champs : `predictions` (qui contient les prédictions du modèle), 
+méthode `predict`. Cela renvoie un tuple nommé avec trois champs : `predictions` (qui contient les prédictions du modèle),
 
 23
 00:02:11,760 --> 00:02:17,760

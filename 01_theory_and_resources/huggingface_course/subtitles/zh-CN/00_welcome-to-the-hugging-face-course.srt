@@ -512,4 +512,3 @@ Before joining Hugging Face, I worked as a Data Scientist
 00:04:23,460 --> 00:04:26,733
 并在大学教授数据科学。
 in Switzerland and have taught Data Science at University.
-

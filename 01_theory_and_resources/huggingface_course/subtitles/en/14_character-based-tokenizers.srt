@@ -275,4 +275,3 @@ encountered in the word-based algorithm.
 61
 00:02:56,107 --> 00:02:58,774
 (page whirring)
-

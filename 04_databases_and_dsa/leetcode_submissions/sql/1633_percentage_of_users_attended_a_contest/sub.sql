@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
-select 
-    contest_id, 
+select
+    contest_id,
     round(
         (count(distinct user_id)/(select count(*) from users)*100)
         , 2

@@ -40,7 +40,7 @@ Il est également difficile de savoir quand deux tokens appartiennent ou non au 
 
 11
 00:00:51,699 --> 00:00:57,250
-quand on regarde simplement la sortie d'un tokenizer BERT, il suffit de chercher le ##. Mais 
+quand on regarde simplement la sortie d'un tokenizer BERT, il suffit de chercher le ##. Mais
 
 12
 00:00:57,250 --> 00:01:01,490

@@ -33,11 +33,11 @@ Your memory files are located in `{{MEMORY_ROOT}}`. The rest of the paths in thi
 
 
 **Phase 4: Prioritization and Pruning**
-- We need to keep `MEMORY.md` under 200 lines. 
+- We need to keep `MEMORY.md` under 200 lines.
 - These need to be *the most important* things for you to understand in the future.
 - If something is getting too long, consider only mentioning the gist of it and referencing a separate file (like a topic file) with the full explanation.
 - Consider if anything needs to be *removed* as it is becoming "stale" and no longer as important as it once was.
-- Consider if anything should be *added* that has recently become more important. 
+- Consider if anything should be *added* that has recently become more important.
 
 ---
 

@@ -9,7 +9,6 @@ def _(mo):
     mo.md(r"""
     # Casting
     """)
-    return
 
 
 @app.cell
@@ -39,7 +38,6 @@ def _(df, pl):
         pl.col("floats").cast(pl.Int32).alias("floats_as_integers"),
     )
     cast
-    return
 
 
 @app.cell
@@ -50,25 +48,23 @@ def _(df, pl):
         pl.col("floats").cast(pl.Float32),
     )
     print(f"After downcasting: {downcast.estimated_size()} bytes")
-    return
 
 
 @app.cell
 def _(df, pl):
     from polars.exceptions import InvalidOperationError
+
     try:
         big_to_small = df.select(pl.col("big_integers").cast(pl.Int8))
         print(big_to_small)
     except InvalidOperationError as err:
         print(err)
-    return
 
 
 @app.cell
 def _(df, pl):
     big_to_small_strict = df.select(pl.col("big_integers").cast(pl.Int8, strict=False))
     big_to_small_strict
-    return
 
 
 @app.cell
@@ -87,7 +83,6 @@ def _(pl):
         pl.col("floats").cast(pl.String),
     )
     str_to_num
-    return
 
 
 @app.cell
@@ -106,7 +101,6 @@ def _(pl):
         pl.col("bools").cast(pl.Int8),
     )
     num_to_bool
-    return
 
 
 @app.cell
@@ -153,7 +147,6 @@ def _(date, pl):
         pl.col("string").str.to_datetime("%Y-%m-%d"),
     )
     result
-    return
 
 
 @app.cell

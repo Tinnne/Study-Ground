@@ -177,7 +177,7 @@ print(rest)           # ['item4', 'item5']
 ```py
 # مثال اول
 fruits = ['banana', 'orange', 'mango', 'lemon','lime','apple']
-first_fruit, second_fruit, third_fruit, *rest = fruits 
+first_fruit, second_fruit, third_fruit, *rest = fruits
 print(first_fruit)     # banana
 print(second_fruit)    # orange
 print(third_fruit)     # mango

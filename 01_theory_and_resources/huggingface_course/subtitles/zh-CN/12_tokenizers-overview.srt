@@ -20,7 +20,7 @@
 
 5
 00:00:04,920 --> 00:00:06,720
-我们将看一下分词器 
+我们将看一下分词器
 *[译者注: token, tokenization, tokenizer 等词均译成了 分词*, 实则不翻译最佳]
 we'll take a look at the tokenizers.
 
@@ -113,4 +113,3 @@ and finally, "Subword-based."
 00:00:48,877 --> 00:00:51,794
 （结尾嘶嘶声）
 (outro whooshing)
-

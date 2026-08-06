@@ -604,5 +604,3 @@ area = 3.14 * radius ** 2
 🎉 ¡Felicidades! 🎉
 
 [<< Día 3](./03_operators_sp.md) | [Día 5 >>](./05_lists_sp.md)
-
-

@@ -391,7 +391,7 @@ who raises the error at the wrong place.
 79
 00:03:16,350 --> 00:03:18,720
 所以要调试这个，我们需要执行
-So to debug this, we will need to execute 
+So to debug this, we will need to execute
 
 80
 00:03:18,720 --> 00:03:21,211
@@ -502,4 +502,3 @@ as well as the optimizer step.
 00:04:05,850 --> 00:04:08,823
 有了所有这些，祝你在调试自己的训练时好运！
 With all of this, good luck debugging your own trainings!
-

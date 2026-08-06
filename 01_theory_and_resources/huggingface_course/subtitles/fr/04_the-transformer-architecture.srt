@@ -24,7 +24,7 @@ Pour commencer, nous allons reprendre ce schéma de l'article original sur le tr
 
 7
 00:00:36,480 --> 00:00:42,640
-intitulé « Attention is All You Need ». Comme nous le verrons ici, nous ne pouvons en exploiter que certaines parties, en 
+intitulé « Attention is All You Need ». Comme nous le verrons ici, nous ne pouvons en exploiter que certaines parties, en
 
 8
 00:00:42,640 --> 00:00:48,080

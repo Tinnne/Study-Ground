@@ -147,7 +147,7 @@ de CO2 par kilowattheure d'électricité utilisé.
 
 38
 00:01:43,680 --> 00:01:45,150
-Si vous comparez cela avec Montréal au Canada, 
+Si vous comparez cela avec Montréal au Canada,
 
 39
 00:01:45,150 --> 00:01:48,720
@@ -275,7 +275,7 @@ et déboguer au fur et à mesure.
 
 70
 00:02:52,800 --> 00:02:54,630
-Cela signifie, par exemple, 
+Cela signifie, par exemple,
 
 71
 00:02:54,630 --> 00:02:58,770

@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select 
+select
     user_id,
     concat(
         upper(substring(name, 1, 1)),

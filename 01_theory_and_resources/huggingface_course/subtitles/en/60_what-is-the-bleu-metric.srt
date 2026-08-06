@@ -537,4 +537,3 @@ tokenization under the hood.
 120
 00:04:36,582 --> 00:04:39,499
 (screen whooshing)
-

@@ -1,15 +1,15 @@
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
-🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)  
-🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)  
-🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)  
-🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)  
-🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)  
-🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)  
-🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)  
-🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)  
-🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)  
-🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md) 
+🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)
+🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)
+🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)
+🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)
+🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)
+🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)
+🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
+🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)
+🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)
+🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 
 ---
 - [Day 4](#day-4)
@@ -131,7 +131,7 @@ print('Day 2\t3\t5')
 print('Day 3\t3\t5')
 print('Day 4\t3\t5')
 print('This is a back slash  symbol (\\)') # To write a back slash
-print('In every programming language it starts with \"Hello, World!\"') 
+print('In every programming language it starts with \"Hello, World!\"')
 
 # output
 I hope every one enjoying the python challenge.
@@ -150,7 +150,7 @@ In every programming language it starts with "Hello, World!"
 #### Old Style String Formatting (% Operator)
 
 In python there many ways of formating string. In this section we will cover some of them.
-The "%" operator is used to format a set of variables enclosed in a "tuple" (a fixed size list), together with a format string, which contains normal text together with "argument specifiers", special symbols like "%s",  "%d", "%f", "%.<number of digits>f". 
+The "%" operator is used to format a set of variables enclosed in a "tuple" (a fixed size list), together with a format string, which contains normal text together with "argument specifiers", special symbols like "%s",  "%d", "%f", "%.<number of digits>f".
 
 * %s - String (or any object with a string representation, like numbers)
 * %d - Integers
@@ -176,7 +176,7 @@ formatted_string = 'The following are python libraries:' % python_libraries
 print(formatted_string) # "The following are python libraries:['Django', 'Flask', 'Numpy', 'Pandas']"
 ```
 #### New Style String Formatting (str.format)
-This is formating is introduced in python version 3. 
+This is formating is introduced in python version 3.
 
 ```py
 
@@ -221,7 +221,7 @@ b = 3
 print(f'{a} + {b} = {a +b}')
 print(f'{a} - {b} = {a - b}')
 print(f'{a} * {b} = {a * b}')
-print(f'{a} / {b} = {a / b:.2f}') 
+print(f'{a} / {b} = {a / b:.2f}')
 print(f'{a} % {b} = {a % b}')
 print(f'{a} // {b} = {a // b}')
 print(f'{a} ** {b} = {a ** b}')
@@ -229,13 +229,13 @@ print(f'{a} ** {b} = {a ** b}')
 
 ### Python strings as sequences of characters
 Python strings are sequences of  characters, and share their basic methods of access with those other Python sequences – lists and tuples. The simplest way of extracting single characters from strings (and individual members from any sequence) is to unpack them into corresponding variables.
-#### Unpacking characters 
+#### Unpacking characters
 ```
 language = 'Python'
 a,b,c,d,e,f = language # unpacking sequence characters into variables
 print(a) # P
 print(b) # y
-print(c) # t 
+print(c) # t
 print(d) # h
 print(e) # o
 print(f) # n
@@ -244,7 +244,7 @@ print(f) # n
   In programming counting starts from zero. Therefore the first letter of a string is at zero index and the last letter of a string is the length of a string minus one.
 
   ![String index](./images/string_index.png)
-  
+
 ```py
 language = 'Python'
 first_letter = language[0]
@@ -293,7 +293,7 @@ print(greeting[::-1]) # !dlroW ,olleH
 It is possible to skip characters while slicing by passing step argument to slice method.
 ```py
 language = 'Python'
-pto = language[0,6:2] # 
+pto = language[0,6:2] #
 print(pto) # Pto
 ```
 
@@ -330,7 +330,7 @@ challenge = 'thirty days of python'
 print(challenge.find('y'))  # 5
 print(challenge.find('th')) # 0
 ```
-* format()	formats string into nicer output    
+* format()	formats string into nicer output
     More about string formating check this [link](https://www.programiz.com/python-programming/methods/string/format)
 ```py
 first_name = 'Asabeneh'
@@ -500,7 +500,7 @@ print(challenge.startswith('thirty')) # False
 31. Which one of the following variable return True when we use the method isidentifier()
     * 30DaysOfPython
     * thirty_days_of_python
-32. The following are some of python libraries list: ['Django', 'Flask', 'Bottle', 'Pyramid', 'Falcon']. Join the list with a hash with space string. 
+32. The following are some of python libraries list: ['Django', 'Flask', 'Bottle', 'Pyramid', 'Falcon']. Join the list with a hash with space string.
 33. Use new line escape sequence to writ the following sentence.
     ```py
     I am enjoying this challenge.
@@ -515,7 +515,7 @@ print(challenge.startswith('thirty')) # False
 ```sh
 radius = 10
 area = 3.14 * radius ** 2
-The area of radius 10 is 314 meters squares. 
+The area of radius 10 is 314 meters squares.
 ```
 36. Make the following using string formatting methods:
 ```sh
@@ -598,7 +598,7 @@ Number of countries: 5
 We access each item in a list using their index. A list index start from 0. The picture below show clearly where the index starts
 ![List index](./images/list_index.png)
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon'] 
+fruits = ['banana', 'orange', 'mango', 'lemon']
 first_fruit = fruits[0] # we are accessing the first item using its index
 print(first_fruit)      # banana
 second_fruit = fruits[1]
@@ -660,7 +660,7 @@ print(es)
 ### Slicing  items from list
 * Positive Indexing: We can specify a range of positive indexes by specifying the starting  and the ending, the return value will be a new list.
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon'] 
+fruits = ['banana', 'orange', 'mango', 'lemon']
 all_fruits = fruits[0:4] # it returns all the fruits
 # this is also give the same result as the above
 all_fruits = fruits[0:] # if we don't set where to stop it takes all the rest
@@ -669,7 +669,7 @@ orange_mango_lemon = fruits[1:]
 ```
 * Negative Indexing:  We can specify a range of negative indexes by specifying the starting  and the ending, the return value will be a new list.
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon'] 
+fruits = ['banana', 'orange', 'mango', 'lemon']
 all_fruits = fruits[-4:] # it returns all the fruits
 # this is also give the same result as the above
 orange_and_mango = fruits[-3:-1] # it does not include the end index
@@ -678,8 +678,8 @@ orange_mango_lemon = fruits[-3:]
 ### Modifying list
 List is a mutable or modifiable ordered collection of items or items. Lets modify the fruit list.
 ```py
-fruits = ['banana', 'orange', 'mango', 'lemon'] 
-fruits[0] = 'Avocado' 
+fruits = ['banana', 'orange', 'mango', 'lemon']
+fruits[0] = 'Avocado'
 print(fruits)       #  ['avocado', 'orange', 'mango', 'lemon']
 fruits[1] = 'apple'
 print(fruits)       #  ['avocado', 'apple', 'mango', 'lemon']
@@ -747,11 +747,11 @@ lst.pop(index)
 ```
 ```py
 fruits = ['banana', 'orange', 'mango', 'lemon']
-fruits.pop()     
+fruits.pop()
 print(fruits)       # ['banana', 'orange', 'mango']
 
-fruits.remove(0)     
-print(fruits)       # ['orange', 'mango']    
+fruits.remove(0)
+print(fruits)       # ['orange', 'mango']
 ```
 ### Removing item using del
 The del keyword removes the specified index and it can be also use to delete the list completely
@@ -764,10 +764,10 @@ del lst        # to delete the list completely
 ```
 ```py
 fruits = ['banana', 'orange', 'mango', 'lemon']
-del fruits[0]     
+del fruits[0]
 print(fruits)       # ['orange', 'mango', 'lemon']
 
-del fruits[1]     
+del fruits[1]
 print(fruits)       # ['orange', 'lemon']
 del fruits
 print(fruits)       # This should give: NameError: name 'fruits' is not defined
@@ -781,8 +781,8 @@ lst.clear()
 ```
 ```py
 fruits = ['banana', 'orange', 'mango', 'lemon']
-fruits.clear()     
-print(fruits)       # []   
+fruits.clear()
+print(fruits)       # []
 ```
 ### Copying  a list
 It is possible to copy a list by reassigning to a new variable in the  following way list2 = list1. Now, list2 is a reference of list1, any changes we make in list2 will also modify the original, list2. But there are lots of case in which we do not like to modify the original instead we like to have a different copy. One of way avoid the above problem is using *copy()*.
@@ -793,11 +793,11 @@ lst_copy = lst.copy()
 ```
 ```py
 fruits = ['banana', 'orange', 'mango', 'lemon']
-fruits_copy = fruits.copy()     
+fruits_copy = fruits.copy()
 print(fruits_copy)       # ['banana', 'orange', 'mango', 'lemon']
 ```
 ### Joining lists
-There are several ways to join, or concatenate, two or more lists in Python. 
+There are several ways to join, or concatenate, two or more lists in Python.
 
 * Plus Operator (+)
 ```py
@@ -811,7 +811,7 @@ negative_numbers = [-5,-4,-3,-2,-1]
 integers = negative_numbers + zero + positive_numbers
 print(integers)
 fruits = ['banana', 'orange', 'mango', 'lemon']
-vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot'] 
+vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot']
 fruits_and_vegetables = fruits + vegetables
 print(fruits_and_vegetables )
 
@@ -842,7 +842,7 @@ negative_numbers.extend(zero)
 negative_numbers.extend(positive_numbers)
 print('Integers:', negative_numbers)
 fruits = ['banana', 'orange', 'mango', 'lemon']
-vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot'] 
+vegetables = ['Tomato', 'Potato', 'Cabbage','Onion', 'Carrot']
 fruits.extend(vegetables)
 print('Fruits and vegetables:', fruits )
 
@@ -858,7 +858,7 @@ The count() method returns the number of times an item appears in a list:
   ```py
   # syntax
   lst = ['item1', 'item2']
-  lst.count(item) 
+  lst.count(item)
   ```
   ```py
   fruits = ['banana', 'orange', 'mango', 'lemon']
@@ -871,7 +871,7 @@ The count() method returns the index of an item in the list:
   ```py
   # syntax
   lst = ['item1', 'item2']
-  lst.index(item) 
+  lst.index(item)
   ```
   ```py
   fruits = ['banana', 'orange', 'mango', 'lemon']
@@ -884,16 +884,16 @@ The reverse() method reverse the order of a list.
   ```py
   # syntax
   lst = ['item1', 'item2']
-  lst.reverse() 
+  lst.reverse()
 
   ```
   ```py
   fruits = ['banana', 'orange', 'mango', 'lemon']
   fruits.reverse()
-  print(fruits.reverse())  
+  print(fruits.reverse())
   ages = [22, 19, 24, 25, 26, 24, 25, 24]
   ages.reverse()
-  print(ages.reverse())         
+  print(ages.reverse())
   ```
   ```py
   ['lemon', 'mango', 'orange', 'banana']
@@ -913,14 +913,14 @@ To sort list we can use *sort() method or *sorted()* builtin function. The sort(
   ```py
   fruits = ['banana', 'orange', 'mango', 'lemon']
   fruits.sort()
-  print(fruits) 
+  print(fruits)
   fruits.sort(reverse=True)
   print(fruits)
   ages = [22, 19, 24, 25, 26, 24, 25, 24]
   ages.sort()
-  print(ages) 
+  print(ages)
   ages.sort(reverse=True)
-  print(ages)           
+  print(ages)
   ```
   ```sh
   ['banana', 'lemon', 'mango', 'orange']
@@ -937,9 +937,9 @@ To sort list we can use *sort() method or *sorted()* builtin function. The sort(
   # Reverse order
   fruits = ['banana', 'orange', 'mango', 'lemon']
   fruits = sorted(fruits,reverse=True)
-  print(fruits)     # ['orange', 'mango', 'lemon', 'banana']          
+  print(fruits)     # ['orange', 'mango', 'lemon', 'banana']
   ```
-  
+
 ## 💻 Exercises: Day 5
 1. Declare an empty list
 2. Declare a list with more than 5 number of items
@@ -955,7 +955,7 @@ To sort list we can use *sort() method or *sorted()* builtin function. The sort(
 12. Insert an IT company in the middle of the companies list
 13. Change one of the it_companies item to uppercase
 14. Join the it_companies with a string '#;&nbsp; '
-15. Check if a certain company exists in the it_companies list. 
+15. Check if a certain company exists in the it_companies list.
 16. Sort the list using sort() method
 17. Reverse the list in descending order using reverse() method
 18. Slice out the first 3 companies from the list
@@ -998,7 +998,7 @@ A tuple is a collection of different data types which is ordered and unchangeabl
 * Empty tuple: Creating an empty tuple
   ```py
   # syntax
-  empty_tuple = () 
+  empty_tuple = ()
   # or using the tuple constructor
   empty_tuple = tuple()
   ```
@@ -1007,7 +1007,7 @@ A tuple is a collection of different data types which is ordered and unchangeabl
   # syntax
   tpl = ('item1', 'item2','item3')
   ```
-  * 
+  *
   ```py
   fruits = ('banana', 'orange', 'mango', 'lemon')
   ```
@@ -1122,9 +1122,9 @@ We can join two or more tuples using + operator
   tpl3 = tpl1 + tpl2
   ```
   ```py
-  fruits = ('banana', 'orange', 'mango', 'lemon')                    
+  fruits = ('banana', 'orange', 'mango', 'lemon')
   vegetables = ('Tomato', 'Potato', 'Cabbage','Onion', 'Carrot')
-  fruits_and_vegetables = fruits + vegetables 
+  fruits_and_vegetables = fruits + vegetables
   ```
 ### Deleting tuple
 It is not possible to remove a single item in a tuple but it is possible to delete the tuple itself using *del*.
@@ -1135,8 +1135,8 @@ It is not possible to remove a single item in a tuple but it is possible to dele
 
   ```
   ```py
-  fruits = ('banana', 'orange', 'mango', 'lemon') 
-  del fruits                  
+  fruits = ('banana', 'orange', 'mango', 'lemon')
+  del fruits
   ```
 
 
@@ -1147,7 +1147,7 @@ It is not possible to remove a single item in a tuple but it is possible to dele
 4. How many siblings do you have ?
 5. Modify the siblings tuple and add the name of your father and mother and assign it to family_members
 6. Unpack siblings and parents from family_members
-7. Create a fruits, vegetables and animal products tuples. Join the three tuples and assign it to a variable called food_stuff. 
+7. Create a fruits, vegetables and animal products tuples. Join the three tuples and assign it to a variable called food_stuff.
 8. Slice out the middle item or items from the food_staff list
 9. Slice out the first three items and the last three items from food_staff list
 10. Delete the food_staff list completely

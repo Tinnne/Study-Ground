@@ -1,6 +1,6 @@
 """Contact form submission and listing endpoints."""
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.config import settings

@@ -33,7 +33,7 @@ In [Chapter 6](/course/chapter6) we created an efficient tokenizer to process Py
 <iframe src="https://course-demos-codeparrot-ds.hf.space" frameBorder="0" height="300" title="Gradio app" class="block dark:hidden container p-0 flex-grow space-iframe" allow="accelerometer; ambient-light-sensor; autoplay; battery; camera; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads"></iframe>
 
 This is actually showcasing the model that was trained and uploaded to the Hub using the code shown in this section. You can find it [here](https://huggingface.co/huggingface-course/codeparrot-ds?text=plt.imshow%28). Note that since there is some randomization happening in the text generation, you will probably get a slightly different result.
- 
+
 ## Gathering the data[[gathering-the-data]]
 
 Python code is abundantly available from code repositories such as GitHub, which we can use to create a dataset by scraping for every Python repository. This was the approach taken in the [Transformers textbook](https://learning.oreilly.com/library/view/natural-language-processing/9781098136789/) to pretrain a large GPT-2 model. Using a GitHub dump of about 180 GB containing roughly 20 million Python files called `codeparrot`, the authors built a dataset that they then shared on the [Hugging Face Hub](https://huggingface.co/datasets/transformersbook/codeparrot).
@@ -307,9 +307,9 @@ model.summary()
 
 ```python out
 _________________________________________________________________
-Layer (type)                 Output Shape              Param #   
+Layer (type)                 Output Shape              Param #
 =================================================================
-transformer (TFGPT2MainLayer multiple                  124242432 
+transformer (TFGPT2MainLayer multiple                  124242432
 =================================================================
 Total params: 124,242,432
 Trainable params: 124,242,432
@@ -584,7 +584,7 @@ df.insert(0,'x', x)
 for
 ```
 
-Nice, that's the correct answer -- although it then inserts the column `x` again. Since the number of generated tokens is limited, the following `for` loop is cut off. Let's see if we can do something a bit more complex and have the model help us use the `groupby` operation: 
+Nice, that's the correct answer -- although it then inserts the column `x` again. Since the number of generated tokens is limited, the following `for` loop is cut off. Let's see if we can do something a bit more complex and have the model help us use the `groupby` operation:
 
 ```py
 txt = """\
@@ -879,7 +879,7 @@ for epoch in range(num_train_epochs):
                 )
 ```
 
-And that's it -- you now have your own custom training loop for causal language models such as GPT-2 that you can further customize to your needs. 
+And that's it -- you now have your own custom training loop for causal language models such as GPT-2 that you can further customize to your needs.
 
 > [!TIP]
 > ✏️ **Try it out!** Either create your own custom loss function tailored to your use case, or add another custom step into the training loop.

@@ -60,7 +60,7 @@ corresponding to the same entity.
 
 13
 00:00:31,320 --> 00:00:34,890
-例如，这里构成单词 Sylvain 的所有 token 
+例如，这里构成单词 Sylvain 的所有 token
 For instance, all the tokens that form the word Sylvain here
 
 14
@@ -70,7 +70,7 @@ or Hugging and Face.
 
 15
 00:00:37,320 --> 00:00:39,720
-因此，token 分类管线 
+因此，token 分类管线
 So, token classification pipeline
 
 16
@@ -250,7 +250,7 @@ if you don't know about them already.
 
 51
 00:02:05,340 --> 00:02:06,990
-然后，遍历每个 token 
+然后，遍历每个 token
 Then, looping through each token
 
 52
@@ -372,4 +372,3 @@ allows us to get the span of texts for each entity.
 00:03:02,869 --> 00:03:05,702
 （嘶嘶声）
 (whooshing sound)
-

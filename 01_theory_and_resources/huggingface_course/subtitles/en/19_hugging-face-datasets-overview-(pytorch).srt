@@ -338,4 +338,3 @@ using the select method.
 75
 00:03:20,211 --> 00:03:22,961
 (slide whooshes)
-

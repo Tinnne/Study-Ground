@@ -15,7 +15,7 @@ The Hugging Face Datasets library
 
 4
 00:00:10,917 --> 00:00:12,870
-是一个库, 提供 API 
+是一个库, 提供 API
 is a library that provides an API
 
 5
@@ -352,4 +352,3 @@ of a dataset using the select method.
 00:03:22,817 --> 00:03:25,734
 （屏幕呼啸）
 (screen whooshing)
-

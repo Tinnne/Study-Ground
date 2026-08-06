@@ -312,7 +312,7 @@ Lidiya Teklemariam今年28岁。她住在Finland的Espoo。
 ### 练习：级别1
 
 1. Python有一个名为_statistics_的模块，我们可以使用这个模块来计算统计数据。但是，让我们尝试开发一个可以计算均值、中位数、众数、标准差等统计数据的类。
-  
+
 ```py
 class Statistics:
     def __init__(self, data=[]):
@@ -321,47 +321,47 @@ class Statistics:
     def count(self):
         # 你自己的实现
         pass
-    
+
     def sum(self):
         # 你自己的实现
         pass
-    
+
     def min(self):
         # 你自己的实现
         pass
-    
+
     def max(self):
         # 你自己的实现
         pass
-    
+
     def range(self):
         # 你自己的实现
         pass
-    
+
     def mean(self):
         # 你自己的实现
         pass
-    
+
     def median(self):
         # 你自己的实现
         pass
-    
+
     def mode(self):
         # 你自己的实现
         pass
-    
+
     def standard_deviation(self):
         # 你自己的实现
         pass
-    
+
     def variance(self):
         # 你自己的实现
         pass
-    
+
     def frequency_distribution(self):
         # 你自己的实现
         pass
-    
+
     def describe(self):
         # 你自己的实现
         pass
@@ -391,7 +391,7 @@ print('Frequency Distribution: ', statistics.frequency_distribution()) # [(24, 2
 ### 练习：级别3
 
 1. 以下是使用函数的方法。让我们将其转换为类
-   
+
 ```python
 def print_products(*args, **kwargs):
     for product in args:
@@ -416,4 +416,4 @@ juice: orange
 
 🎉 恭喜！🎉
 
-[<< 第 20 天](./20_python_package_manager_cn.md) | [第 22 天 >>](./22_web_scraping_cn.md) 
+[<< 第 20 天](./20_python_package_manager_cn.md) | [第 22 天 >>](./22_web_scraping_cn.md)

@@ -340,4 +340,3 @@ or anywhere else want.
 77
 00:03:06,277 --> 00:03:09,194
 (screen whooshing)
-

@@ -319,4 +319,3 @@ to launch your training.
 74
 00:03:15,186 --> 00:03:17,853
 (air whooshing)
-

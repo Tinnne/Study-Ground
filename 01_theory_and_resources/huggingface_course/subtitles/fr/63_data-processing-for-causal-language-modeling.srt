@@ -160,7 +160,7 @@ nous voulons calculer la perte sur un batch, nous pouvons simplement transmettre
 
 41
 00:04:15,600 --> 00:04:19,432
-décalage est géré dans le modèle en interne. 
+décalage est géré dans le modèle en interne.
 
 42
 00:04:19,432 --> 00:04:21,600

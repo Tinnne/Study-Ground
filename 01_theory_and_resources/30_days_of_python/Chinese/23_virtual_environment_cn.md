@@ -94,4 +94,4 @@ Werkzeug==0.16.0
 
 🎉 恭喜！🎉
 
-[<< 第 22 天](./22_web_scraping_cn.md) | [第 24 天 >>](./24_statistics_cn.md) 
+[<< 第 22 天](./22_web_scraping_cn.md) | [第 24 天 >>](./24_statistics_cn.md)

@@ -153,7 +153,7 @@ fournir les prédictions de votre modèle avec les références et vous êtes pr
 
 39
 00:03:16,240 --> 00:03:19,920
-Le résultat contient plusieurs champs d'intérêt. Le champ `précisions` 
+Le résultat contient plusieurs champs d'intérêt. Le champ `précisions`
 
 40
 00:03:19,920 --> 00:03:22,800

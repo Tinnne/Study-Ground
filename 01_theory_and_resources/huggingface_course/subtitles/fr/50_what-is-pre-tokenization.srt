@@ -95,5 +95,5 @@ Cette opération définit les plus gros tokens pouvant être produits par la tok
 ou autrement dit les barrières des sous-tokens qui seront alors produits.
 
 25
-00:02:40,000 --> 00:02:42,269 
+00:02:40,000 --> 00:02:42,269
 Et c'est tou pour les caractéristiques clés des prétokenisers.

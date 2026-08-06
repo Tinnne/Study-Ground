@@ -17,7 +17,7 @@ def load_contacts() -> list[dict]:
     try:
         with open(settings.CONTACTS_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
-    except (json.JSONDecodeError, IOError) as exc:
+    except (OSError, json.JSONDecodeError) as exc:
         logger.warning("Failed to load contacts file: %s", exc)
         return []
 

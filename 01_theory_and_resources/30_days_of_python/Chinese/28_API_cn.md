@@ -140,4 +140,4 @@ GET、POST、PUT和DELETE是我们将实现API或CRUD操作应用程序的HTTP�
 
 🎉 恭喜！🎉
 
-[<< 第 27 天](./27_python_with_mongodb_cn.md) | [第 29 天 >>](./29_building_API_cn.md) 
+[<< 第 27 天](./27_python_with_mongodb_cn.md) | [第 29 天 >>](./29_building_API_cn.md)

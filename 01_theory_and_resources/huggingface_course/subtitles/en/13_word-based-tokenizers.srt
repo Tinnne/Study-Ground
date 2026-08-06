@@ -261,4 +261,3 @@ if many unknown words are present.
 60
 00:02:47,664 --> 00:02:50,581
 (screen whooshing)
-

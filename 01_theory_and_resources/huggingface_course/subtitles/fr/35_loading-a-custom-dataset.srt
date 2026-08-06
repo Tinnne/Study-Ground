@@ -108,7 +108,7 @@ L'autre format est celui des fichiers json imbriqués.
 
 28
 00:02:26.400 --> 00:02:33.440
-Ces fichiers ressemblent à un énorme dictionnaire. La fonction `load_dataset` vous permet donc de spécifier la clé spécifique à charger. 
+Ces fichiers ressemblent à un énorme dictionnaire. La fonction `load_dataset` vous permet donc de spécifier la clé spécifique à charger.
 
 29
 00:02:33.440 --> 00:02:41.200

@@ -35,7 +35,7 @@ is to start with a very large vocabulary
 
 8
 00:00:21,480 --> 00:00:24,240
-然后在每次迭代中删除 token 
+然后在每次迭代中删除 token
 and then to remove tokens at each iteration
 
 9
@@ -330,7 +330,7 @@ of the vocabulary
 
 67
 00:03:20,130 --> 00:03:23,100
-然后我们删除 p 百分比的 token 
+然后我们删除 p 百分比的 token
 and then we remove the p-percent of tokens
 
 68
@@ -510,7 +510,7 @@ Remember, our initial goal was to reduce the vocabulary.
 
 103
 00:05:18,630 --> 00:05:21,870
-为此，我们将从词汇表中删除一个 token 
+为此，我们将从词汇表中删除一个 token
 To do this, we will remove a token from the vocabulary
 
 104
@@ -585,7 +585,7 @@ if we continue the calculation,
 
 118
 00:06:10,080 --> 00:06:13,050
-我们会注意到我们可以删除任何 token 
+我们会注意到我们可以删除任何 token
 we would notice that we could remove any token
 
 119
@@ -685,7 +685,7 @@ Then, compare these losses between them.
 
 138
 00:07:11,730 --> 00:07:13,800
-我们将删除的 token 
+我们将删除的 token
 The token which we will remove
 
 139
@@ -715,7 +715,7 @@ p-percent of the tokens by iteration.
 
 144
 00:07:29,356 --> 00:07:33,000
-可以在本次迭代中删除的第二个 token 
+可以在本次迭代中删除的第二个 token
 The second token that could be removed at this iteration
 
 145
@@ -797,4 +797,3 @@ the Unigram tokenization algorithm.
 00:08:14,355 --> 00:08:17,022
 （空气呼啸）
 (air whooshing)
-

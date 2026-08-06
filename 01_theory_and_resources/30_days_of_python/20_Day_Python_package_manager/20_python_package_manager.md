@@ -237,7 +237,7 @@ We will see _get_, _status_code_, _headers_, _text_ and _json_ methods in _reque
   - _get()_: to open a network and fetch data from url - it returns a response object
   - _status_code_: After we fetched data, we can check the status of the operation (success, error, etc)
   - _headers_: To check the header types
-  - _text_: to extract the text from the fetched response object 
+  - _text_: to extract the text from the fetched response object
   - _json_: to extract json data
 Let's read a txt file from this website, https://www.w3.org/TR/PNG/iso_8859-1.txt.
 

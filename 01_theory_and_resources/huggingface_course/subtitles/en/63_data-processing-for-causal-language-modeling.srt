@@ -412,4 +412,3 @@ and it only requires a few simple steps.
 94
 00:04:28,854 --> 00:04:31,771
 (transition music)
-

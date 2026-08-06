@@ -509,4 +509,3 @@ your very own tokenizers now.
 113
 00:06:19,498 --> 00:06:22,165
 (air whooshing)
-

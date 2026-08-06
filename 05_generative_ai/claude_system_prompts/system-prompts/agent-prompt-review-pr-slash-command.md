@@ -27,4 +27,3 @@ variables:
       Format your review with clear sections and bullet points.
 
       PR number: ${PR_NUMBER_ARG}
-    

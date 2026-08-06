@@ -367,4 +367,3 @@ create the training set.
 83
 00:03:23,012 --> 00:03:25,762
 (air whooshing)
-

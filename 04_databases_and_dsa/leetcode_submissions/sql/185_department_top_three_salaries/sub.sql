@@ -1,7 +1,7 @@
 # Write your MySQL query statement below
 with rankedsalary as(
-    select 
-        departmentid, 
+    select
+        departmentid,
         name,
         salary,
         dense_rank() over(

@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select name 
+select name
 from salesperson
 where sales_id not in(
     select sales_id

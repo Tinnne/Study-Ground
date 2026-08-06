@@ -19,7 +19,7 @@ order by visit_date
 --     from stadium
 -- )
 -- select td.id, td.visit_date, td.people
--- from more100 td 
+-- from more100 td
 -- left join more100 m1 on td.id = m1.id-1
 -- left join more100 m2 on td.id = m2.id-2
 -- left join more100 a1 on td.id = a1.id+1

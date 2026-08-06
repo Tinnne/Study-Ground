@@ -165,7 +165,7 @@ We just mask the tokens that are not part of the context
 
 34
 00:01:33,390 --> 00:01:36,855
-在此之前，不掩蔽初始 CLS token  
+在此之前，不掩蔽初始 CLS token
 before doing that, leaving the initial CLS token unmasked
 
 35
@@ -201,7 +201,7 @@ and end position corresponding to a possible answer,
 41
 00:01:53,550 --> 00:01:55,050
 我们给的分数就是
-we give a score that is the 
+we give a score that is the
 
 42
 00:01:55,050 --> 00:01:57,630
@@ -275,7 +275,7 @@ the whole answer, being truncated.
 
 56
 00:02:29,100 --> 00:02:31,050
-所以我们不丢弃截断的 token 
+所以我们不丢弃截断的 token
 So we don't discard the truncated tokens
 
 57
@@ -377,4 +377,3 @@ and we take the answer with the best score
 00:03:14,910 --> 00:03:16,203
 作为最终解决方案。
 as a final solution.
-

@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select activity_date day, count(*) active_users 
+select activity_date day, count(*) active_users
 from (
     select activity_date, user_id
     from activity

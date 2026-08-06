@@ -195,7 +195,7 @@ first_name = 'Asabeneh'     # str
 last_name = 'Yetayeh'       # str
 country = 'Finland'         # str
 city= 'Helsinki'            # str
-age = 250                   # int, 不用担心，这并不是我真实的年龄 :) 
+age = 250                   # int, 不用担心，这并不是我真实的年龄 :)
 
 # Printing out types
 print(type('Asabeneh'))     # str

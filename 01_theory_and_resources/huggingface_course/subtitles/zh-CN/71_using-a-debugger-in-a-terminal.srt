@@ -387,4 +387,3 @@ debugger in a notebook, check out the video in link below.
 00:03:54,698 --> 00:03:57,781
 （风拂过的声音）
 (wind swiping sound)
-

@@ -3,6 +3,7 @@ from datetime import datetime
 from pyspark.sql.dataframe import DataFrame
 from pyspark.sql.functions import col, count, mean, to_timestamp, unix_timestamp, window
 from pyspark.sql.types import FloatType, IntegerType
+
 from taxi_fares.utils.pyspark_utils import filter_df_by_ts, is_weekend, partition_id
 
 

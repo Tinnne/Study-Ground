@@ -1,15 +1,15 @@
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
-🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)  
-🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)  
-🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)  
-🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)  
-🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)  
-🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)  
-🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)  
-🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)  
-🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)  
-🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md) 
+🧳 [Part 1: Day 1 - 3](https://github.com/Asabeneh/30-Days-Of-Python)
+🧳 [Part 2: Day 4 - 6](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme4-6.md)
+🧳 [Part 3: Day 7 - 9](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme7-9.md)
+🧳 [Part 4: Day 10 - 12](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme10-12.md)
+🧳 [Part 5: Day 13 - 15](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme13-15.md)
+🧳 [Part 6: Day 16 - 18](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme16-18.md)
+🧳 [Part 7: Day 19 - 21](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme19-21.md)
+🧳 [Part 8: Day 22 - 24](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme22-24.md)
+🧳 [Part 9: Day 25 - 27](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme25-27.md)
+🧳 [Part 10: Day 28 - 30](https://github.com/Asabeneh/30-Days-Of-Python/blob/master/readme28-30.md)
 
 ---
 - [📘 Day 10](#%f0%9f%93%98-day-10)
@@ -55,7 +55,7 @@
 GIVE FEEDBACK: http://thirtydayofpython-api.herokuapp.com/feedback
 # 📘 Day 10
 ## Loops
-Life is full of routines. In programming also we do lots of repetitive tasks. In order to handle repetitive task programming languages provide loops. Python programming language also provides the following types of two loops to handle looping. 
+Life is full of routines. In programming also we do lots of repetitive tasks. In order to handle repetitive task programming languages provide loops. Python programming language also provides the following types of two loops to handle looping.
 1. while loop
 2. for loop
 ### While Loop
@@ -98,7 +98,7 @@ The above loop condition will be false when count is 5 and the loop stops, and e
   while condition:
       code goes here
       if another_condition:
-          break 
+          break
 ```
 **Example:**
 ```py
@@ -128,9 +128,9 @@ while count < 5:
     count = count + 1
 ```
 The above while loop only prints 0, 1, 2,4 but skips 3.
-### For Loop 
+### For Loop
 A *for* key word used to make a for loop like in other programming language but with some syntax difference.  Loop is used for iterating over a sequence (that is either a list, a tuple, a dictionary, a set, or a string).
-* For loop with list 
+* For loop with list
 ```py
   # syntax
   for iterator in lst:
@@ -193,7 +193,7 @@ A *for* key word used to make a for loop like in other programming language but 
     print(key)
 
   for key, value in person.items():
-    print(key, value) # 
+    print(key, value) #
 ```
 * Loops in set
 ```py
@@ -236,7 +236,7 @@ A *for* key word used to make a for loop like in other programming language but 
       continue
 ```
     **Example:**
-    
+
 ```py
   numbers = (0, 1,2,3,4,5)
   for number in numbers:
@@ -250,12 +250,12 @@ The range() function uses to loop through a set of code a certain number of time
 Creating sequence using range
 
 ```py
-  lst = list(rang(11)) 
+  lst = list(rang(11))
   print(lst) # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   st = set(range(11))
   print(st) # {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
 
-  lst = list(rang(0,11,2)) 
+  lst = list(rang(0,11,2))
   print(lst) # [0, 2, 4, 6, 8, 10]
   st = set(range(0,11,2))
   print(st) #  {0, 2, 4, 6, 8, 10}
@@ -265,7 +265,7 @@ Creating sequence using range
   for iterator in range(start, end, increment):
 ```
   **Example:**
-  
+
 ```py
   for number in range(11):
     print(number)   # prints 0 to 10, not including 11
@@ -299,7 +299,7 @@ We can write loop inside another loop.
       if key == 'skills':
         for skill in person['skills']:
           print(skill)
-  
+
 ```
 ### For Else
 If we want to execute some message when the loop ends, we use else.
@@ -335,13 +335,13 @@ In python after semicolon, it requires some code to run but we don't like to exe
     ```
 4. Use nested loops to create the following:
     ```sh
-    # # # # # # # # 
-    # # # # # # # # 
-    # # # # # # # # 
-    # # # # # # # # 
-    # # # # # # # # 
-    # # # # # # # # 
-    # # # # # # # # 
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
     # # # # # # # #
     ```
 5. Print the following pattern:
@@ -405,7 +405,7 @@ Function can be declared without a parameter.
       num_two = 3
       total = num_one + num_two
       print(total)
-  add_two_numbers() 
+  add_two_numbers()
 ```
 ### Function returning value
 Function can also return values, if a function does not return values the value of the function is None. Lets rewrite the above functions using return. From now on, we return value to a function instead of printing it.
@@ -450,7 +450,7 @@ def add_ten(num):
     ten = 10
     return num + ten
 print(add_ten(90))
-    
+
 def square_number(x):
     return x * x
 print(square_number(2))
@@ -671,9 +671,9 @@ generate_groups('Team-1','Asabeneh','Brook','David','Eyob')
       # ["C", "B", "A"]
   ```
 10. Declare a function name capitalize_list_items. It takes list as a parameter and it returns the capitalized list of the items
-11. 
+11.
 * Declare a function name add_item. It takes a list and an item parameter and it returns a list after adding the item
-  
+
 ```py
   food_staff = ['Potato', 'Tomato', 'Mango', 'Milk'];
   print(  add_item(food_staff, 'Meat'))     # ['Potato', 'Tomato', 'Mango', 'Milk','Meat'];
@@ -681,7 +681,7 @@ generate_groups('Team-1','Asabeneh','Brook','David','Eyob')
   print(add_item(numbers, 5))      [2, 3,7,9,5]
 ```
 * Declare a function name remove_item. It takes a list and an item parameter and it returns a list after removing an item.
-  
+
 ```py
   food_staff = ['Potato', 'Tomato', 'Mango', 'Milk'];
   print(remove_item(food_staff, 'Mango'))  # ['Potato', 'Tomato', 'Milk'];
@@ -706,19 +706,19 @@ Declare a function name evens_and_odds . It takes a positive integer as paramete
   ```
 15. Call your function factorial, it takes a whole number as a parameter and it return a factorial of the number
 Call your function *is_empty*, it takes a parameter and it checks if it is empty or not
-16. Write different functions which take lists and it calculate_mean, calculate_median, calculate_mode, calculate_range, calculate_variance, calculate_std. 
+16. Write different functions which take lists and it calculate_mean, calculate_median, calculate_mode, calculate_range, calculate_variance, calculate_std.
 17. Write a function called is_prime, which checks if a number is prime number.
 18. Write a functions which checks if all items are unique in the list.
 19. Write a function which checks if all the items of the list are the same data type.
-20. Write a function which check if variable if valid python variable 
-21. Go the data folder and access the countries-data.py file. 
+20. Write a function which check if variable if valid python variable
+21. Go the data folder and access the countries-data.py file.
 * Create a function called the most_spoken_languages the world and it returns the 10 or 20 most spoken countries in the world in descending order
 * Create a function called the most_populated_countries and it return 10 or 20 most populated countries in descending order.
 
 # 📘 Day 12
 ## Module
 ### What is a module
-A module is a file containing set of codes or a set of function which can be included to an application. A module could be a file containing a single variable, or function, a big code base.  
+A module is a file containing set of codes or a set of function which can be included to an application. A module could be a file containing a single variable, or function, a big code base.
 ### Creating  a module
 To create a module we write our codes in a python script and we save it as .py file. Create a file named mymodule.py inside your project folder. Let write code on this file.
 ```py
@@ -812,7 +812,7 @@ print(stdev(ages))      # 2.3
   print(math.pow(2, 3))    # 8.0, exponential
   print(math.floor(9.81))  # 9, rounding to the lowest
   print(math.ceil(9.81))   # 10, rounding to the highest
-  print(math.log10(100))   # 2 
+  print(math.log10(100))   # 2
   ```
 Now, we have imported the math module which contains lots of function which can help us to perform mathematical calculations.To check what functions the module has, you can use *help(math)*, or dir(math) and this will display the available functions in the module. If we want to import only a specific function from a module we import as follow:
   ```py
@@ -828,10 +828,10 @@ It is also possible to import multiple functions at once
   print(pow(2, 3))          # 8.0
   print(floor(9.81))        # 9
   print(ceil(9.81))         # 10
-  print(math.log10(100))    # 2 
+  print(math.log10(100))    # 2
 
   ```
-But if we want to import all the function in math module we can use * . 
+But if we want to import all the function in math module we can use * .
   ```py
   from math import *
   print(pi)                  # 3.141592653589793, pi constant
@@ -839,9 +839,9 @@ But if we want to import all the function in math module we can use * .
   print(pow(2, 3))           # 8.0, exponential
   print(floor(9.81))         # 9, rounding to the lowest
   print(ceil(9.81))          # 10, rounding to the highest
-  print(math.log10(100))     # 2 
+  print(math.log10(100))     # 2
   ```
-When we import we can also rename the name of the function. 
+When we import we can also rename the name of the function.
   ```py
   from math import pi as  PI
   print(PI) # 3.141592653589793

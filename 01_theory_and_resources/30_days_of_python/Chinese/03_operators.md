@@ -72,7 +72,7 @@ print('Addition: ', 1 + 2)        # 3
 print('Subtraction: ', 2 - 1)     # 1
 print('Multiplication: ', 2 * 3)  # 6
 print ('Division: ', 4 / 2)       # 2.0  Python 中的除法运算符返回浮点数
-print('Division: ', 6 / 2)        # 3.0         
+print('Division: ', 6 / 2)        # 3.0
 print('Division: ', 7 / 2)        # 3.5
 print('Division without the remainder: ', 7 // 2)   # 3,  返回商的整数部分
 print ('Division without the remainder: ',7 // 3)   # 2

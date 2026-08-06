@@ -65,7 +65,7 @@ async function embedReport(userEmail) {
             tokenType: models.TokenType.Embed,
             accessToken: configData.embed_token,
             embedUrl: configData.embed_url,
-            id: configData.report_id, 
+            id: configData.report_id,
             settings: {
                 panes: {
                     filters: { visible: false },

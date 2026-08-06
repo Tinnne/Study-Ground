@@ -170,7 +170,7 @@ Use la función integrada _input()_ para obtener entrada del usuario. Asignemos 
 **Ejemplo:**
 
 ```py
-first_name = input('What is your name: ') 
+first_name = input('What is your name: ')
 age = input('How old are you? ')
 
 print(first_name)
@@ -195,7 +195,7 @@ first_name = 'Asabeneh'     # str
 last_name = 'Yetayeh'       # str
 country = 'Finland'         # str
 city= 'Helsinki'            # str
-age = 250                   # int, no se preocupe, esta no es mi edad real :) 
+age = 250                   # int, no se preocupe, esta no es mi edad real :)
 
 # Printing out types
 print(type('Asabeneh'))     # str

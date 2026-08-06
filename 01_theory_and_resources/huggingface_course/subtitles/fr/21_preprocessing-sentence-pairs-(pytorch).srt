@@ -112,7 +112,7 @@ puis la liste des secondes phrases et tous les arguments mots-clés que nous avo
 
 29
 00:02:45,600 --> 00:02:51,200
-de phrases, pour que les deux sorties aient la même longueur, et ait correctement traité les `token_type_ids` 
+de phrases, pour que les deux sorties aient la même longueur, et ait correctement traité les `token_type_ids`
 
 30
 00:02:51,200 --> 00:03:03,520

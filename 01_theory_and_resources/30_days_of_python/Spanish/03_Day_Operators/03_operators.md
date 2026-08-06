@@ -70,7 +70,7 @@ print('Addition: ', 1 + 2)        # 3
 print('Subtraction: ', 2 - 1)     # 1
 print('Multiplication: ', 2 * 3)  # 6
 print ('Division: ', 4 / 2)       # 2.0  La división en Python da un número flotante
-print('Division: ', 6 / 2)        # 3.0         
+print('Division: ', 6 / 2)        # 3.0
 print('Division: ', 7 / 2)        # 3.5
 print('Division without the remainder: ', 7 // 2)   # 3,  da sin el número flotante o sin el resto
 print ('Division without the remainder: ',7 // 3)   # 2

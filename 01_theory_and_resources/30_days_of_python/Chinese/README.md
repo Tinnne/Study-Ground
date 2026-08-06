@@ -36,7 +36,7 @@
 🧡🧡🧡 快乐编码 🧡🧡🧡
 
 <div>
-<small>帮助 <strong>作者</strong> 创作更多教育材料</small> <br />  
+<small>帮助 <strong>作者</strong> 创作更多教育材料</small> <br />
 <a href = "https://www.paypal.me/asabeneh"><img src='.././images/paypal_lg.png' alt='Paypal Logo' style="width:10%"/></a>
 </div>
 

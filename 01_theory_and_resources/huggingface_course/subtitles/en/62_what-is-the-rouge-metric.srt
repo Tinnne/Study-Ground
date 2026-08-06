@@ -452,4 +452,3 @@ as the average of individual sentences.
 102
 00:04:04,166 --> 00:04:06,916
 (logo whooshing)
-

@@ -527,4 +527,3 @@ and decaying down to zero.
 00:04:08,867 --> 00:04:13,395
 （画面沙沙作响）
 (screen swishing)
-

@@ -280,4 +280,3 @@ and we can tokenize without problem.
 64
 00:02:27,513 --> 00:02:30,346
 (whooshing sound)
-

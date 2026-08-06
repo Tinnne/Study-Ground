@@ -1,7 +1,7 @@
 -- # Write your MySQL query statement below
 WITH RECURSIVE split AS (
     -- 1. The Splitter
-    SELECT 
+    SELECT
         content_id,
         content_text AS original_text,
         TRIM(SUBSTRING_INDEX(content_text,' ',1)) AS word,
@@ -20,18 +20,18 @@ WITH RECURSIVE split AS (
 ),
 capitalized AS (
     -- 2. The Capitalizer
-    SELECT 
+    SELECT
         content_id,
         original_text,
         pos,
         CASE
-            -- ONLY format as a hyphenated word if there is EXACTLY 1 hyphen 
+            -- ONLY format as a hyphenated word if there is EXACTLY 1 hyphen
             -- and it is not at the start or end of the word.
-            WHEN LENGTH(word) - LENGTH(REPLACE(word, '-', '')) = 1 
-                 AND LEFT(word, 1) <> '-' 
-                 AND RIGHT(word, 1) <> '-' 
+            WHEN LENGTH(word) - LENGTH(REPLACE(word, '-', '')) = 1
+                 AND LEFT(word, 1) <> '-'
+                 AND RIGHT(word, 1) <> '-'
             THEN CONCAT(
-                UPPER(LEFT(SUBSTRING_INDEX(word,'-',1),1)), 
+                UPPER(LEFT(SUBSTRING_INDEX(word,'-',1),1)),
                 LOWER(SUBSTRING(SUBSTRING_INDEX(word,'-',1),2)),
                 '-',
                 UPPER(LEFT(SUBSTRING_INDEX(word,'-',-1),1)),
@@ -44,7 +44,7 @@ capitalized AS (
     FROM split
 )
 -- 3. The Assembler
-SELECT 
+SELECT
     content_id,
     original_text,
     TRIM(GROUP_CONCAT(word ORDER BY pos SEPARATOR ' ')) AS converted_text

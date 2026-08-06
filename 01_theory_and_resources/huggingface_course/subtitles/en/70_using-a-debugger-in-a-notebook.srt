@@ -316,4 +316,3 @@ in the terminal.
 00:03:23,850 --> 00:03:25,943
 Check out the video
 link below to learn how.
-

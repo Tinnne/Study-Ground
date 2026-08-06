@@ -28,12 +28,12 @@ For more information about the Question Answering task, check out the Hugging Fa
 Causal Language Modeling video
 
 Welcome to the Hugging Face tasks series! In this video we’ll take a look at Causal Language Modeling.
-Causal language modeling is the task of predicting the next 
-word in a sentence, given all the previous words. This task is very similar to the autocorrect function that you might have on your phone. 
+Causal language modeling is the task of predicting the next
+word in a sentence, given all the previous words. This task is very similar to the autocorrect function that you might have on your phone.
 These models take a sequence to be completed and outputs the complete sequence.
 Classification metrics can’t be used as there’s no single correct answer for completion. Instead, we evaluate the distribution of the text completed by the model.
 A common metric to do so is the cross-entropy loss. Perplexity is also a widely used metric and it is calculated as the exponential of the cross-entropy loss.
-You can use any dataset with plain text and tokenize the text to prepare the data. 
+You can use any dataset with plain text and tokenize the text to prepare the data.
 Causal language models can be used to generate code.
 For more information about the Causal Language Modeling task, check out the Hugging Face course.
 
@@ -69,7 +69,7 @@ Translation is the task of translating text from one language to another.
 These models take a text in the source language and output the translation of that text in the target language.
 The task is evaluated on the BLEU score.
 The score ranges from 0 to 1, in which 1 means the translation perfectly matched and 0 did not match at all.
-BLEU is calculated over subsequent tokens called n-grams. Unigram refers to a single token while bi-gram refers to token pairs and n-grams refer to n subsequent tokens. 
+BLEU is calculated over subsequent tokens called n-grams. Unigram refers to a single token while bi-gram refers to token pairs and n-grams refer to n subsequent tokens.
 Machine translation datasets contain pairs of text in a language and translation of the text in another language.
 These models can help you build conversational agents across different languages.
 One option is to translate the training data used for the chatbot and train a separate chatbot.

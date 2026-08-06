@@ -16,7 +16,6 @@ def _():
 def _(result):
     if 3 in result.values():
         print(result[2])
-    return
 
 
 if __name__ == "__main__":

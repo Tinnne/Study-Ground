@@ -1,5 +1,6 @@
 # Databricks notebook source
 """Orchestrator notebook for taxifares training."""
+
 # Initialization of dbutils to avoid linting errors during developing in vscode
 from pyspark.sql import SparkSession
 
@@ -38,8 +39,7 @@ dbutils.widgets.text("training_data_end_date", "2016-02-29")
 # COMMAND ----------
 
 # Get wheel package parameters
-wheel_package_dbfs_base_path = dbutils.widgets.get(
-    "wheel_package_dbfs_base_path")
+wheel_package_dbfs_base_path = dbutils.widgets.get("wheel_package_dbfs_base_path")
 wheel_package_taxi_fares_version = dbutils.widgets.get(
     "wheel_package_taxi_fares_version"
 )
@@ -49,30 +49,29 @@ wheel_package_taxi_fares_mlops_version = dbutils.widgets.get(
 
 # COMMAND ----------
 
-# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares-$wheel_package_taxi_fares_version-py3-none-any.whl # noqa: E501
-# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares_mlops-$wheel_package_taxi_fares_mlops_version-py3-none-any.whl # noqa: E501
+# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares-$wheel_package_taxi_fares_version-py3-none-any.whl
+# MAGIC %pip install $wheel_package_dbfs_base_path/taxi_fares_mlops-$wheel_package_taxi_fares_mlops_version-py3-none-any.whl
 
 # COMMAND ----------
 
 # Imports
-import os  # noqa: E402
-import shutil  # noqa: E402
-from datetime import datetime  # noqa: E402
-from pathlib import Path  # noqa: E402
+import os
+import shutil
+from datetime import datetime
+from pathlib import Path
 
-import mlflow  # noqa: E402
-from databricks import feature_store  # noqa: E402
-from monitoring.app_logger import AppLogger, get_disabled_logger  # noqa: E402
-from taxi_fares.utils.pyspark_utils import rounded_taxi_data  # noqa: E402
-from taxi_fares_mlops.feature_engineering import run as run_feature_engineering  # noqa
-from taxi_fares_mlops.scoring_batch import run as run_scoring_batch  # noqa: E402
+import mlflow
+from databricks import feature_store
+from monitoring.app_logger import AppLogger, get_disabled_logger
+from taxi_fares.utils.pyspark_utils import rounded_taxi_data
+from taxi_fares_mlops.feature_engineering import run as run_feature_engineering
+from taxi_fares_mlops.scoring_batch import run as run_scoring_batch
 
 # COMMAND ----------
 
 # Get other parameters
 mlflow_experiment_id = dbutils.widgets.get("mlflow_experiment_id")
-execute_feature_engineering = dbutils.widgets.get(
-    "execute_feature_engineering")
+execute_feature_engineering = dbutils.widgets.get("execute_feature_engineering")
 taxi_fares_raw_data = dbutils.widgets.get("taxi_fares_raw_data")
 taxi_fares_mount_point = dbutils.widgets.get("taxi_fares_mount_point")
 trained_model_version = dbutils.widgets.get("trained_model_version")
@@ -82,8 +81,7 @@ scoring_data_end_date = dbutils.widgets.get("scoring_data_end_date")
 # COMMAND ----------
 
 # Initiate mlflow experiment
-mlflow.start_run(experiment_id=int(mlflow_experiment_id),
-                 run_name="batch_scoring")
+mlflow.start_run(experiment_id=int(mlflow_experiment_id), run_name="batch_scoring")
 mlflow_run = mlflow.active_run()
 mlflow_run_id = mlflow_run.info.run_id
 mlflow_log_tmp_dir = "/tmp/" + str(mlflow_run_id)  # nosec: B108
@@ -143,10 +141,10 @@ try:
             key="azure-blob-storage-shared-access-key",
         )
         dbutils.fs.mount(
-            source=f"wasbs://{storage_container_name}@{storage_account_name}.blob.core.windows.net",  # noqa: E501
+            source=f"wasbs://{storage_container_name}@{storage_account_name}.blob.core.windows.net",
             mount_point=taxi_fares_mount_point,
             extra_configs={
-                f"fs.azure.account.key.{storage_account_name}.blob.core.windows.net": storage_shared_key_name  # noqa: E501
+                f"fs.azure.account.key.{storage_account_name}.blob.core.windows.net": storage_shared_key_name
             },
         )
 except Exception as ex:
@@ -192,8 +190,7 @@ if execute_feature_engineering == "true":
         with tracer.span("run_feature_engineering"):
             feature_engineered_data = run_feature_engineering(
                 df_input=raw_data,
-                start_date=datetime.strptime(
-                    scoring_data_start_date, "%Y-%m-%d"),
+                start_date=datetime.strptime(scoring_data_start_date, "%Y-%m-%d"),
                 end_date=datetime.strptime(scoring_data_end_date, "%Y-%m-%d"),
                 mlflow=mlflow,
                 mlflow_log_tmp_dir=mlflow_log_tmp_dir,
@@ -250,10 +247,8 @@ if execute_feature_engineering == "true":
         )
     except Exception as ex:
         clean()
-        logger.exception(
-            f"ERROR - in feature saving into feature store - {ex}")
-        raise Exception(
-            f"ERROR - in feature saving into feature store - {ex}") from ex
+        logger.exception(f"ERROR - in feature saving into feature store - {ex}")
+        raise Exception(f"ERROR - in feature saving into feature store - {ex}") from ex
 else:
     logger.info("Skipping feature saving into feature store")
 
@@ -311,8 +306,7 @@ try:
 except Exception as ex:
     clean()
     logger.exception(f"ERROR - in batch scoring result publish to adls - {ex}")
-    raise Exception(
-        f"ERROR - in batch scoring result publish to adls - {ex}") from ex
+    raise Exception(f"ERROR - in batch scoring result publish to adls - {ex}") from ex
 
 
 # COMMAND ----------

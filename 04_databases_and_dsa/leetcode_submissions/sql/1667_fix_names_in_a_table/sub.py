@@ -8,10 +8,7 @@ app = marimo.App()
 def _():
     import pandas as pd
 
-    df = pd.DataFrame({
-        "user_id": [1, 2],
-        "name": ["aLice", "bOB"]
-    })
+    df = pd.DataFrame({"user_id": [1, 2], "name": ["aLice", "bOB"]})
     df
     return (df,)
 
@@ -20,7 +17,6 @@ def _():
 def _(df):
     df["name"] = df["name"].str.title()
     df
-    return
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
 WITH full AS (
-    SELECT pp.user_id, pp.product_id, pi.category 
+    SELECT pp.user_id, pp.product_id, pi.category
     FROM productpurchases pp
     LEFT JOIN productinfo pi on pp.product_id = pi.product_id
 )

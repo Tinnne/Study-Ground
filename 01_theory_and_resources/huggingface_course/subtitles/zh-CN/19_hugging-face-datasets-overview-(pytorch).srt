@@ -372,4 +372,3 @@ using the select method.
 00:03:20,211 --> 00:03:22,961
 （滑动嗖嗖声）
 (slide whooshes)
-

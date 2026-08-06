@@ -85,7 +85,7 @@ There is a small trap there though,
 
 18
 00:00:43,920 --> 00:00:45,360
-因为我们需要 
+因为我们需要
 as we need to tokenize our targets
 
 19
@@ -237,4 +237,3 @@ on your current model.
 00:01:58,339 --> 00:02:02,876
 （空气呼啸）
 (air whooshing)
-

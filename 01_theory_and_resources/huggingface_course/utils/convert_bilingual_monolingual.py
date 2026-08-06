@@ -16,10 +16,7 @@ def convert(input_file, output_file):
     with open(input_file) as file:
         with open(output_file, "w") as output_file:
             for line in file:
-                if line_count == 0:
-                    line_count += 1
-                    output_file.write(line)
-                elif PATTERN_TIMESTAMP.match(line):
+                if line_count == 0 or PATTERN_TIMESTAMP.match(line):
                     line_count += 1
                     output_file.write(line)
                 elif line == "\n":

@@ -1,9 +1,8 @@
 import streamlit as st
 import yfinance as yf
-import pandas as pd
 
 st.write(
-"""
+    """
 # Simple Stock App
 Closing and volume of Apple
 ---
@@ -16,9 +15,9 @@ Closing and volume of Apple
 """
 )
 
-ticker = 'AAPL'
+ticker = "AAPL"
 tickerData = yf.Ticker(ticker)
-ticker_df = tickerData.history(period='1d')
+ticker_df = tickerData.history(period="1d")
 
 st.write("## Closing Price")
 Close = st.line_chart(ticker_df.Close)

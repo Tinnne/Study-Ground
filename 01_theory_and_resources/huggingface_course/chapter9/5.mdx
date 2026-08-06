@@ -13,8 +13,8 @@ You can load demos from the Hub and Spaces with only *one line of code*.
 ### Loading models from the Hugging Face Hub[[loading-models-from-the-hugging-face-hub]]
 To start with, choose one of the thousands of models Hugging Face offers through the Hub, as described in [Chapter 4](/course/chapter4/2).
 
-Using the special `Interface.load()` method, you pass `"model/"` (or, equivalently, `"huggingface/"`) 
-followed by the model name. 
+Using the special `Interface.load()` method, you pass `"model/"` (or, equivalently, `"huggingface/"`)
+followed by the model name.
 For example, here is the code to build a demo for [GPT-J](https://huggingface.co/EleutherAI/gpt-j-6B), a large language model, add a couple of example inputs:
 
 ```py
@@ -32,7 +32,7 @@ gr.Interface.load(
     article=article,
 ).launch()
 ```
-    
+
 The code above will produce the interface below:
 
 <iframe src="https://course-demos-gpt-j-6B.hf.space" frameBorder="0" height="750" title="Gradio app" class="container p-0 flex-grow space-iframe" allow="accelerometer; ambient-light-sensor; autoplay; battery; camera; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads"></iframe>
@@ -52,8 +52,8 @@ gr.Interface.load("spaces/abidlabs/remove-bg").launch()
 
 <iframe src="https://course-demos-remove-bg-original.hf.space" frameBorder="0" height="650" title="Gradio app" class="container p-0 flex-grow space-iframe" allow="accelerometer; ambient-light-sensor; autoplay; battery; camera; document-domain; encrypted-media; fullscreen; geolocation; gyroscope; layout-animations; legacy-image-formats; magnetometer; microphone; midi; oversized-images; payment; picture-in-picture; publickey-credentials-get; sync-xhr; usb; vr ; wake-lock; xr-spatial-tracking" sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads"></iframe>
 
-One of the cool things about loading demos from the Hub or Spaces is that you customize them 
-by overriding any of the 
+One of the cool things about loading demos from the Hub or Spaces is that you customize them
+by overriding any of the
 parameters. Here, we add a title and get it to work with a webcam instead:
 
 ```py

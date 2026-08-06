@@ -65,7 +65,7 @@ We can even group together the tokens corresponding
 
 14
 00:00:28,920 --> 00:00:32,040
-到同一个实体，例如所有 token 
+到同一个实体，例如所有 token
 to the same entity, for instance all the tokens
 
 15
@@ -250,7 +250,7 @@ if you don't know about them already.
 
 51
 00:02:00,300 --> 00:02:02,280
-然后，遍历每个 token 
+然后，遍历每个 token
 Then, looping through each token
 
 52
@@ -382,4 +382,3 @@ for each entity.
 00:02:59,532 --> 00:03:01,134
 （标题失败）
 (title fizzles)
-

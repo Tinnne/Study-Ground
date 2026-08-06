@@ -263,7 +263,7 @@ print('Age: ', calculate_age(2019, 1819))
 def is_even (n):
     if n % 2 == 0:
         print('even')
-        return True    # return اجرای بیشتر تابع را متوقف می‌کند، مشابه break 
+        return True    # return اجرای بیشتر تابع را متوقف می‌کند، مشابه break
     return False
 print(is_even(10)) # True
 print(is_even(7)) # False
@@ -346,7 +346,7 @@ function_name(param1, param2, param3,..)
 def sum_all_nums(*nums):
     total = 0
     for num in nums:
-        total += num     # همان total = total + num 
+        total += num     # همان total = total + num
     return total
 print(sum_all_nums(2, 3, 5)) # 10
 ```
@@ -372,14 +372,14 @@ def greet(name, location):
     print("Hi there", name, "how is the weather in", location)
 
 # فراخوانی تابع با استفاده از آرگومان‌های کلیدی (keyword)
-greet(name="Alice", location="New York")  
+greet(name="Alice", location="New York")
 # خروجی: Hi there Alice how is the weather in New York
 
 # ساخت یک دیکشنری با کلیدهای برابر با نام پارامترها
 my_dict = {"name": "Alice", "location": "New York"}
 
 # فراخوانی تابع با بازکردن دیکشنری (Dictionary unpacking)
-greet(**my_dict)  
+greet(**my_dict)
 # عملگر ** دیکشنری را باز می‌کند و جفت کلید-مقدارها را به صورت آرگومان نام‌دار ارسال می‌کند
 # خروجی: Hi there Alice how is the weather in New York
 ```

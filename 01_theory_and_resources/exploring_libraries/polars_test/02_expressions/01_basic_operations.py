@@ -9,7 +9,6 @@ def _(mo):
     mo.md(r"""
     # Basic Operations
     """)
-    return
 
 
 @app.cell
@@ -48,7 +47,6 @@ def _(df, pl):
         (pl.col("nrs") // 3).alias("nrs // 3"),
     )
     basic
-    return
 
 
 @app.cell
@@ -63,31 +61,32 @@ def _(df, pl):
         (pl.col("nrs") == 1).alias("nrs == 1"),
     )
     compare
-    return
 
 
 @app.cell
 def _(df, pl):
     bool1 = df.select(
-        ((~pl.col("nrs").is_null()) & (pl.col("groups") == "A"))
-        .alias("number not null and group A"),
-        ((pl.col("random") < 0.5) | (pl.col("groups") == "B"))
-        .alias("random < 0.5 or group b"),
+        ((~pl.col("nrs").is_null()) & (pl.col("groups") == "A")).alias(
+            "number not null and group A"
+        ),
+        ((pl.col("random") < 0.5) | (pl.col("groups") == "B")).alias(
+            "random < 0.5 or group b"
+        ),
     )
     bool1
-    return
 
 
 @app.cell
 def _(df, pl):
     bool2 = df.select(
-        (pl.col("nrs").is_null().not_().and_(pl.col("groups") == "A"))
-        .alias("number not null and group A"),
-        ((pl.col("random") < 0.5).or_(pl.col("groups") == "B"))
-        .alias("random < 0.5 or group b"),
+        (pl.col("nrs").is_null().not_().and_(pl.col("groups") == "A")).alias(
+            "number not null and group A"
+        ),
+        ((pl.col("random") < 0.5).or_(pl.col("groups") == "B")).alias(
+            "random < 0.5 or group b"
+        ),
     )
     bool2
-    return
 
 
 @app.cell
@@ -100,7 +99,6 @@ def _(df, pl):
         (pl.col("nrs") ^ 6).alias("nrs ^ 6"),
     )
     bitwise
-    return
 
 
 @app.cell
@@ -109,29 +107,24 @@ def _(np, pl):
 
     unique = long_df.select(
         pl.col("numbers").n_unique().alias("n_unique"),
-        pl.col("numbers").approx_n_unique().alias("aprox_n_unique")
+        pl.col("numbers").approx_n_unique().alias("aprox_n_unique"),
     )
     unique
-    return
 
 
 @app.cell
 def _(df, pl):
-    value_counts = df.select(
-        pl.col("names").value_counts().alias("value_counts")
-    )
+    value_counts = df.select(pl.col("names").value_counts().alias("value_counts"))
     value_counts
-    return
 
 
 @app.cell
 def _(df, pl):
     value_counts2 = df.select(
         pl.col("names").unique().alias("unique"),
-        pl.col("names").unique_counts().alias("count")
+        pl.col("names").unique_counts().alias("count"),
     )
     value_counts2
-    return
 
 
 @app.cell
@@ -141,23 +134,23 @@ def _(df, pl):
         pl.when(pl.col("nrs") % 2 == 1)
         .then(3 * pl.col("nrs") + 1)
         .otherwise(pl.col("nrs") // 2)
-        .alias("collatz")
+        .alias("collatz"),
     )
     conditionals
-    return
 
 
 @app.cell
 def _(df, pl):
     conditionals2 = df.select(
         pl.col("nrs"),
-        pl.when(pl.col("nrs") == 1).then(pl.col("nrs")*(7**5))
-        .when(pl.col("nrs") == 2).then(100)
+        pl.when(pl.col("nrs") == 1)
+        .then(pl.col("nrs") * (7**5))
+        .when(pl.col("nrs") == 2)
+        .then(100)
         .otherwise(pl.col("nrs"))
-        .alias("rand_conditional")
+        .alias("rand_conditional"),
     )
     conditionals2
-    return
 
 
 if __name__ == "__main__":

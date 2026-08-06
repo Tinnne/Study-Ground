@@ -23,7 +23,7 @@
   - [Comprobar tipos de datos de columnas](#comprobar-tipos-de-datos-de-columnas)
     - [Indexación booleana](#indexación-booleana)
   - [Ejercicios: Día 25](#ejercicios-día-25)
-  
+
 # 📘 Día 25
 
 ## Pandas
@@ -62,11 +62,11 @@ Veamos un ejemplo de una serie:
 
 Serie de Pandas de nombres
 
-![pandas series](../images/pandas-series-1.png) 
+![pandas series](../images/pandas-series-1.png)
 
 Serie de países
 
-![pandas series](../images/pandas-series-2.png) 
+![pandas series](../images/pandas-series-2.png)
 
 Serie de ciudades
 
@@ -204,7 +204,7 @@ Pandas DataFrame se puede crear de diferentes maneras:
 
 ```python
 data = [
-    ['Asabeneh', 'Finland', 'Helsinki'], 
+    ['Asabeneh', 'Finland', 'Helsinki'],
     ['David', 'UK', 'London'],
     ['John', 'Sweden', 'Stockholm']
 ]

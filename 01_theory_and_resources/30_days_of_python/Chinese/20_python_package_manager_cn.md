@@ -349,4 +349,4 @@ print(greet.greet_person('张', '三'))
 
 🎉 恭喜！🎉
 
-[<< 第 19 天](./19_file_handling_cn.md) | [第 21 天 >>](./21_classes_and_objects_cn.md) 
+[<< 第 19 天](./19_file_handling_cn.md) | [第 21 天 >>](./21_classes_and_objects_cn.md)

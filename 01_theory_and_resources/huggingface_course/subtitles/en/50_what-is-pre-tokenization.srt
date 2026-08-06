@@ -190,4 +190,3 @@ And that's all for the characteristic
 44
 00:02:41,850 --> 00:02:43,203
 of the pre-tokenizers.
-

@@ -1,5 +1,3 @@
-from typing import Dict
-
 import lightgbm as lgb
 import numpy as np
 from pyspark.sql.dataframe import DataFrame
@@ -41,7 +39,7 @@ def split_data(df: DataFrame) -> dict:
     return data
 
 
-def get_model_metrics(model: lgb.Booster, test_data: Dict[str, np.ndarray]) -> dict:
+def get_model_metrics(model: lgb.Booster, test_data: dict[str, np.ndarray]) -> dict:
     """Evaluate the metrics for the model.
 
     Args:

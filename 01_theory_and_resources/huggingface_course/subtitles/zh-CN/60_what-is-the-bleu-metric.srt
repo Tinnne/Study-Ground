@@ -125,7 +125,7 @@ The approach that BLEU takes is to compare the n-grams
 
 26
 00:00:56,730 --> 00:00:58,550
-将所生成翻译的 n-gram 和参照的翻译的 n-gram 
+将所生成翻译的 n-gram 和参照的翻译的 n-gram
 of the generated translation to the n-grams
 
 27
@@ -570,7 +570,7 @@ As you can see in this example,
 
 115
 00:04:24,360 --> 00:04:26,580
-计算 SacreBLEU 分数几乎与 BLEU 
+计算 SacreBLEU 分数几乎与 BLEU
 computing the SacreBLEU score is almost identical
 
 116
@@ -597,4 +597,3 @@ and SacreBLEU takes care of the tokenization under the hood.
 00:04:36,582 --> 00:04:39,499
 （屏幕呼啸）
 (screen whooshing)
-

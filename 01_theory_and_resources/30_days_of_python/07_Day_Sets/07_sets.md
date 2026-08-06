@@ -48,7 +48,7 @@ Set is a collection of items. Let me take you back to your elementary or high sc
 
 ### Creating a Set
 
-To create an empty set, we use the set() function. Empty curly brackets {} will create a dictionary. 
+To create an empty set, we use the set() function. Empty curly brackets {} will create a dictionary.
 
 - Creating an empty set
 
@@ -169,7 +169,7 @@ If we are interested in the removed item.
 
 ```py
 fruits = {'banana', 'orange', 'mango', 'lemon'}
-removed_item = fruits.pop() 
+removed_item = fruits.pop()
 ```
 
 ### Clearing Items in a Set

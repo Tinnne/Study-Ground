@@ -161,7 +161,7 @@ Looking at the traceback, we can see the error happens in the data collation ste
     105                 batch[k] = torch.stack([f[k] for f in features])
     106             else:
 --> 107                 batch[k] = torch.tensor([f[k] for f in features])
-    108 
+    108
     109     return batch
 ```
 
@@ -177,7 +177,7 @@ tokenizer.decode(trainer.train_dataset[0]["input_ids"])
 '[CLS] conceptually cream skimming has two basic dimensions - product and geography. [SEP] product and geography are what make cream skimming work. [SEP]'
 ```
 
-So that seems correct. You should do this for all the keys in the inputs: 
+So that seems correct. You should do this for all the keys in the inputs:
 
 ```py
 trainer.train_dataset[0].keys()
@@ -268,7 +268,7 @@ This code creates the training dataloader, then iterates through it, stopping at
     105                 batch[k] = torch.stack([f[k] for f in features])
     106             else:
 --> 107                 batch[k] = torch.tensor([f[k] for f in features])
-    108 
+    108
     109     return batch
 
 ValueError: expected sequence of length 45 at dim 1 (got 76)
@@ -759,7 +759,7 @@ If you are tweaking the model itself, keep it simple and don't try anything you 
 
 ### Ask for help[[ask-for-help]]
 
-Hopefully you will have found some advice in this section that helped you solve your issue, but if that's not the case, remember you can always ask the community on the [forums](https://discuss.huggingface.co/). 
+Hopefully you will have found some advice in this section that helped you solve your issue, but if that's not the case, remember you can always ask the community on the [forums](https://discuss.huggingface.co/).
 
 Here are some additional resources that may prove helpful:
 

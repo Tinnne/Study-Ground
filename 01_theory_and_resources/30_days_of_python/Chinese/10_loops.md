@@ -290,7 +290,7 @@ print('outside the loop')
 使用`range()`函数生成序列
 
 ```python
-lst = list(range(11)) 
+lst = list(range(11))
 print(lst) # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 st = set(range(1, 11))    # 两个参数分别代表start和stop，步长step为默认值1
 print(st) # {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}

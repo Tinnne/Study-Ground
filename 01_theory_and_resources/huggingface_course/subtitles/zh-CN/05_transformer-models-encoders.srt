@@ -507,4 +507,3 @@ and the encoder model is able to grasp that difference.
 00:04:41,404 --> 00:04:44,154
 （引人注目的结尾）
 (outro striking)
-

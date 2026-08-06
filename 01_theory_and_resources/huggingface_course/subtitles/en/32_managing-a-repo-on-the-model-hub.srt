@@ -747,4 +747,3 @@ in downstream libraries
 00:07:46,440 --> 00:07:48,783
 simply by specifying
 your model identifier.
-

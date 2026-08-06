@@ -126,7 +126,7 @@ databricks-secrets-put:
 	$(info Mount Blob Storage https://docs.microsoft.com/en-gb/azure/databricks/data/data-sources/azure/azure-storage)
 	@read -p "Enter Azure Blob storage Shared Access Key: " shared_access_key; \
 	databricks secrets put --scope azure-databricks-mlops-mlflow --key azure-blob-storage-shared-access-key --string-value $$shared_access_key
-	
+
 ## databricks secrets put application insights key
 databricks-add-app-insights-key:
 	$(info Put app insights key)
@@ -200,7 +200,7 @@ run-taxifares-model-training:
 	echo "Open the following link in browser to check result -"; \
 	echo "$$DATABRICKS_HOST/?o=$$DATABRICKS_ORG_ID/#job/$$TRAINING_JOB_ID/run/$$RUN_ID"; \
 
-	
+
 ## run databricks taxi_fares_batch_scoring job
 run-taxifares-batch-scoring:
 	$(info Triggering batch scoring job)

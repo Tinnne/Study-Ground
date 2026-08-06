@@ -327,4 +327,3 @@ Note that all the advise in this video
 00:03:01,770 --> 00:03:04,203
 applies for almost every
 open-source project.
-

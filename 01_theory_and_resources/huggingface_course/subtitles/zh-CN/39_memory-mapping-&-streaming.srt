@@ -295,7 +295,7 @@ which means we can't index it to access elements,
 
 60
 00:02:28,530 --> 00:02:30,180
-但相反我们使用 iter 
+但相反我们使用 iter
 but instead we iterate on it
 
 61
@@ -412,4 +412,3 @@ and then skip those to create the training set.
 00:03:23,012 --> 00:03:25,762
 （空气呼啸）
 (air whooshing)
-

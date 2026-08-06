@@ -59,7 +59,7 @@ For Mac/Linux:
 ```sh
 asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ source venv/bin/activate
 ```
-Activation of the virtual environment in Windows may very on Windows Power shell and git bash. 
+Activation of the virtual environment in Windows may very on Windows Power shell and git bash.
 
 For Windows Power Shell:
 ```sh

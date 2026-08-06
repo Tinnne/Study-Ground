@@ -2,7 +2,6 @@ import logging
 import math
 from datetime import datetime
 from pathlib import Path
-from typing import Tuple
 
 import matplotlib.pyplot as plt
 import mlflow
@@ -22,7 +21,7 @@ def run(
     explain_features: bool = True,
     app_logger: AppLogger = get_disabled_logger(),
     parent_tracer: Tracer = None,
-) -> Tuple[DataFrame, DataFrame]:
+) -> tuple[DataFrame, DataFrame]:
     """MLOps feature engineering entry point.
 
     Args:
@@ -60,7 +59,7 @@ def run(
 
         logger.info("Running MLOps feature engineering")
         logger.info(
-            f"Shape of input dataframe, rows: {df_input.count()}, cols: {len(df_input.columns)}"  # noqa: E501
+            f"Shape of input dataframe, rows: {df_input.count()}, cols: {len(df_input.columns)}"
         )
 
         logger.info("Getting pickup features")
@@ -72,7 +71,7 @@ def run(
                 end_date=end_date,
             )
         logger.info(
-            f"Shape of pickup features dataframe, rows: {pickup_features.count()}, cols: {len(pickup_features.columns)}"  # noqa: E501
+            f"Shape of pickup features dataframe, rows: {pickup_features.count()}, cols: {len(pickup_features.columns)}"
         )
         mlflow.log_param(
             "feature_engineering_pickup_features",
@@ -88,7 +87,7 @@ def run(
                 end_date=end_date,
             )
         logger.info(
-            f"Shape of dropoff features dataframe, rows: {dropoff_features.count()}, cols: {len(dropoff_features.columns)}"  # noqa: E501
+            f"Shape of dropoff features dataframe, rows: {dropoff_features.count()}, cols: {len(dropoff_features.columns)}"
         )
         mlflow.log_param(
             "feature_engineering_dropoff_features",

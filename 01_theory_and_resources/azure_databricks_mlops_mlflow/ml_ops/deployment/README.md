@@ -14,7 +14,7 @@ For Orchestrator job, either an existing cluster can be used or a new cluster ca
 - Worker Type: Standard_F4s
 - Driver Type: Standard_F4s
 - Spark Settings under “Spark Config” (Edit > Advanced Options > Spark)
-  
+
   ```configuration
   spark.databricks.cluster.profile serverless
   spark.databricks.repl.allowedLanguages sql,python,r
@@ -68,9 +68,9 @@ databricks workspace import -l PYTHON -f SOURCE -o <orchestrator-notebook-python
 
 Orchestrator databricks job can be triggered using following ways -
 
-- Scheduled :  
+- Scheduled :
   - Cron based scheduling.
-- Manual :  
+- Manual :
   - Databricks workspace portal but clicking on `Run Now With Different Parameters`.
   - Via [Databricks-CLI](https://docs.microsoft.com/en-us/azure/databricks/dev-tools/cli/jobs-cli).
   - Via [Databricks-API](https://docs.microsoft.com/en-us/azure/databricks/dev-tools/api/latest/jobs#--run-now).

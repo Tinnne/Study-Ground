@@ -121,7 +121,7 @@ They can be words, parts of words or punctuation symbols.
 
 25
 00:01:10,800 --> 00:01:14,310
-然后分词器将有一些特殊的 token 
+然后分词器将有一些特殊的 token
 Then the tokenizer will had some special tokens
 
 26
@@ -131,7 +131,7 @@ if the model expect them.
 
 27
 00:01:16,440 --> 00:01:20,430
-在这里，所使用的模型在开头需要一个 CLS token 
+在这里，所使用的模型在开头需要一个 CLS token
 Here, the model used expects a CLS token at the beginning
 
 28
@@ -534,4 +534,3 @@ you can easily tweak them to your needs.
 00:04:55,314 --> 00:04:57,897
 （微妙的爆炸）
 (subtle blast)
-

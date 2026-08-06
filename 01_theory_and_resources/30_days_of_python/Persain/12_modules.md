@@ -261,7 +261,7 @@ print(user_id_gen_by_user()) # ورودی کاربر: 5 5
 #bWmeq
 #ZXOYh
 #2Rgxf
-   
+
 print(user_id_gen_by_user()) # 16 5
 #1GCSgPLMaBAVQZ26
 #YD7eFwNQKNs7qXaT
@@ -284,9 +284,9 @@ print(rgb_color_gen())
 3.  تابعی به نام generate_colors بنویسید که بتواند هر تعداد رنگ hexa یا rgb تولید کند.
 
 ```py
-   generate_colors('hexa', 3) # ['#a3e12f','#03ed55','#eb3d2b'] 
+   generate_colors('hexa', 3) # ['#a3e12f','#03ed55','#eb3d2b']
    generate_colors('hexa', 1) # ['#b334ef']
-   generate_colors('rgb', 3)  # ['rgb(5, 55, 175','rgb(50, 105, 100','rgb(15, 26, 80'] 
+   generate_colors('rgb', 3)  # ['rgb(5, 55, 175','rgb(50, 105, 100','rgb(15, 26, 80']
    generate_colors('rgb', 1)  # ['rgb(33,79, 176)']
    ```
 

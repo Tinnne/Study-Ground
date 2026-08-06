@@ -190,7 +190,7 @@ given in input of the method.
 
 39
 00:02:25,650 --> 00:02:28,860
-此操作定义了最大的 token 
+此操作定义了最大的 token
 This operation defines the largest tokens
 
 40
@@ -217,4 +217,3 @@ And that's all for the characteristic
 00:02:41,850 --> 00:02:43,203
 对预分词器。
 of the pre-tokenizers.
-

@@ -183,7 +183,7 @@ Jump to the last section to see how to upload files to your newly created reposi
 
 ## Using the `huggingface_hub` Python library[[using-the-huggingfacehub-python-library]]
 
-The `huggingface_hub` Python library is a package which offers a set of tools for the model and datasets hubs. It provides simple methods and classes for common tasks like 
+The `huggingface_hub` Python library is a package which offers a set of tools for the model and datasets hubs. It provides simple methods and classes for common tasks like
 getting information about repositories on the hub and managing them. It provides simple APIs that work on top of git to manage those repositories' content and to integrate the Hub
 in your projects and libraries.
 
@@ -284,7 +284,7 @@ We'll take a look at how to add some new files next.
 
 ## Uploading the model files[[uploading-the-model-files]]
 
-The system to manage files on the Hugging Face Hub is based on git for regular files, and git-lfs (which stands for [Git Large File Storage](https://git-lfs.github.com/)) for larger files. 
+The system to manage files on the Hugging Face Hub is based on git for regular files, and git-lfs (which stands for [Git Large File Storage](https://git-lfs.github.com/)) for larger files.
 
 In the next section, we go over three different ways of uploading files to the Hub: through `huggingface_hub` and through git commands.
 
@@ -314,9 +314,9 @@ Other arguments which may be useful are:
 
 ### The `Repository` class[[the-repository-class]]
 
-The `Repository` class manages a local repository in a git-like manner. It abstracts most of the pain points one may have with git to provide all features that we require. 
+The `Repository` class manages a local repository in a git-like manner. It abstracts most of the pain points one may have with git to provide all features that we require.
 
-Using this class requires having git and git-lfs installed, so make sure you have git-lfs installed (see [here](https://git-lfs.github.com/) for installation instructions) and set up before you begin. 
+Using this class requires having git and git-lfs installed, so make sure you have git-lfs installed (see [here](https://git-lfs.github.com/) for installation instructions) and set up before you begin.
 
 In order to start playing around with the repository we have just created, we can start by initialising it into a local folder by cloning the remote repository:
 
@@ -369,7 +369,7 @@ Congratulations! You just pushed your first files on the hub.
 
 This is the very barebones approach to uploading files: we'll do so with git and git-lfs directly. Most of the difficulty is abstracted away by previous approaches, but there are a few caveats with the following method so we'll follow a more complex use-case.
 
-Using this class requires having git and git-lfs installed, so make sure you have [git-lfs](https://git-lfs.github.com/) installed (see here for installation instructions) and set up before you begin. 
+Using this class requires having git and git-lfs installed, so make sure you have [git-lfs](https://git-lfs.github.com/) installed (see here for installation instructions) and set up before you begin.
 
 First start by initializing git-lfs:
 
@@ -406,7 +406,7 @@ README.md
 
 If you just created your repository using Hugging Face Hub's `create_repo` method, this folder should only contain a hidden `.gitattributes` file. If you followed the instructions in the previous section to create a repository using the web interface, the folder should contain a single *README.md* file alongside the hidden `.gitattributes` file, as shown here.
 
-Adding a regular-sized file, such as a configuration file, a vocabulary file, or basically any file under a few megabytes, is done exactly as one would do it in any git-based system. However, bigger files must be registered through git-lfs in order to push them to *huggingface.co*. 
+Adding a regular-sized file, such as a configuration file, a vocabulary file, or basically any file under a few megabytes, is done exactly as one would do it in any git-based system. However, bigger files must be registered through git-lfs in order to push them to *huggingface.co*.
 
 Let's go back to Python for a bit to generate a model and tokenizer that we'd like to commit to our dummy repository:
 
@@ -463,7 +463,7 @@ If you look at the file sizes (for example, with `ls -lh`), you should see that 
 {/if}
 
 > [!TIP]
-> ✏️ When creating the repository from the web interface, the *.gitattributes* file is automatically set up to consider files with certain extensions, such as *.bin* and *.h5*, as large files, and git-lfs will track them with no necessary setup on your side. 
+> ✏️ When creating the repository from the web interface, the *.gitattributes* file is automatically set up to consider files with certain extensions, such as *.bin* and *.h5*, as large files, and git-lfs will track them with no necessary setup on your side.
 
 We can now go ahead and proceed like we would usually do with traditional Git repositories. We can add all the files to Git's staging environment using the `git add` command:
 

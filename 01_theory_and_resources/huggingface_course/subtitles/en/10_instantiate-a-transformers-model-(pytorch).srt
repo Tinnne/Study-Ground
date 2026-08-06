@@ -305,4 +305,3 @@ To learn how to easily approach this model
 68
 00:03:11,250 --> 00:03:13,473
 to that, check out the push to a video.
-

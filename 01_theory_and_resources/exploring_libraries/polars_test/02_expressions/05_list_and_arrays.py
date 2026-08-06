@@ -6,8 +6,9 @@ app = marimo.App()
 
 @app.cell
 def _():
-    import polars as pl
     from datetime import datetime
+
+    import polars as pl
 
     return datetime, pl
 
@@ -37,7 +38,6 @@ def _(datetime, pl):
         }
     )
     list_df
-    return
 
 
 @app.cell
@@ -67,7 +67,6 @@ def _(pl):
         },
     )
     array_df
-    return
 
 
 @app.cell
@@ -76,7 +75,6 @@ def _(pl):
 
     array = np.arange(0, 120).reshape((5, 2, 3, 4))
     pl.Series(array)
-    return
 
 
 @app.cell
@@ -99,9 +97,7 @@ def _(pl):
 
 @app.cell
 def _(pl, weather):
-    weather_list = weather.with_columns(
-        pl.col("temperatures").str.split(" ")
-    )
+    weather_list = weather.with_columns(pl.col("temperatures").str.split(" "))
     weather_list
     return (weather_list,)
 
@@ -109,7 +105,6 @@ def _(pl, weather):
 @app.cell
 def _(weather_list):
     weather_list.explode("temperatures", empty_as_null=False)
-    return
 
 
 @app.cell
@@ -120,7 +115,6 @@ def _(pl, weather_list):
         pl.col("temperatures").list.slice(-3, 2).alias("two_next_to_last"),
     )
     result
-    return
 
 
 if __name__ == "__main__":

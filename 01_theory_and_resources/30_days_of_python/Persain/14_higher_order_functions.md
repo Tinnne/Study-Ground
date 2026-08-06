@@ -11,7 +11,7 @@
   <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
   <small>ویرایش دوم: جولای ۲۰۲۱</small>
   </sub>
-  
+
 </div>
 
 [<< روز ۱۳](./13_list_comprehension.md) | [روز ۱۵>>](./15_python_type_errors.md)

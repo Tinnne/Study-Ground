@@ -70,7 +70,7 @@ print('Addition: ', 1 + 2)        # 3
 print('Subtraction: ', 2 - 1)     # 1
 print('Multiplication: ', 2 * 3)  # 6
 print ('Division: ', 4 / 2)       # 2.0  파이썬의 나누기는 부동 소수를 제공합니다.
-print('Division: ', 6 / 2)        # 3.0         
+print('Division: ', 6 / 2)        # 3.0
 print('Division: ', 7 / 2)        # 3.5
 print('Division without the remainder: ', 7 // 2)   # 3, 부동 소수 또는 나머지가 없는 값을 제공합니다.
 print ('Division without the remainder: ',7 // 3)   # 2
@@ -94,7 +94,7 @@ print('Complex number: ', 1 + 1j)
 print('Multiplying complex numbers: ',(1 + 1j) * (1 - 1j))
 ```
 
-변수를 선언하고 숫자 데이터 유형을 지정합니다. 여기서는 단일 문자 변수를 사용할 것이지만, 이런 유형의 변수를 선언하는 습관은 좋지 않다는 것을 기억하셔야 합니다. 변수 이름은 항상 기억해야 합니다. 
+변수를 선언하고 숫자 데이터 유형을 지정합니다. 여기서는 단일 문자 변수를 사용할 것이지만, 이런 유형의 변수를 선언하는 습관은 좋지 않다는 것을 기억하셔야 합니다. 변수 이름은 항상 기억해야 합니다.
 
 **Example:**
 
@@ -232,7 +232,7 @@ print('4 is 2 ** 2:', 4 is 2 ** 2)   # 참
 ![Logical Operators](../images/logical_operators.png)
 
 ```py
-print(3 > 2 and 4 > 3) # 참 - 두 개의 문장이 참이기 때문에 
+print(3 > 2 and 4 > 3) # 참 - 두 개의 문장이 참이기 때문에
 print(3 > 2 and 4 < 3) # 거짓 - 두 번째 문장이 거짓이기 때문에
 print(3 < 2 and 4 < 3) # 거짓 - 두 가지 문장 모두 거짓이기 때문에
 print('True and True: ', True and True)

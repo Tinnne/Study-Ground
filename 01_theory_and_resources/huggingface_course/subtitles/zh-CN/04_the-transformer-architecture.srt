@@ -317,4 +317,3 @@ we recommend you check out the video on encoder-decoders.
 00:02:39,670 --> 00:02:42,420
 （徽标呼啸而过）
 (logo whooshing)
-

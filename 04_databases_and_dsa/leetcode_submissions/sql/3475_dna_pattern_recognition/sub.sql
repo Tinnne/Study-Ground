@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-SELECT 
+SELECT
     sample_id,
     dna_sequence,
     species,

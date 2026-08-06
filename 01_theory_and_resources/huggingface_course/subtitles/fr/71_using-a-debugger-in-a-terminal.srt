@@ -120,7 +120,7 @@ l'instruction suivante, qui nous ramène à l'intérieur du « traceback ». Une
 
 31
 00:03:37,280 --> 00:03:49,760
-à rembourrer manuellement toutes les étiquettes jusqu'à la plus longue. Une autre façon est d'utiliser le assembleur de données pour la classification de tokens. 
+à rembourrer manuellement toutes les étiquettes jusqu'à la plus longue. Une autre façon est d'utiliser le assembleur de données pour la classification de tokens.
 
 32
 00:03:49,760 --> 00:03:53,760

@@ -14,7 +14,6 @@ def _():
 @app.cell
 def _(pl):
     pl.col("weight") / (pl.col("height") ** 2)
-    return
 
 
 @app.cell
@@ -54,14 +53,12 @@ def _(bmi_expr, df):
         ideal_max_bmi=25,
     )
     result
-    return
 
 
 @app.cell
 def _(bmi_expr, df):
     result2 = df.select(dev=(bmi_expr - bmi_expr.mean()) / bmi_expr.std())
     result2
-    return
 
 
 @app.cell
@@ -73,7 +70,6 @@ def _(bmi_expr, df):
         ideal_max_bmi=25,
     )
     result3
-    return
 
 
 @app.cell
@@ -83,7 +79,6 @@ def _(date, df, pl):
         pl.col("height") > 1.7,
     )
     result4
-    return
 
 
 @app.cell
@@ -92,7 +87,6 @@ def _(df, pl):
         (pl.col("birthdate").dt.year() // 10 * 10).alias("decade"),
     ).agg(pl.col("name"))
     result5
-    return
 
 
 @app.cell
@@ -102,7 +96,6 @@ def _(df, pl):
         (pl.col("height") < 1.7).alias("short?"),
     ).agg(pl.col("name"))
     result6
-    return
 
 
 @app.cell
@@ -116,14 +109,12 @@ def _(df, pl):
         pl.col("weight", "height").mean().name.prefix("avg_"),
     )
     result7
-    return
 
 
 @app.cell
 def _(df, pl):
     expr110 = (pl.col(pl.Float64) * 1.1).name.suffix(" * 1.1")
     df.select(expr110)
-    return
 
 
 @app.cell

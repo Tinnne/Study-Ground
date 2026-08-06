@@ -37,7 +37,7 @@ python -m ipykernel install --user --name=python3  # make this the default
 ```
 
 If you get an error when activating the virtual environment in PowerShell, you may need to tweak the execution policy to allow PowerShell to execute scripts (this only applies to this terminal Window):
- 
+
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```

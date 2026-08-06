@@ -341,4 +341,3 @@ print(values)     # dict_values(['value1', 'value2', 'value3', 'value4'])
 🎉 تبریک! 🎉
 
 [<< روز ۷ ](./07_sets.md) | [روز ۹ >>](./09_conditionals.md)
-

@@ -290,7 +290,7 @@ or by using the command-line.
 
 59
 00:02:43,050 --> 00:02:44,310
-我们将展示如何使用 
+我们将展示如何使用
 We'll showcase how to do this
 
 60
@@ -847,4 +847,3 @@ This model can now be used in downstream libraries
 00:07:46,440 --> 00:07:48,783
 只需指定你的模型标识符。
 simply by specifying your model identifier.
-

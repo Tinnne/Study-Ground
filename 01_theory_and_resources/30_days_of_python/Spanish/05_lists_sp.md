@@ -177,7 +177,7 @@ print(rest)           # ['item4', 'item5']
 ```py
 # Ejemplo uno
 fruits = ['banana', 'orange', 'mango', 'lemon','lime','apple']
-first_fruit, second_fruit, third_fruit, *rest = fruits 
+first_fruit, second_fruit, third_fruit, *rest = fruits
 print(first_fruit)     # banana
 print(second_fruit)    # orange
 print(third_fruit)     # mango
@@ -513,7 +513,7 @@ Para ordenar una lista podemos usar el método *sort()* o la función incorporad
   ages = [22, 19, 24, 25, 26, 24, 25, 24]
   ages.sort()
   print(ages) #  [19, 22, 24, 24, 24, 25, 25, 26]
- 
+
   ages.sort(reverse=True)
   print(ages) #  [26, 25, 25, 24, 24, 24, 22, 19]
   ```

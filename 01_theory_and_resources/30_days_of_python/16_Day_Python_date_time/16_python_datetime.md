@@ -104,7 +104,7 @@ Here are all the _strftime_ symbols we use to format time. An example of all the
 ![strftime](../images/strftime.png)
 
 ### String to Time Using *strptime*
-Here is a [documentation](https://www.programiz.com/python-programming/datetime/strptime) hat helps to understand the format. 
+Here is a [documentation](https://www.programiz.com/python-programming/datetime/strptime) hat helps to understand the format.
 
 ```py
 from datetime import datetime
@@ -151,10 +151,10 @@ d = time(10, 30, 50, 200555)
 print("d =", d)     # d = 10:30:50.200555
 ```
 
-output  
-a = 00:00:00  
-b = 10:30:50  
-c = 10:30:50  
+output
+a = 00:00:00
+b = 10:30:50
+c = 10:30:50
 d = 10:30:50.200555
 
 ### Difference Between Two Points in Time Using
@@ -201,7 +201,7 @@ print("t3 =", t3)
 6. Think, what can you use the datetime module for? Examples:
    - Time series analysis
    - To get a timestamp of any activities in an application
-   - Adding posts on a blog 
+   - Adding posts on a blog
 
 🎉 CONGRATULATIONS ! 🎉
 

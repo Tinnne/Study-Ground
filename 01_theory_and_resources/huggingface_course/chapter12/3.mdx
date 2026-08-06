@@ -8,7 +8,7 @@ DeepSeek R1 represents a significant advancement in language model training, par
 
 In the next chapter, we will build on this knowledge and implement GRPO in practice.
 
-The initial goal of the paper was to explore whether pure reinforcement learning could develop reasoning capabilities without supervised fine-tuning. 
+The initial goal of the paper was to explore whether pure reinforcement learning could develop reasoning capabilities without supervised fine-tuning.
 
 > [!TIP]
 > Up until that point, all the popular LLMs required some supervised fine-tuning, which we explored in [chapter 11](/course/chapter11/1).
@@ -82,7 +82,7 @@ This phase is designed to establish a strong foundation for the model's readabil
 
 ![Reasoning RL Phase](https://huggingface.co/reasoning-course/images/resolve/main/grpo/6.png)
 
-The Reasoning RL Phase focuses on developing core reasoning capabilities across domains including mathematics, coding, science, and logic. This phase employs rule-based reinforcement learning, with rewards directly tied to solution correctness. 
+The Reasoning RL Phase focuses on developing core reasoning capabilities across domains including mathematics, coding, science, and logic. This phase employs rule-based reinforcement learning, with rewards directly tied to solution correctness.
 
 Crucially, all the tasks in this phase are 'verifiable' so we can check if the model's answer is correct or not. For example, in the case of mathematics, we can check if the model's answer is correct by using a mathematical solver.
 
@@ -159,14 +159,14 @@ This approach proves more stable than traditional methods because:
 > - Learning directly from any function or model, eliminating the reliance on a separate reward model.
 > - Group-based learning, which is more stable and efficient than traditional methods like pairwise comparisons.
 
-This breakdown is complex, but the key takeaway is that GRPO is a more efficient and stable way to train a model to reason. 
+This breakdown is complex, but the key takeaway is that GRPO is a more efficient and stable way to train a model to reason.
 
 ### GRPO Algorithm in Pseudocode
 
 Now that we understand the key components of GRPO, let's look at the algorithm in pseudocode. This is a simplified version of the algorithm, but it captures the key ideas.
 
 ```
-Input: 
+Input:
 - initial_policy: Starting model to be trained
 - reward_function: Function that evaluates outputs
 - training_prompts: Set of training examples
@@ -181,10 +181,10 @@ Algorithm GRPO:
       iii. Normalize rewards within group:
            normalized_advantage = (reward - mean(rewards)) / std(rewards)
       iv. Update policy by maximizing the clipped ratio:
-          min(prob_ratio * normalized_advantage, 
+          min(prob_ratio * normalized_advantage,
               clip(prob_ratio, 1-epsilon, 1+epsilon) * normalized_advantage)
           - kl_weight * KL(initial_policy || reference_policy)
-          
+
           where prob_ratio is current_prob / reference_prob
 
 Output: Optimized policy model
@@ -326,4 +326,3 @@ In the next section, we'll explore practical implementations of these concepts, 
         }
     ]}
 />
-

@@ -1,7 +1,7 @@
 # Write your MySQL query statement below
 WITH user_events AS (
     SELECT
-        user_id, 
+        user_id,
         plan_name AS current_plan,
         monthly_amount AS current_monthly_amount,
         event_type,
@@ -21,7 +21,7 @@ SELECT
     DATEDIFF(max_date, min_date) AS days_as_subscriber
 FROM user_events
 WHERE
-    rnk = 1 
+    rnk = 1
     AND current_plan != 'cancel'
     AND downgrades > 0
     AND current_monthly_amount/max_historical_amount < 0.5

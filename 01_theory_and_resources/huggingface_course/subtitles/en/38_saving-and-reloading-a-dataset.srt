@@ -356,4 +356,3 @@ in various formats.
 80
 00:03:21,441 --> 00:03:24,358
 (transition music)
-

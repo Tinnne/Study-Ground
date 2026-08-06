@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-SELECT 
+SELECT
     b.book_id,
     b.title,
     b.author,
@@ -10,9 +10,9 @@ SELECT
 FROM books b
 INNER JOIN reading_sessions r ON b.book_id = r.book_id
 GROUP BY r.book_id
-HAVING 
-    COUNT(*)>=5 
-    AND MAX(r.session_rating) >= 4 
+HAVING
+    COUNT(*)>=5
+    AND MAX(r.session_rating) >= 4
     AND MIN(r.session_rating) <= 2
     AND polarization_score >= 0.6
 ORDER BY polarization_score DESC, b.title DESC
