@@ -1,6 +1,7 @@
 exclude = [
     "01_theory_and_resources",
     "**/data/**",
+    "**/reference/**"
 ]
 
 [lint]
