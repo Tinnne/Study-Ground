@@ -9,6 +9,10 @@
       "path": "01_theory_and_resources/exploring_libraries"
     },
     {
+      "name": "(01) HOMLP",
+      "path": "01_theory_and_resources/hands_on_ml_pytorch"
+    },
+    {
       "name": "(04) ETL Pipeline",
       "path": "04_databases_and_dsa/the_etl_pipeline_handbook"
     },
