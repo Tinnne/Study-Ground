@@ -68,6 +68,7 @@ dependencies = [
     "soundfile>=0.13.1",
     "seaborn>=0.13.2",
     "shap>=0.51.0",
+    "marimo>=0.23.16",
 ]
 
 [tool.uv.sources]
