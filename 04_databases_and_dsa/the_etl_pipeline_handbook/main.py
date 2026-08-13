@@ -371,7 +371,7 @@ def _(mo):
 
 
 @app.cell
-def _(pd):
+def _(API_CONFIG, generate_mock_api_data, pd, requests):
     def fetch_single_station_data(
         station_code: str, start_date: str, use_mock: bool = True
     ) -> pd.DataFrame:
@@ -379,9 +379,68 @@ def _(pd):
 
         In production (cursor based pagination strategy):
         - Fetches max_per_page records per request
-        - Continues untuk no new data or
+        - Continues untuk no new data or yesterday's date reached - If the last row's date < yesterday -> advance cursor -> fetch next page
+        - Stop when: no data returned | last date >= yesterday | page was not full
+        - Handles network errors gracefully
+
+        NOTE: uses mock data for safety and simplicity
+
+        Args:
+            station_code: station code (e.g., 'F700000109')
+            start_date: start date for retriaval (ISO format)
+            use_mock: If True, use mock data instead of real API
+
+        Returns:
+            DataFrame with raw API data (not yet processed)
         """
+        if use_mock:
+            data = generate_mock_api_data(station_code, start_date, num_days=7)
+            page_df = pd.DataFrame(data)
+            page_df["date_obs_elab"] = pd.to_datetime(
+                page_df["date_obs_elab"], errors="coerce"
+            ).dt.normalize()
+            return page_df
+
+        else:
+            session = requests.Session()
+        # frames = ["a"]
+        cursor = start_date
+
+        while True:
+            params = {
+                "code_entite": station_code,
+                "grandeur_hydro_elab": API_CONFIG.metric,
+                "date_debut_obs_elab": cursor,
+                "size": API_CONFIG.max_per_page,
+            }
+
+            try:
+                response = session.get(
+                    API_CONFIG.base_url,
+                    params=params,
+                    timeout=API_CONFIG.timeout_seconds,
+                )
+                response.raise_for_status()
+            except requests.RequestException as e:
+                print(f"Error fetching data for station {station_code}: {e}")
+                break
+
+            data = response.json().get("data", [])
+            if not data:
+                break
+
+            page_df = pd.DataFrame(data)
+            page_df["date_obs_elab"] = pd.to_datetime(
+                page_df["date_obs_elab"], errors="coerce"
+            ).dt.normalize()
+            return page_df
+
         return pd.DataFrame({})
+
+
+@app.cell
+def _():
+    return
 
 
 if __name__ == "__main__":
