@@ -28,6 +28,7 @@ def _(mo):
 
 @app.cell
 def _():
+    import json
     import os
     import random
     from dataclasses import dataclass, field
@@ -43,7 +44,7 @@ def _():
     print("All imports successful")
     print(f"Pandas version: {pd.__version__}")
     print(f"Numpy version: {np.__version__}")
-    return Path, dataclass, date, field, os, pd, random, timedelta
+    return Path, dataclass, date, field, json, os, pd, random, timedelta
 
 
 @app.cell
@@ -349,6 +350,38 @@ def _(pd, random, timedelta):
             records.append(record)
 
         return records
+
+    return (generate_mock_api_data,)
+
+
+@app.cell
+def _(generate_mock_api_data, json):
+    mock_api_response = generate_mock_api_data("F700000109", "2026-01-15", num_days=5)
+
+    print(f"Generated {len(mock_api_response)} mock API records")
+    print("\nSample record:")
+    print(json.dumps(mock_api_response[0], indent=2))
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Fetching Data
+    """)
+
+
+@app.cell
+def _(pd):
+    def fetch_single_station_data(
+        station_code: str, start_date: str, use_mock: bool = True
+    ) -> pd.DataFrame:
+        """Fetch all hydrometric data for a single station from mock API (default)  or from the real endprint.
+
+        In production (cursor based pagination strategy):
+        - Fetches max_per_page records per request
+        - Continues untuk no new data or
+        """
+        return pd.DataFrame({})
 
 
 if __name__ == "__main__":
