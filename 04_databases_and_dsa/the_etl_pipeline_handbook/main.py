@@ -37,6 +37,7 @@ def _():
 
     import numpy as np
     import pandas as pd
+    import requests
 
     pd.set_option("display.max_columns", None)
     pd.set_option("display.max_colwidth", None)
@@ -44,7 +45,18 @@ def _():
     print("All imports successful")
     print(f"Pandas version: {pd.__version__}")
     print(f"Numpy version: {np.__version__}")
-    return Path, dataclass, date, field, json, os, pd, random, timedelta
+    return (
+        Path,
+        dataclass,
+        date,
+        field,
+        json,
+        os,
+        pd,
+        random,
+        requests,
+        timedelta,
+    )
 
 
 @app.cell
@@ -62,7 +74,7 @@ def _(Path, dataclass, field):
 
         use_mock: bool = True
         base_url: str = "https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab"
-        matric: str = "HIXnJ"
+        metric: str = "HIXnJ"
         max_per_page: int = 20000
         timeout_seconds: int = 60
 
@@ -371,7 +383,7 @@ def _(mo):
 
 
 @app.cell
-def _(API_CONFIG, generate_mock_api_data, pd, requests):
+def _(API_CONFIG, date, generate_mock_api_data, pd, requests, timedelta):
     def fetch_single_station_data(
         station_code: str, start_date: str, use_mock: bool = True
     ) -> pd.DataFrame:
@@ -403,7 +415,7 @@ def _(API_CONFIG, generate_mock_api_data, pd, requests):
 
         else:
             session = requests.Session()
-        # frames = ["a"]
+        frames = []
         cursor = start_date
 
         while True:
@@ -433,9 +445,73 @@ def _(API_CONFIG, generate_mock_api_data, pd, requests):
             page_df["date_obs_elab"] = pd.to_datetime(
                 page_df["date_obs_elab"], errors="coerce"
             ).dt.normalize()
-            return page_df
+            frames.append(page_df)
 
-        return pd.DataFrame({})
+            last_page_date = page_df["date_obs_elab"].max()
+            yesterday = date.today() - timedelta(days=1)
+
+            if pd.isna(last_page_date) or last_page_date.date() >= yesterday:
+                break
+
+            cursor = (last_page_date + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+
+            if len(data) < API_CONFIG.max_per_page:
+                break
+
+            if frames:
+                return pd.concat(frames, ignore_index=True)
+            return pd.DataFrame()
+
+    return (fetch_single_station_data,)
+
+
+@app.cell
+def _(STATION_CONFIG, fetch_single_station_data, pd):
+    def fetch_all_data(start_date: str, use_mock: bool = True) -> pd.DataFrame:
+        """Orchestrator: Fetch data for all configured stations.
+
+        This is the high level "Extract" step in our ETL pipeline.
+
+        Args:
+            start_date: start date for retriaval
+            use_mock: use mock data or real API
+
+        Returns:
+            merged_historical_and_new DataFrame from all stations
+        """
+        frames = []
+
+        for station_code in STATION_CONFIG.codes:
+            print(f"Fetching data for station {station_code}...")
+            df_station = fetch_single_station_data(station_code, start_date, use_mock)
+
+            if not df_station.empty:
+                print(f"  Got {len(df_station)} records")
+                frames.append(df_station)
+            else:
+                print("  (no data)")
+
+        if frames:
+            return pd.concat(frames, ignore_index=True)
+        return pd.DataFrame()
+
+    return (fetch_all_data,)
+
+
+@app.cell
+def _(fetch_all_data):
+    raw_data = fetch_all_data("2026-01-15", True)
+
+    print(f"\nTotal raw records fetched: {len(raw_data)}")
+    print("\nFirst few rows (API schema):")
+    print(raw_data[["code_station", "date_obs_elab", "resultat_obs_elab"]].head())
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Transform Step
+    """)
 
 
 @app.cell
