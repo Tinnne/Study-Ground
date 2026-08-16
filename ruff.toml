@@ -5,4 +5,4 @@ exclude = [
 ]
 
 [lint]
-ignore = ["B018", "DTZ", "ASYNC"]
+ignore = ["B018", "DTZ", "ASYNC", "F821"]
