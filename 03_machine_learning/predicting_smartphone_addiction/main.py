@@ -43,8 +43,20 @@ def _():
     import kagglehub
     import matplotlib.pyplot as plt
     import pandas as pd
+    from pandas.plotting import scatter_matrix
+    from sklearn.model_selection import train_test_split
 
-    return Literal, Path, dataclass, field, kagglehub, pd, plt
+    return (
+        Literal,
+        Path,
+        dataclass,
+        field,
+        kagglehub,
+        pd,
+        plt,
+        scatter_matrix,
+        train_test_split,
+    )
 
 
 @app.cell(hide_code=True)
@@ -116,8 +128,8 @@ def _(DataPath, Literal, kagglehub, pd):
 
 @app.cell
 def _(load_data):
-    train_df = load_data(split="train")
-    return (train_df,)
+    df = load_data(split="train")
+    return (df,)
 
 
 @app.cell(hide_code=True)
@@ -128,10 +140,8 @@ def _(mo):
 
 
 @app.cell
-def _(train_df):
-    from sklearn.model_selection import train_test_split
-
-    train_set, test_set = train_test_split(train_df, test_size=0.2, random_state=42)
+def _(df, train_test_split):
+    train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
     return test_set, train_set
 
 
@@ -180,21 +190,19 @@ def _(pd, smartphone_usage):
     smartphone_usage["academic_work_impact_num"] = smartphone_usage[
         "academic_work_impact"
     ].map({"Yes": 1, "No": 0})
-    smartphone_usage_nums = pd.get_dummies(smartphone_usage, columns=["gender"])
-    return (smartphone_usage_nums,)
+    smartphone_usage_encoded = pd.get_dummies(smartphone_usage, columns=["gender"])
+    return (smartphone_usage_encoded,)
 
 
 @app.cell
-def _(plt, smartphone_usage_nums):
-    smartphone_usage_nums.hist(bins=50, figsize=(12, 8))
+def _(plt, smartphone_usage_encoded):
+    smartphone_usage_encoded.hist(bins=50, figsize=(12, 8))
     plt.tight_layout()
     plt.show()
 
 
 @app.cell
-def _(plt, smartphone_usage_nums):
-    from pandas.plotting import scatter_matrix
-
+def _(plt, scatter_matrix, smartphone_usage_encoded):
     scatter_matrix_attributes = [
         "age",
         "daily_screen_time_hours",
@@ -208,7 +216,7 @@ def _(plt, smartphone_usage_nums):
         "addicted_label",
     ]
     scatter_matrix(
-        smartphone_usage_nums[scatter_matrix_attributes].sample(5_000),
+        smartphone_usage_encoded[scatter_matrix_attributes].sample(5_000),
         alpha=0.1,
         figsize=(12, 8),
     )
@@ -217,14 +225,25 @@ def _(plt, smartphone_usage_nums):
 
 
 @app.cell
-def _(smartphone_usage_nums):
-    smartphone_usage_nums.corr(numeric_only=True)["addicted_label"].sort_values(
+def _(smartphone_usage_encoded):
+    smartphone_usage_encoded.corr(numeric_only=True)["addicted_label"].sort_values(
         ascending=False
     )
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Pre-Processing Pipeline
+    """)
+
+
 @app.cell
 def _():
+    # X_train = train_set.drop("addicted_label", axis=1)
+    # y_train = train_set["addicted_label"].copy()
+    # X_test = test_set.drop("addicted_label", axis=1)
+    # y_test = test_set["addicted_label"].copy()
     return
 
 
