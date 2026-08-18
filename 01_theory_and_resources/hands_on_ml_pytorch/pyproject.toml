@@ -68,7 +68,8 @@ dependencies = [
     "soundfile>=0.13.1",
     "seaborn>=0.13.2",
     "shap>=0.51.0",
-    "marimo>=0.23.16",
+    "marimo>=0.24.0",
+    "kagglehub>=1.0.2",
 ]
 
 [tool.uv.sources]
