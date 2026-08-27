@@ -9,6 +9,10 @@
       "path": "01_theory_and_resources/exploring_libraries"
     },
     {
+      "name": "(01) Kedro",
+      "path": "01_theory_and_resources/exploring_libraries/kedro_test/spaceflights"
+    },
+    {
       "name": "(01) HOMLP",
       "path": "01_theory_and_resources/hands_on_ml_pytorch"
     },
@@ -22,6 +26,7 @@
     },
   ],
   "settings": {
-    "python.analysis.useLibraryCodeForTypes": true
+    "python.analysis.useLibraryCodeForTypes": true,
+    "kedro.kedroProjectPath": "c:/Users/Internship/Documents/Study-Ground/01_theory_and_resources/exploring_libraries/kedro_test/spaceflights"
   }
 }

@@ -10,6 +10,8 @@ repos:
       - id: check-yaml                  # Validates YAML syntax (configs)
       - id: check-toml                  # Validates TOML syntax (pyproject.toml)
       - id: check-merge-conflict        # Blocks commits with unresolved conflict markers (e.g. <<<<<<<)
+      - id: detect-private-key
+
 
   # 2. Modern Python Formatting & Linting (Ruff)
   - repo: https://github.com/astral-sh/ruff-pre-commit
