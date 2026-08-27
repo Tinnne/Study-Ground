@@ -147,12 +147,12 @@ def _(df, train_test_split):
 
 @app.cell
 def _(train_set):
-    train_set.sample(3)
+    train_set
 
 
 @app.cell
 def _(test_set):
-    test_set.sample(3)
+    test_set
 
 
 @app.cell(hide_code=True)
@@ -244,6 +244,102 @@ def _():
     # y_train = train_set["addicted_label"].copy()
     # X_test = test_set.drop("addicted_label", axis=1)
     # y_test = test_set["addicted_label"].copy()
+    return
+
+
+@app.cell
+def _():
+    from sklearn.compose import ColumnTransformer
+
+    # from sklearn.impute import SimpleImputer
+    # from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import OneHotEncoder
+
+    # cat_pipeline = make_pipeline(
+    #     SimpleImputer(strategy="most_frequent"),
+    #     OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False),
+    # )
+    return ColumnTransformer, OneHotEncoder
+
+
+@app.cell
+def _(pd):
+    from sklearn.base import BaseEstimator, TransformerMixin
+    from sklearn.utils.validation import check_is_fitted
+
+    class GroupMedianImputer(BaseEstimator, TransformerMixin):
+        """Fills missing numerical values using the median of a categorical grouping column."""
+
+        # def __init__(self):
+        #     self.medians_ = {}
+        #     self.global_median_ = None
+
+        def fit(self, X, y=None):
+            X_df = pd.DataFrame(X)
+
+            self.target_col_ = X_df.columns[0]
+            self.group_cols_ = list(X_df.columns[1:])
+
+            self.medians_ = X_df.groupby(self.group_cols_)[self.target_col_].median()
+            self.global_median_ = X_df[self.target_col_].median()
+            return self
+
+        def transform(self, X):
+            check_is_fitted(self, attributes=["medians_", "global_median_"])
+            X_df = X.copy()
+
+            filled_target = []
+            for _, row in X_df.iterrows():
+                val = row[self.target_col_]
+
+                if pd.isna(val):
+                    # Form a tuple key for multi-index lookup (e.g., ('Tech', 'Senior'))
+                    group_vals = tuple(row[self.group_cols_])
+
+                    # Check if this exact combination exists in our training medians
+                    if group_vals in self.medians_.index:
+                        filled_target.append(self.medians_.loc[group_vals])
+                    else:
+                        filled_target.append(self.global_median_)
+                else:
+                    filled_target.append(val)
+
+            X_df[self.target_col_] = filled_target
+            # Return only the cleaned 2D target column for ColumnTransformer
+            return X_df[[self.target_col_]].to_numpy()
+
+    return (GroupMedianImputer,)
+
+
+@app.cell
+def _(ColumnTransformer, GroupMedianImputer, OneHotEncoder):
+    preprocessor = ColumnTransformer(
+        transformers=[
+            # Pass Target column first, followed by all desired grouping columns
+            (
+                "multi_group_impute",
+                GroupMedianImputer(),
+                ["Income", "Job_Type", "Experience"],
+            ),
+            # Encode categorical variables as usual
+            (
+                "cat_encode",
+                OneHotEncoder(drop="first", sparse_output=False),
+                ["Job_Type", "Experience", "City"],
+            ),
+        ],
+        remainder="drop",
+    )
+    return (preprocessor,)
+
+
+@app.cell
+def _(preprocessor):
+    preprocessor
+
+
+@app.cell
+def _():
     return
 
 
