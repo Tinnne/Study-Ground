@@ -13,3 +13,5 @@
 **/.pytest_cache/
 **/.mypy_cache/
 **/.vscode/
+
+Study-Ground.code-workspace
