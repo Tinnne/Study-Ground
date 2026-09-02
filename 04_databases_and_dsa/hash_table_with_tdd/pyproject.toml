@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hash-table-with-tdd"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "marimo>=0.24.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hash_table"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.pylint]
+max-args = 10
