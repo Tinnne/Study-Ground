@@ -19,7 +19,9 @@ repos:
     hooks:
       - id: ruff                       # Linter and import sorter
         args: [ --fix ]                # Automatically fixes issues like unused imports
+        exclude: ^(.*/)?(reference|references|data)/
       - id: ruff-format                # Code formatter (makes your code look standardized)
+        exclude: ^(.*/)?(reference|references|data)/
 
   # 3. Jupyter Notebook Cleanliness (Crucial for Data Scientists)
   - repo: https://github.com/kynan/nbstripout
