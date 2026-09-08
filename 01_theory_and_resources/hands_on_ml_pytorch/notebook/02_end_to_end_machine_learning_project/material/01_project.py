@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.16"
+__generated_with = "0.24.0"
 app = marimo.App()
 
 
@@ -754,10 +754,10 @@ def _(
     param_grid = [
         {
             'preprocessing__geo__n_clusters': [5, 8, 10],
-            'random_forest__max_features': [4, 6, 8] 
+            'random_forest__max_features': [4, 6, 8]
         }, {
             'preprocessing__geo__n_clusters': [10, 15],
-            'random_forest__max_features': [6, 8, 10] 
+            'random_forest__max_features': [6, 8, 10]
         }
     ]
 
@@ -797,7 +797,7 @@ def _(full_pipeline, housing, housing_labels, np):
                       'random_forest__max_features': randint(low=2, high=20)}
 
     rnd_search = RandomizedSearchCV(
-        full_pipeline, param_distributions=param_distribs, n_iter=10, cv=3, 
+        full_pipeline, param_distributions=param_distribs, n_iter=10, cv=3,
         scoring='neg_root_mean_squared_error', random_state=42
     )
     rnd_search.fit(housing, np.ravel(housing_labels))
@@ -882,16 +882,6 @@ def _(joblib):
 
     new_data = [...]
     imported_predictions = final_model_reloaded.predict(new_data)
-    return
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
     return
 
 
