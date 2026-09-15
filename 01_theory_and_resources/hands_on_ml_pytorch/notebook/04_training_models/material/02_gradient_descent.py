@@ -63,7 +63,7 @@ def _(np):
     X = 2*_rng.random((_m, 1)) # column vector
     y = 4 + 3*X + _rng.standard_normal((_m, 1)) # column vector
     X_b = add_dummy_feature(X)
-    return X_b, y
+    return X, X_b, y
 
 
 @app.cell(hide_code=True)
@@ -239,6 +239,38 @@ def _(X_b, np, y):
             _eta = learning_schedule(_epoch * _m + iteration)
             _theta = _theta - _eta * _gradients
     print(_theta)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    With Scikit-Learn we have an easier way, by calling `SDGRegressor`
+    """)
+    return
+
+
+@app.cell
+def _(X, y):
+    from sklearn.linear_model import SGDRegressor
+
+    sdg_reg = SGDRegressor(max_iter=1000, tol=1e-5, penalty=None, eta0=0.01, n_iter_no_change=100, random_state=42)
+    sdg_reg.fit(X, y.ravel())
+    print(sdg_reg.intercept_, sdg_reg.coef_)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Mini-Batch Gradient Descent
+
+    Where Batch GD uses the whole training set, and SGD uses an instance, Mini-Batch GD is something in the middle. It uses a small random subset of the training set to calculate the gradient vector on each loop. Being in the middle, Mini-Batch GD will settle closer to the minimum compared to SGD, however harder to escape local minima than SGD. Heres a comparison of the algorithms:
+
+    ![various_gd_algo](images/2_7_gd_algo_paths.png)
+
+    ![comp_table](images/2_8_gd_algo_comp.png)
+    """)
     return
 
 
