@@ -63,44 +63,173 @@ def _(np):
     X = 2*_rng.random((_m, 1)) # column vector
     y = 4 + 3*X + _rng.standard_normal((_m, 1)) # column vector
     X_b = add_dummy_feature(X)
-    return X, X_b, y
+    return X_b, y
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    *Gradient Descent* is a generic optimization algorithm that is able to find optimal solution for a wide range of problems. The idea is to tweak parameters **iteratively** in order to minimize a *cost function*.
 
+    ![gradient_descent](images/2_1_gradient_descent.png)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    One main parameter of Gradient Descent is the step size which is called *Learning Rate*
+
+    Learning rate to small will result in a model that takes a long time to converge.
+
+    ![lr_too_small](images/2_2_lr_too_small.png)
+
+    Learning rate to high will result in a model that fails to find a good solution
+
+    ![lr_too_high](images/2_3_lr_too_high.png)
+
+    Additionally, not all cost functions are shaped like a bowl, they could have holes, ridges, plateaus, and all sorts of terains, making it harder to find the global minimum.
+
+    ![gd_pitfalls](images/2_5_gd_pitfalls.png)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Fortunaltely, MSE is a *convex function* which means that it is bowl shaped without any local minima. Which means gradient descent is guaranteed to reach the global minimum.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Batch Gradient Descent
+
+    Most models have more than one parameter. therefore to use gradient descent, we need to comput the gradient of the cost function with regart do each model parameter $\theta_j$. In other words calculating how much the function will change when $\theta_j$ changes, this is called *partial derivative*.
+
+    $Equation$: Partial Derivatives of the Cost Function
+
+    $\dfrac{\partial}{\partial \theta_j}\text{MSE}(\boldsymbol{\theta}) = \frac2m \sum\limits^m_{i=1}(\theta^Tx^{(i)}-y^{(i)})x^{(i)}_j$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Instead of computing the cost function individually, we use the vectorized form to compute all in one go. The gradient vector $\nabla_\theta \text{MSE}(\theta)$ contains all the partial derivatives.
+
+    $Equation$: Gradient Vector of the Cost Function
+
+    $\nabla_{\boldsymbol{\theta}} \text{MSE}(\boldsymbol{\theta}) =
+    \begin{pmatrix}
+    \dfrac{\partial}{\partial \theta_0} \text{MSE}(\boldsymbol{\theta}) \\[2ex]
+    \dfrac{\partial}{\partial \theta_1} \text{MSE}(\boldsymbol{\theta}) \\
+    \vdots \\
+    \dfrac{\partial}{\partial \theta_n} \text{MSE}(\boldsymbol{\theta})
+    \end{pmatrix} = \frac{2}{m} \mathbf{X}^\top (\mathbf{X}\boldsymbol{\theta} - \mathbf{y})$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    > The calculation is given the full training set **X** at each gradient descent step, this is why its called Batch Gradient Descent. Since it uses the whole batch of training data at avery step.
+
+    >This makes it very slow on large training sets, however it scales well with number of features. A linear model with hundreds of thousands of features is much faster using GD compared to Normal Equation or SVD Decompostion.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now that we have the Gradient vector that directs uphill, we go the opposite direction by going downhill, this is where learning rate ($\eta$) is used.
+
+    $Equation$: Gradient Descent Step
+
+    $\boldsymbol{\theta}^{(next step)} = \boldsymbol{\theta} - \eta\nabla_{\boldsymbol{\theta}}\text{MSE}(\boldsymbol{\theta})$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Implementation of the algorithm
+
+    it can be seen it gives the same result as Normal Equation and SVD Decomposition, this means that the model successfully converges
     """)
     return
 
 
 @app.cell
 def _(X_b, np, y):
-    _eta = 0.1
-    _n_epochs = 1000
-    _m = len(X_b)
+    _eta = 0.1 # learning rate
+    _n_epochs = 1000 # iteration (called epoch)
+    _m = len(X_b) # number of instances (rows)
 
     _rng = np.random.default_rng(seed=42)
     _theta = _rng.standard_normal((2, 1))
 
     for _epoch in range(_n_epochs):
-        _gradients = 2/_m*X_b.T@(X_b@_theta-y)
-        _theta = _theta-_eta*_gradients
-    _theta
+        _gradients = 2/_m*X_b.T@(X_b@_theta-y) # Gradient Vector
+        _theta = _theta-_eta*_gradients # GD Step
+    print(_theta)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Different learning rates (LR) will decide wether the model converges and how fast it does it
+
+    ![various_lr](images/2_6_various_lr.png)
+
+    This raises a concern, if the LR is too low then it will take so much time to converge, if the LR is too high it may not converge at all. Too find the sweet spot we can use `GridSearchCV`.
+
+    Another thing is epoch, if it is too low the model may not have enough loops to converge, if it is too high the model will waste time doing nothing. A simple solution is to set a very large epoch, but stop the loop when the gradient vector becomes tiny. Tiny is when the gradient vector is smaller that the tolerance ($\epsilon$).
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Stochastic Gradient Descent
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Stochastic Gradient Descent (SGD) solves the main problem of Batch Gradient Descent being slow since it computes the gradient vector for all the training data for each loop. SGD works by picking a random instance of the training set and calculate the gradient vector based on the instance. Working on a single instance makes SGD way faster and makes it possible to train on huge training sets.
+
+    Since SGD is Stochastic (random) the algorithm is much less regular than batch GD. It does not gently decrease untul it reaches the minimum, it jumps up and down only decreasing on average. It will get near the minimum, but never settling, it will always jump around. This means SGW will give a good final parameter, but not the optimal parameter.
+
+    But, the jumps on SGD is also makes it better to escape local minima and find the global minimum. Now the remaining issue is the fact that it never settles, we handle this by decreasing the learning rate when SGD is approaching the global minimum. This is called Learning Schedule, however if the LR is decreasing too fast it may get stuck ini a local minimum or frozen half way, and if its too slow it will end up with suboptimal training if interupted too early.
+    """)
     return
 
 
 @app.cell
 def _(X_b, np, y):
     _n_epochs = 50
-    t0, t1 = 5, 50
+    _t0, _t1 = 5, 50 # learning schedule parameters
     _m = len(X_b)
 
     def learning_schedule(t):
-        return t0/(t+t1)
+        return _t0/(t+_t1)
 
     _rng = np.random.default_rng(seed=42)
     _theta = _rng.standard_normal((2, 1))
+
     for _epoch in range(_n_epochs):
         for iteration in range(_m):
             random_index = _rng.integers(_m)
@@ -109,217 +238,7 @@ def _(X_b, np, y):
             _gradients = 2 * xi.T @ (xi @ _theta - yi)
             _eta = learning_schedule(_epoch * _m + iteration)
             _theta = _theta - _eta * _gradients
-    _theta
-    return
-
-
-@app.cell
-def _(X, y):
-    from sklearn.linear_model import SGDRegressor
-
-    sdg_reg = SGDRegressor(max_iter=1000, tol=1e-5, penalty=None, eta0=0.01, n_iter_no_change=100, random_state=42)
-    sdg_reg.fit(X, y.ravel())
-    sdg_reg.intercept_, sdg_reg.coef_
-    return (SGDRegressor,)
-
-
-@app.cell
-def _(X, np, plt):
-    _rng = np.random.default_rng(seed=42)
-    _m = 200  # number of instances
-    _X = 6 * _rng.random((_m, 1)) - 3
-    y2 = 0.5 * _X ** 2 + 2* _X + 3 + _rng.standard_normal((_m, 1))
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(X, y2, "b.")
-    plt.xlabel("$x_1$")
-    plt.ylabel("$y$", rotation=0)
-    plt.axis([-3, 3, 0, 10])
-    plt.grid()
-
-    plt.show()
-    return (y2,)
-
-
-@app.cell
-def _(LinearRegression, X, np, plt, y2):
-    from sklearn.preprocessing import PolynomialFeatures
-    poly_features = PolynomialFeatures(degree=2, include_bias=False)
-    X_poly = poly_features.fit_transform(X)
-    _lin_reg = LinearRegression()
-    _lin_reg.fit(X_poly, y2)
-
-    _X_new = np.linspace(-3, 3, 100).reshape(100, 1)
-    X_new_poly = poly_features.transform(_X_new)
-    y_new = _lin_reg.predict(X_new_poly)
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(X, y2, "b.")
-    plt.plot(_X_new, y_new, "r-")
-    plt.axis([-3, 3, 0, 10])
-    plt.show()
-    return (PolynomialFeatures,)
-
-
-@app.cell
-def _(LinearRegression, X, np, plt, y):
-    from sklearn.model_selection import learning_curve
-
-    _train_sizes, _train_scores, _valid_scores = learning_curve(LinearRegression(), X, y, _train_sizes=np.linspace(0.01, 1.0, 40), cv=5, scoring="neg_root_mean_squared_error")
-    _train_errors = -_train_scores.mean(axis=1)
-    _valid_errors = -_valid_scores.mean(axis=1)
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(_train_sizes, _train_errors, "r-", label="Train")
-    plt.plot(_train_sizes, _valid_errors, "b-", label="Validation")
-    plt.xlabel("Training set size")
-    plt.ylabel("RMSE")
-    plt.grid()
-    plt.legend()
-    plt.axis([0, 160, 1, 2])
-    plt.show()
-    return (learning_curve,)
-
-
-@app.cell
-def _(LinearRegression, PolynomialFeatures, X, learning_curve, np, plt, y):
-    from sklearn.pipeline import make_pipeline
-
-    polynomial_reg = make_pipeline(
-        PolynomialFeatures(degree=10, include_bias=False),
-        LinearRegression()
-    )
-
-    _train_sizes, _train_scores, _valid_scores = learning_curve(polynomial_reg, X, y, _train_sizes=np.linspace(0.01, 1.0, 40), cv=5, scoring="neg_root_mean_squared_error")
-    _train_errors = -_train_scores.mean(axis=1)
-    _valid_errors = -_valid_scores.mean(axis=1)
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(_train_sizes, _train_errors, "r-", label="Train")
-    plt.plot(_train_sizes, _valid_errors, "b-", label="Validation")
-    plt.xlabel("Training set size")
-    plt.ylabel("RMSE")
-    plt.grid()
-    plt.legend()
-    plt.axis([0, 160, 0, 2])
-    plt.show()
-    return (make_pipeline,)
-
-
-@app.cell
-def _(X, y):
-    from sklearn.linear_model import Ridge
-    ridge_reg = Ridge(alpha=0.1, solver="cholesky")
-    ridge_reg.fit(X, y)
-    ridge_reg.predict([[1.5]])
-    return
-
-
-@app.cell
-def _(SGDRegressor, X, y):
-    _m = 200
-    sgd_reg = SGDRegressor(penalty="l2", alpha=0.1 / _m, tol=None, max_iter=1000, eta0=0.01, random_state=42)
-    sgd_reg.fit(X, y.ravel())
-    sgd_reg.predict([[1.5]])
-    return
-
-
-@app.cell
-def _(X, y):
-    from sklearn.linear_model import Lasso
-    lasso_reg = Lasso(alpha=0.1)
-    lasso_reg.fit(X, y)
-    lasso_reg.predict([[1.5]])
-    return
-
-
-@app.cell
-def _(X, y):
-    from sklearn.linear_model import ElasticNet
-    elastic_net = ElasticNet(alpha=0.1, l1_ratio=0.5)
-    elastic_net.fit(X, y)
-    elastic_net.predict([[1.5]])
-    return (ElasticNet,)
-
-
-@app.cell
-def _(np, plt):
-    import math
-    X_sin = np.linspace(-50, 50, 5000).reshape(-1, 1)
-    y_sin = np.sin(X_sin).ravel()
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(X_sin, y_sin, "b-")
-    plt.grid()
-    plt.show()
-    return X_sin, y_sin
-
-
-@app.cell
-def _(ElasticNet, PolynomialFeatures, X_sin, make_pipeline, plt, y_sin):
-    polynomial_regression = make_pipeline(
-        PolynomialFeatures(degree=10, include_bias=False),
-        ElasticNet(alpha=0.2)
-    )
-    polynomial_regression.fit(X_sin, y_sin)
-
-    _y_sin_pred = polynomial_regression.predict(X_sin)
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(X_sin, y_sin, "b-", label="Actual")
-    plt.plot(X_sin, _y_sin_pred, "r-", label="Prediction")
-    plt.grid()
-    plt.legend()
-    plt.show()
-    return
-
-
-@app.cell
-def _(X_sin, plt, y_sin):
-    from sklearn.svm import SVR
-    model = SVR(kernel="rbf", gamma=0.1)
-    model.fit(X_sin, y_sin)
-    _y_sin_pred = model.predict(X_sin)
-    plt.figure(figsize=(6, 4))
-    plt.plot(X_sin, y_sin, "b-", label="Actual")
-    plt.plot(X_sin, _y_sin_pred, "r-", label="Prediction")
-    plt.grid()
-    plt.legend()
-    plt.show()
-    return
-
-
-@app.cell
-def _(X_sin, make_pipeline, plt, y_sin):
-    from sklearn.neural_network import MLPRegressor
-    from sklearn.preprocessing import StandardScaler
-    nn_model = make_pipeline(
-        StandardScaler(),
-        MLPRegressor(
-            hidden_layer_sizes=(200, 200),
-            # activation='tanh',
-            solver='adam',
-            max_iter=5000,
-            random_state=42
-        )
-    )
-    nn_model.fit(X_sin, y_sin)
-    _y_sin_pred = nn_model.predict(X_sin)
-    plt.figure(figsize=(6, 4))
-    plt.plot(X_sin, y_sin, "b-", label="Actual")
-    plt.plot(X_sin, _y_sin_pred, "r-", label="Prediction")
-    plt.grid()
-    plt.legend()
-    plt.show()
-    return
-
-
-@app.cell
-def _():
-    import torch
-    cuda_avail = torch.cuda.is_available()
-    cuda_device = torch.cuda.get_device_name()
-    print(f"Cuda Device Available: {cuda_device}") if cuda_avail else print(f"Device Not Available")
+    print(_theta)
     return
 
 
