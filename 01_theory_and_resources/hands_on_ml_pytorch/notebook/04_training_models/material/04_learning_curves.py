@@ -77,8 +77,24 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Learning Curves
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Underfitting
+    """)
+    return
+
+
+@app.cell(hide_code=True)
 def _(X, np, plt, y):
-    # Linear Regression
+    # Linear Regression (Underfitting)
     from sklearn.linear_model import LinearRegression
     from sklearn.model_selection import learning_curve
 
@@ -101,14 +117,24 @@ def _(X, np, plt, y):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    If we see the chart above, we can see that the model is underfitting. At first when the training set is small the model fits the data pretty well, however as the
+    The learning curve above shows several indication of underfitting:
+    - We can see that the training curve jumps straight up on lower training sets, this indicates that the model is not able to fit to most of the data, which means it is not complex enough for the data.
+    - Next, the model also settles around the RMSE of 1.63 if we compare it to the overfitting one, this is way higher, which indicates that the model is underfitting
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Overfitting
     """)
     return
 
 
 @app.cell(hide_code=True)
 def _(LinearRegression, X, learning_curve, np, plt, y):
-    # 10th Degree Polynomial Regression
+    # 10th Degree Polynomial Regression (Overfitting)
     from sklearn.preprocessing import PolynomialFeatures
     from sklearn.pipeline import make_pipeline
 
@@ -134,6 +160,27 @@ def _(LinearRegression, X, learning_curve, np, plt, y):
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now, this 10th degree model is overfitting, overfitting actually have a really clear indicator:
+    - The training and validation curve has a gap
+    - The model performs significantly worse on validation data
+    - Validation curve is wildly unstable at lower training size
+
+    All of those indicates that the model fits the training set well, but it does not generalize to data it has not seen, indicating an overfitting model.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Optimal Fit
+    """)
+    return
+
+
+@app.cell(hide_code=True)
 def _(
     LinearRegression,
     PolynomialFeatures,
@@ -144,7 +191,7 @@ def _(
     plt,
     y,
 ):
-    # 2nd Degree Polynomial Regression
+    # 2nd Degree Polynomial Regression (Optimal Fit)
     polynomial_reg_2 = make_pipeline(
         PolynomialFeatures(degree=2, include_bias=False),
         LinearRegression()
@@ -163,6 +210,41 @@ def _(
     plt.legend()
     plt.grid()
     plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Finally, we can see an optimal fit. Even though this model has an higher RMSE compare to a higher degree model, there is no gap between train and validation. Its performance is also pretty good, this is an indicator of an optimal fit model.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    > A poorly performing model does not always indicate an underfitting model, it may be the data itself being hard. To know this we need to test multiple model capacities, if no other model can achieve a lower validation error, the model is probably already optimal. Finally consulting to a domain expert is a good way to know the expected performance of certain problems. If the model performs worse than a human expert(using the same data), the model is underfitting.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Bias/Variance Tradeoff
+
+    A model's generalization error an be expressed as the sum of these three errors:
+    - Bias: How near the model is to the actual answer.
+    - Variance: The model's sensitivity to small variations in the data.
+    - Irreducible Error: Noisiness of the data itself that can be handled by cleaning the training set.
+
+    An underfitting model usually have a high bias, where as an overfitting model have a high variance. Increasing a model's complexity will tupically increase its variance and reduce it bias, and vice versa.
+
+    ![bias_variance_tradeoff](images/4_1_bias_variance_tradeoff.png)
+
+    > Another way to handle overfitting models is to give it more data until the validation error gets close to the training error.
+    """)
     return
 
 
