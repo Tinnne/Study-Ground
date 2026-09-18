@@ -113,7 +113,7 @@ def _(mo):
 
     $Equation$: Partial Derivatives of the Cost Function
 
-    $\dfrac{\partial}{\partial \theta_j}\text{MSE}(\boldsymbol{\theta}) = \frac2m \sum\limits^m_{i=1}(\theta^Tx^{(i)}-y^{(i)})x^{(i)}_j$
+    $\dfrac{\partial}{\partial \theta_j}\text{MSE}(\boldsymbol{\theta}) = \dfrac2m \sum\limits^m_{i=1}\left(\theta^Tx^{(i)}-y^{(i)}\right)x^{(i)}_j$
     """)
     return
 
