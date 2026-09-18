@@ -300,7 +300,7 @@ def _(mo):
     In this equation:
     - K is the number of classes
     - $\boldsymbol{s(x)}$ is a vector containing the scores of each class for the instance $\boldsymbol{x}$
-    - $\sigma(\boldsymbol{s(x)})_k$ is the setimated probability that the instance $\boldsymbol{x}$ belongs to class k
+    - $\sigma(\boldsymbol{s(x)})_k$ is the estimated probability that the instance $\boldsymbol{x}$ belongs to class k
 
     Similar to Logistic Regression, Softmax Regression's final output is picked based on the class that have the highest probability.
 
@@ -342,14 +342,14 @@ def _(LogisticRegression, iris, train_test_split):
     return (softmax_reg,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(iris, np, plt, softmax_reg):
 
     from matplotlib.colors import ListedColormap
 
     custom_cmap = ListedColormap(["#fafab0", "#9898ff", "#a0faa0"])
 
-    _X = iris.data[["petal length (cm)", "petal width (cm)"]]
+    _X = iris.data[["petal length (cm)", "petal width (cm)"]].to_numpy()
     _y = iris["target"]
 
     _x0, _x1 = np.meshgrid(np.linspace(0, 8, 500).reshape(-1, 1), np.linspace(0, 3.5, 200).reshape(-1, 1))
