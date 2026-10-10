@@ -1,4 +1,4 @@
-# Chapter 1 - Alternative DW/BI Architectures
+# Chapter 1 - Section 3 - Alternative DW/BI Architectures
 
 ## Independent Data Mart Architecture
 

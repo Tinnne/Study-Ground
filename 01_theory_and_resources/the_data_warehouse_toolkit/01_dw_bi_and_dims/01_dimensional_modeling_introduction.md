@@ -1,4 +1,4 @@
-# Chapter 1 - Dimensional Modeling Introduction
+# Chapter 1 - Section 1 - Dimensional Modeling Introduction
 
 Dimensional modeling addresses two requirements:
 

@@ -1,4 +1,4 @@
-# Chapter 1 - Kimball's DW/BI Architecture
+# Chapter 1 - Section 2 - Kimball's DW/BI Architecture
 
 There are four seperate and distinct components to consider in the DW/BI environment:
 
