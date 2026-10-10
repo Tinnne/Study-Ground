@@ -1,6 +1,7 @@
 # Chapter 1 - Dimensional Modeling Introduction
 
 Dimensional modeling addresses two requirements:
+
 - Deliver data thats understandable to the user.
 - Deliver fast query performance.
 
@@ -10,7 +11,7 @@ For OLAP systems, Dimensional Models are prefered rather than normalized 3NF str
 
 ## Star Schema Vs OLAP Cubes
 
-Dimensional models implemented in RDBMS are called *star schemas*, implemented in multidimensional database are called *OLAP Cubes*. Both leverages dimensional concepts.
+Dimensional models implemented in RDBMS are called _star schemas_, implemented in multidimensional database are called _OLAP Cubes_. Both leverages dimensional concepts.
 
 OLAP cube, store and indexed data using techniques designed for dimensional data, which results in superior query performance from the precalculation, indexing and optimizations. The downside is the load performance.
 
@@ -18,7 +19,7 @@ However with modern tabular systems, star schemas could be on par, since OLAP cu
 
 ## Fact Tables for Measurements
 
-The *Fact table* in a dimensional model stores the performance measurements resulting from events.
+The _Fact table_ in a dimensional model stores the performance measurements resulting from events.
 
 We should strive to store a single dimensional model since it is the largest set of data, which shoudn't be replicated in multiple places. Having a centralized repository of data, ensires consistensy throughout the organization.
 
@@ -29,23 +30,25 @@ The most useful facts are numeric and additive since bi tools usually return mil
 Sometimes there may be textual facts, but those shole be put into dimensions when possible, to be able to correlate effectively and consume less space. Unless the text is unique for every row, it belongs in the dimension table.
 
 Fact table grain fall into three categories:
+
 - Transaction Grain
 - Periodic Snapshots
 - Accumulating Snapshots
 
 ## Dimension Tables for Descriptive Context
 
-Dimension tables contain the textual cntext associated with the measured event. Dimension tables usually have minimal rows, but  can be wide with multiple columns. Each Dimension is defied by a single primary key (PK).
+Dimension tables contain the textual cntext associated with the measured event. Dimension tables usually have minimal rows, but can be wide with multiple columns. Each Dimension is defied by a single primary key (PK).
 
 In order to make DW/BI understandable, the use of codes or cryptic abreviations should be minimized, replaced with verbose textual attributes.
 
 > The power of the DW/BI envronment is proportional to the quality and depth of the dimension attributes.
 
 Sometimes its unclear whether a numeric element is a fact or dimension attribute. One way to decide is:
+
 - Participates in calculations -> Fact
 - Discrete valued description -> Dim
 
-Dimensiontable often represents hierarchical relationships (product into brands into categories). For each row in the product dimension, we should store the associated brand and category in the spirit of ease of use and query performance. Star schemas do not normalize these data into a seperate table (called snowflaking).
+Dimension tables often represents hierarchical relationships (product into brands into categories). For each row in the product dimension, we should store the associated brand and category in the spirit of ease of use and query performance. Star schemas do not normalize these data into a seperate table (called snowflaking).
 
 > Fun fact: Ralph Kimball did not invent the terms fact and dimension. It actually originated from a joint research project conducted by General Mills and Darthmouth Univrsity in the 1960s.
 
