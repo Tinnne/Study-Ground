@@ -1,0 +1,332 @@
+# 2. Kimball Dimensional Modeling Techniques
+
+- [2. Kimball Dimensional Modeling Techniques](#2-kimball-dimensional-modeling-techniques)
+  - [2.1. Fundamental Concepts](#21-fundamental-concepts)
+    - [2.1.1. Gather Business Requirements and Data Realities.](#211-gather-business-requirements-and-data-realities)
+    - [2.1.2. Collaborative Dimensional Modeling Workshops](#212-collaborative-dimensional-modeling-workshops)
+    - [2.1.3. Four-Step Dimensional Design Process](#213-four-step-dimensional-design-process)
+    - [2.1.4. Business Processes](#214-business-processes)
+    - [2.1.5. Grain](#215-grain)
+    - [2.1.6. Dimensions for Descriptive Context](#216-dimensions-for-descriptive-context)
+    - [2.1.7. Facts For Measurements](#217-facts-for-measurements)
+    - [2.1.8. Star Schemas and OLAP Cubes](#218-star-schemas-and-olap-cubes)
+    - [2.1.9. Graceful Etensions to Dimensional Models](#219-graceful-etensions-to-dimensional-models)
+  - [2.2. Basic Fact Table Techniques](#22-basic-fact-table-techniques)
+    - [2.2.1. Fact Table Structure](#221-fact-table-structure)
+    - [2.2.2. Additive, Semi-Additive, and Non-Additive Facts](#222-additive-semi-additive-and-non-additive-facts)
+    - [2.2.3. Nulls in Fact Tables](#223-nulls-in-fact-tables)
+    - [2.2.4. Conformed Facts](#224-conformed-facts)
+    - [2.2.5. Transaction Fact Tables](#225-transaction-fact-tables)
+    - [2.2.6. Periodic Snapshot Fact Tables](#226-periodic-snapshot-fact-tables)
+    - [2.2.7. Accumulating Snapshot Fact Tables](#227-accumulating-snapshot-fact-tables)
+    - [2.2.8. Factless Fact Tables](#228-factless-fact-tables)
+    - [2.2.9. Aggregate Fact Tables or OLAP Cubes](#229-aggregate-fact-tables-or-olap-cubes)
+    - [2.2.10. Consolidated Fact Tables](#2210-consolidated-fact-tables)
+  - [2.3. Basic Dimension Table Techniques](#23-basic-dimension-table-techniques)
+    - [2.3.1. Dimension Table Structure](#231-dimension-table-structure)
+    - [2.3.2. Dimension Surrogate Keys](#232-dimension-surrogate-keys)
+    - [2.3.3. Natural, Durable, and Supernatural Keys](#233-natural-durable-and-supernatural-keys)
+    - [2.3.4. Drilling Down](#234-drilling-down)
+    - [2.3.5. Degenerate Dimensions](#235-degenerate-dimensions)
+    - [2.3.6. Denormalized Flattened Dimensions](#236-denormalized-flattened-dimensions)
+    - [2.3.7. Multiple Hierarchies in Dimension](#237-multiple-hierarchies-in-dimension)
+    - [2.3.8. Flags and Indicators as Textual Attributes](#238-flags-and-indicators-as-textual-attributes)
+    - [2.3.9. Null Attributes in Dimensions](#239-null-attributes-in-dimensions)
+    - [2.3.10. Calendar Date Dimensions](#2310-calendar-date-dimensions)
+    - [2.3.11. Role-Playing Dimensions](#2311-role-playing-dimensions)
+    - [2.3.12. Junk Dimensions](#2312-junk-dimensions)
+    - [2.3.13. Snowflaked Dimensions](#2313-snowflaked-dimensions)
+    - [2.3.14. Outrigger Dimensions](#2314-outrigger-dimensions)
+  - [2.4. Integration via Conformed Dimensions](#24-integration-via-conformed-dimensions)
+    - [2.4.1. Conformed Dimensions](#241-conformed-dimensions)
+    - [2.4.2. Shrunken Dimensions](#242-shrunken-dimensions)
+    - [2.4.3. Drilling Across](#243-drilling-across)
+    - [2.4.4. Value Chain](#244-value-chain)
+    - [2.4.5. Enterprise Data Warehouse Bus Matrix](#245-enterprise-data-warehouse-bus-matrix)
+    - [2.4.6. Detailed Implementation Bus Matrix](#246-detailed-implementation-bus-matrix)
+    - [2.4.7. Opportunity/Stakeholder Matrix](#247-opportunitystakeholder-matrix)
+  - [2.5. Dealing with Slowly Changing Dimension Attributes](#25-dealing-with-slowly-changing-dimension-attributes)
+    - [2.5.1. Type 0: Retain Original](#251-type-0-retain-original)
+    - [2.5.2. Type 1: Overwrite](#252-type-1-overwrite)
+    - [2.5.3. Type 2: Add New Row](#253-type-2-add-new-row)
+    - [2.5.4. Type 3: Add New Attribute](#254-type-3-add-new-attribute)
+    - [2.5.5. Type 4: Add Mini-Dimension](#255-type-4-add-mini-dimension)
+    - [2.5.6. Type 5: Add Mini-Dimension and Type 1 Outrigger](#256-type-5-add-mini-dimension-and-type-1-outrigger)
+    - [2.5.7. Type 6: Add Type 1 Attributes to Type 2 Dimension](#257-type-6-add-type-1-attributes-to-type-2-dimension)
+    - [2.5.8. Type 7: Dual Type 1 and Type 2 Dimensions](#258-type-7-dual-type-1-and-type-2-dimensions)
+  - [2.6. Dealing with Dimension Hierarchies](#26-dealing-with-dimension-hierarchies)
+    - [2.6.1. Fixed Depth Positional Hierarchies](#261-fixed-depth-positional-hierarchies)
+    - [2.6.2. Slightly Ragged/Variable Depth Hierarchies](#262-slightly-raggedvariable-depth-hierarchies)
+    - [2.6.3. Ragged/Variable Depth Hierarchies with Hierarchy Bridge Tables](#263-raggedvariable-depth-hierarchies-with-hierarchy-bridge-tables)
+  - [2.7. Advance Fact Table Techniques](#27-advance-fact-table-techniques)
+    - [2.7.1. Fact Table Surrogate Keys](#271-fact-table-surrogate-keys)
+    - [2.7.2. Centipede Fact Tables](#272-centipede-fact-tables)
+    - [2.7.3. Numeric Values as Attributes or Facts](#273-numeric-values-as-attributes-or-facts)
+    - [2.7.4. Lag/Duration Facts](#274-lagduration-facts)
+    - [2.7.5. Header/Line Fact Tables](#275-headerline-fact-tables)
+    - [2.7.6. Allocated Facts](#276-allocated-facts)
+    - [2.7.7. Profit and Loss Fact Tables Using Allocations](#277-profit-and-loss-fact-tables-using-allocations)
+    - [2.7.8. Multiple Currency Facts](#278-multiple-currency-facts)
+    - [2.7.9. Multiple Units of Measure Facts](#279-multiple-units-of-measure-facts)
+    - [2.7.10. Year to Date Facts](#2710-year-to-date-facts)
+    - [2.7.11. Multiplass SQL to Avoid Fact-to-Fact Table Joins](#2711-multiplass-sql-to-avoid-fact-to-fact-table-joins)
+    - [2.7.12. Timespan Tracking in Fact Tables](#2712-timespan-tracking-in-fact-tables)
+    - [2.7.13. Late Arriving Facts](#2713-late-arriving-facts)
+  - [2.8. Advance Dimension Techniques](#28-advance-dimension-techniques)
+    - [2.8.1. Dimension-to-Dimension Table Joins](#281-dimension-to-dimension-table-joins)
+    - [2.8.2. Multivalued Dimensions and Bridge Tables](#282-multivalued-dimensions-and-bridge-tables)
+    - [2.8.3. Time Varying Multivalued Bridge Tables](#283-time-varying-multivalued-bridge-tables)
+    - [2.8.4. Behavior Tag Time Series](#284-behavior-tag-time-series)
+    - [2.8.5. Behaviour Study Groups](#285-behaviour-study-groups)
+    - [2.8.6. Aggregated Facts as Dimension Attributes](#286-aggregated-facts-as-dimension-attributes)
+    - [2.8.7. Dynamic Value Bands](#287-dynamic-value-bands)
+    - [2.8.8. Text Comments Dimensions](#288-text-comments-dimensions)
+    - [2.8.9. Multiple Time Zones](#289-multiple-time-zones)
+    - [2.8.10. Measure Type Dimensions](#2810-measure-type-dimensions)
+    - [2.8.11. Step Dimensions](#2811-step-dimensions)
+    - [2.8.12. Hot Swappable Dimensions](#2812-hot-swappable-dimensions)
+    - [2.8.13. Abstract Generic Dimensions](#2813-abstract-generic-dimensions)
+    - [2.8.14. Audit Dimensions](#2814-audit-dimensions)
+    - [2.8.15. Late Arriving Dimensions](#2815-late-arriving-dimensions)
+  - [2.9. Special Purpose Schemas](#29-special-purpose-schemas)
+    - [2.9.1. Supertype and Subtype Schemas for Heterogeneous Products](#291-supertype-and-subtype-schemas-for-heterogeneous-products)
+    - [2.9.2. Real-Time Fact Tables](#292-real-time-fact-tables)
+    - [2.9.3. Error Event Schemas](#293-error-event-schemas)
+
+## 2.1. Fundamental Concepts
+
+### 2.1.1. Gather Business Requirements and Data Realities.
+
+Before creating a dimensional model, the team must understand the business needs and the underlying data source.
+
+### 2.1.2. Collaborative Dimensional Modeling Workshops
+
+Dimensional models should be designed in collaboration with domain experts and data governance representative.
+
+### 2.1.3. Four-Step Dimensional Design Process
+
+Dimensional models is designed with four key decisions:
+
+- Select the business process
+- Declare the grain
+- Identify the dimensions
+- Identify the facts
+
+These decisions are answered while doing colaboration sessions with the users.
+
+### 2.1.4. Business Processes
+
+Business processes are the operational activities performed by the organization. Business processes generate events that will be translated into a fact table. Most fact table focus on the results of a single business process. Using a specific process is important since it defines the design target and declares the grain, dimension, and facts.
+
+### 2.1.5. Grain
+
+The grain establish what each row on the fact table represents. Atomic Grain refers to the lowest level a which the data is captured by a give business process.
+
+### 2.1.6. Dimensions for Descriptive Context
+
+Dimensions provide the 5W + 1H context around a business process event. Dimension tables are usually called the soul of the data warehouse since they contain the entry point and descriptive labels that enable the DW/BI system.
+
+### 2.1.7. Facts For Measurements
+
+Facts are the measurements that result from a business process event, which most of the time is numeric. A fact should correspond to an observable event, and not to the demands of a report.
+
+### 2.1.8. Star Schemas and OLAP Cubes
+
+Star schemas are dimensional structures deployed in a relational database management system. THey consist of fact tables linked to associated dimension tables via PK and FK relationships. An OLAP Cube is a dimensional structure implemented in a multidomensional database.
+
+### 2.1.9. Graceful Etensions to Dimensional Models
+
+Dimensional Models are resilient when data relationships change. These changes can be implemented without altering BI query or application:
+
+- Facts consistent with the grain of an existing fact table can be added by creating new columns.
+- Dimensions can be added to an existing fact table by creating new foreign key as long it does not alter the fact table's grain.
+- Attributes can be added to an existing dimension table by creating new columns
+- The grain of a fact can be made more atomic by adding attributes, and then restating the fact at a lower grain, while being careful to preserve the existing column names.
+
+## 2.2. Basic Fact Table Techniques
+
+### 2.2.1. Fact Table Structure
+
+A fact table contains the numerice measures produced by operational measurement events. A fact table always contains foreign keys for each associated dimensions, also an optional degerate dimension and date/time stamps.
+
+### 2.2.2. Additive, Semi-Additive, and Non-Additive Facts
+
+Numeric measures inside of a fact table falls into three categories:
+
+- Fully-Additive - Measures can be summed accross all of the dimensions associated with the fact table.
+- Semi-Additive - Measures can be summed accross sum dimensions, but not all. (e.g: balance amounts)
+- Non-Additive - Measures cannot be summed at all. (e.g: ratios)
+
+The usual practice is to profide Fully-Additive data on the dw, and let the bi tools handle the semi or non additive facts.
+
+### 2.2.3. Nulls in Fact Tables
+
+Null values behave gracefully in fact tables with aggregation functions do the "right thing" with nulls. However nulls should not exist on foreign keys, dimensions should have a default key for unknown and not applicable condition.
+
+### 2.2.4. Conformed Facts
+
+When the same measurement with the same name appears in seperate fact table, it must be ensured that they gave identical meanings. If the fact definition is consistent, the conformed fact should be identicaly name, but if it is incompatible, they should be named differently.
+
+### 2.2.5. Transaction Fact Tables
+
+Transaction fact table corresponds to a measurement event at a point in space and time. There are two kinds of granularity of transaction fact: line-item grain where there is more than one row per transaction (eg: an order with multiple products), atomic grain where each transaction has one row.
+
+### 2.2.6. Periodic Snapshot Fact Tables
+
+Periodic Snapshot Fact Tables summarixze many measurement events occuring over a standard period, such as a day, week, or a month. The grain is the period not the individual transaction.
+
+### 2.2.7. Accumulating Snapshot Fact Tables
+
+An Accumulating Snapshot data updates the data according to certain pipeline or workflow. It accumulates the data when the tracked id has reached a certain checkpoint.
+
+### 2.2.8. Factless Fact Tables
+
+Some data may not have a recorded numeric fact, however the row of data itself contains the information. The factless fact which is a cartesian product of all of the events, could also be used to list out the events that did not happen by substracting it with an activity table.
+
+### 2.2.9. Aggregate Fact Tables or OLAP Cubes
+
+Atomic fact tables usually are aggregated for performance purposes. This table should only be made for perfoemance purposes, and the bi users should always be exposed to the atomic grain fact table.
+
+### 2.2.10. Consolidated Fact Tables
+
+Fact tables with the same grain level can be combined into one consolidated fact table. This makes it easier for the user to do analytics and improves the performance of the bi tools. This increases the burden to the ETL processing to ease out the burden on the bi tools. This should be considered to be used when doing cross-process metrics.
+
+## 2.3. Basic Dimension Table Techniques
+
+### 2.3.1. Dimension Table Structure
+
+### 2.3.2. Dimension Surrogate Keys
+
+### 2.3.3. Natural, Durable, and Supernatural Keys
+
+### 2.3.4. Drilling Down
+
+### 2.3.5. Degenerate Dimensions
+
+### 2.3.6. Denormalized Flattened Dimensions
+
+### 2.3.7. Multiple Hierarchies in Dimension
+
+### 2.3.8. Flags and Indicators as Textual Attributes
+
+### 2.3.9. Null Attributes in Dimensions
+
+### 2.3.10. Calendar Date Dimensions
+
+### 2.3.11. Role-Playing Dimensions
+
+### 2.3.12. Junk Dimensions
+
+### 2.3.13. Snowflaked Dimensions
+
+### 2.3.14. Outrigger Dimensions
+
+## 2.4. Integration via Conformed Dimensions
+
+### 2.4.1. Conformed Dimensions
+
+### 2.4.2. Shrunken Dimensions
+
+### 2.4.3. Drilling Across
+
+### 2.4.4. Value Chain
+
+### 2.4.5. Enterprise Data Warehouse Bus Matrix
+
+### 2.4.6. Detailed Implementation Bus Matrix
+
+### 2.4.7. Opportunity/Stakeholder Matrix
+
+## 2.5. Dealing with Slowly Changing Dimension Attributes
+
+### 2.5.1. Type 0: Retain Original
+
+### 2.5.2. Type 1: Overwrite
+
+### 2.5.3. Type 2: Add New Row
+
+### 2.5.4. Type 3: Add New Attribute
+
+### 2.5.5. Type 4: Add Mini-Dimension
+
+### 2.5.6. Type 5: Add Mini-Dimension and Type 1 Outrigger
+
+### 2.5.7. Type 6: Add Type 1 Attributes to Type 2 Dimension
+
+### 2.5.8. Type 7: Dual Type 1 and Type 2 Dimensions
+
+## 2.6. Dealing with Dimension Hierarchies
+
+### 2.6.1. Fixed Depth Positional Hierarchies
+
+### 2.6.2. Slightly Ragged/Variable Depth Hierarchies
+
+### 2.6.3. Ragged/Variable Depth Hierarchies with Hierarchy Bridge Tables
+
+## 2.7. Advance Fact Table Techniques
+
+### 2.7.1. Fact Table Surrogate Keys
+
+### 2.7.2. Centipede Fact Tables
+
+### 2.7.3. Numeric Values as Attributes or Facts
+
+### 2.7.4. Lag/Duration Facts
+
+### 2.7.5. Header/Line Fact Tables
+
+### 2.7.6. Allocated Facts
+
+### 2.7.7. Profit and Loss Fact Tables Using Allocations
+
+### 2.7.8. Multiple Currency Facts
+
+### 2.7.9. Multiple Units of Measure Facts
+
+### 2.7.10. Year to Date Facts
+
+### 2.7.11. Multiplass SQL to Avoid Fact-to-Fact Table Joins
+
+### 2.7.12. Timespan Tracking in Fact Tables
+
+### 2.7.13. Late Arriving Facts
+
+## 2.8. Advance Dimension Techniques
+
+### 2.8.1. Dimension-to-Dimension Table Joins
+
+### 2.8.2. Multivalued Dimensions and Bridge Tables
+
+### 2.8.3. Time Varying Multivalued Bridge Tables
+
+### 2.8.4. Behavior Tag Time Series
+
+### 2.8.5. Behaviour Study Groups
+
+### 2.8.6. Aggregated Facts as Dimension Attributes
+
+### 2.8.7. Dynamic Value Bands
+
+### 2.8.8. Text Comments Dimensions
+
+### 2.8.9. Multiple Time Zones
+
+### 2.8.10. Measure Type Dimensions
+
+### 2.8.11. Step Dimensions
+
+### 2.8.12. Hot Swappable Dimensions
+
+### 2.8.13. Abstract Generic Dimensions
+
+### 2.8.14. Audit Dimensions
+
+### 2.8.15. Late Arriving Dimensions
+
+## 2.9. Special Purpose Schemas
+
+### 2.9.1. Supertype and Subtype Schemas for Heterogeneous Products
+
+### 2.9.2. Real-Time Fact Tables
+
+### 2.9.3. Error Event Schemas
