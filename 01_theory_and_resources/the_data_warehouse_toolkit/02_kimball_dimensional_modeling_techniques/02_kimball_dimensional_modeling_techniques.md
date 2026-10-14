@@ -185,7 +185,7 @@ Some data may not have a recorded numeric fact, however the row of data itself c
 
 ### 2.2.9. Aggregate Fact Tables or OLAP Cubes
 
-Atomic fact tables usually are aggregated for performance purposes. This table should only be made for perfoemance purposes, and the bi users should always be exposed to the atomic grain fact table.
+Atomic fact tables usually are aggregated for performance purposes. This table should only be made for performance purposes, and the bi users should always be exposed to the atomic grain fact table.
 
 ### 2.2.10. Consolidated Fact Tables
 
@@ -195,31 +195,61 @@ Fact tables with the same grain level can be combined into one consolidated fact
 
 ### 2.3.1. Dimension Table Structure
 
+Every Dimension Table has a single primary key column. Dimension tables are usually wide, flat, and denormalized tables with many low cardinality text attributes.
+
+> The most powerful dimension are filled with verbose descriptions.
+
 ### 2.3.2. Dimension Surrogate Keys
+
+A Dimension Table has a single column that is used as key. The key itself cannot be operational system's natural key since it have duplicates when changes are being tracked. Therefore dimensional uses a generated integer sequence as the primary key, which is called as surrogate key.
 
 ### 2.3.3. Natural, Durable, and Supernatural Keys
 
+Operational keys (natural keys) may change as the business rule changes, therefore the DW/BI system needs its own key that will stay consistent (durable keys). Durable keys should be maintained by the DW/BI system and stay the same even if there are changes on operational systems.
+
 ### 2.3.4. Drilling Down
+
+Drilling down means adding a new dimension to the query. By using drill downs, user can get a more specific data aggregation.
 
 ### 2.3.5. Degenerate Dimensions
 
+Degenerate Dimensions are dimension that only have a primary key. Therefore the degenerate dimension is placed directly on the fact table, with the knoledge that there is no dims associated with it.
+
 ### 2.3.6. Denormalized Flattened Dimensions
+
+Since dimensions should not be normalized tables to prevent multiple hops while slicing. Normalized tables are flatten into a single dimension.
 
 ### 2.3.7. Multiple Hierarchies in Dimension
 
+Dimensions usualy contain hierarchy(e.g: date or location). It is okay for seperate hierarchies to be contained in one dimension table.
+
 ### 2.3.8. Flags and Indicators as Textual Attributes
+
+Abbreviations, flags, codes, and indicators should be suplemented in dimension tables with text containing the meaning of those messages.
 
 ### 2.3.9. Null Attributes in Dimensions
 
+Nulls on dimension tables should be avoided, therefore on cases where the dimension is not applicable or unknown to the data, it is reccomended to substitute the dimension with descriptive string such as unknown or not applicable.
+
 ### 2.3.10. Calendar Date Dimensions
+
+Calendar date dimensions are the table connected to every date column on facts. By using date dimensions, users are able to navigate through dates, months, year, special dates, and other date related attributes. Since date can be transformed to integers, we can use YYYYMMDD as the key for date dimensions.
 
 ### 2.3.11. Role-Playing Dimensions
 
+A single dimension can be referenced multiple times in a fact. For example a fact with multiple dates, in these cases it is reccomended to have seperate view for each date dimension.
+
 ### 2.3.12. Junk Dimensions
+
+Business processes can have a number of miscellaneous, low cardinality flags and indicator. Rather than making seperate dimensions, they can be combined together as a single junk dimension. This dimension should not contain a cartesian product of all the values, but the values that occur in the data.
 
 ### 2.3.13. Snowflaked Dimensions
 
+When a hierarchical dimension is normalized, it will result in multiple tables connected to the base dimension. This is known as a snoflake, it is not reccomended since it will be hard to understand and take longer to query. A flattened denormalized dimension contains the same information with faster query performance.
+
 ### 2.3.14. Outrigger Dimensions
+
+On some cases a dimension may reference to another dimension which is called an outrigger dimension, this is allowed on some cases. But it should be use sparingly, and use a star schema if possible. And in most cases, the correlations should be able to be demoted into the fact table where both dimensions is represented as a foreign key.
 
 ## 2.4. Integration via Conformed Dimensions
 
