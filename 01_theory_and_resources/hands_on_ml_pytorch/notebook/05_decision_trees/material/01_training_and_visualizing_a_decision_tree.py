@@ -32,6 +32,14 @@ def _():
     return DecisionTreeClassifier, load_iris
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    As an example lets train a decision tree on the iris dataset.
+    """)
+    return
+
+
 @app.cell
 def _(load_iris):
     iris = load_iris(as_frame=True)
@@ -45,6 +53,14 @@ def _(DecisionTreeClassifier, X_iris, y_iris):
     tree_clf = DecisionTreeClassifier(max_depth=2, random_state=42)
     tree_clf.fit(X_iris, y_iris)
     return (tree_clf,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    To see how the decison tree works we can visualize it using the graphviz library, specifically using `export_graphviz` function to make a `.dot` file.
+    """)
+    return
 
 
 @app.cell
@@ -97,7 +113,60 @@ def _(mo):
 
 
 @app.cell
-def _():
+def _(mo):
+    mo.md(r"""
+    To see how a decision tree work, we go from the root node through the child node and until to the leaf node.
+
+    1. The root asks if the petal length is less than 2.45
+       1. yes -> it is `setosa` flower
+       2. no -> is the petal width less than 1.75
+          1. yes -> it is `versicolor`
+          2. no -> it is `virginica`
+
+    > Since decision trees compare with exact values, they do not require any feature scaling or centering.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    These are the attributes of a node and their respective description:
+    - Samples: Node's samples counts how many training instance goes through that node.
+    - Gini
+
+      It stands for Gini Impurity which measures how many class a node apply. A node with gini=0 is a pure node which its condition only apply to one class. The higher the gini value is the more "impure" the node is.
+
+      $Equation$: Gini Impurity
+
+      $G_i = 1 - \sum^n_{k=1}p_{i,k}^2$
+
+      In this case:
+      - $G_i$ is the Gini Impurity of the $i^{th} node.
+      - $p_{i,k}$ is the ratio of k instances among the training instance in the $i^{th}$ node.
+
+       For example the depth-2 left node: $1 - (0/54)^2 – (49/54)^2 – (5/54)^2 ≈ 0.168$.
+
+    > Scikit-Learn uses the CART algorithm which produces binary trees (trees with two child nodes), however on other algorithms it is possible to have decision trees with more than two childs.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    One advantage of a decision tree is they are easy to interpret, we can see how they decide based on the conditions of each node, these kind of models are called *white box models*. On the other side, models like random forests and neural networks are considered as *black box models* since the reason behind their decisions are hard to explain.
+
+    The field of *Interpretable* ML aims at creating ML systems that can explain their decision in a way that humans can understand. This is important in many domains, for example this allows a doctor to review an ML algorithm's decision.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+
+    """)
     return
 
 
