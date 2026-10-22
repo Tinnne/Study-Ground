@@ -1,0 +1,16 @@
+
+[INFO] Running on: cpu
+Starting training...
+Epoch [01/25] -> Loss: 0.7401 | Accuracy: 50.37%
+Epoch [02/25] -> Loss: 0.6933 | Accuracy: 50.64%
+Traceback (most recent call last):
+  File "D:\MainFile\Study-Ground\01_theory_and_resources\exploring_libraries\wandb_test\main.py", line 71, in <module>
+    loss.backward()
+  File "D:\MainFile\Study-Ground\01_theory_and_resources\exploring_libraries\wandb_test\.venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "D:\MainFile\Study-Ground\01_theory_and_resources\exploring_libraries\wandb_test\.venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "D:\MainFile\Study-Ground\01_theory_and_resources\exploring_libraries\wandb_test\.venv\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

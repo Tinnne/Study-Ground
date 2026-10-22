@@ -1,0 +1,44 @@
+{
+  "os":  "Windows-11-10.0.26200-SP0",
+  "python":  "CPython 3.12.12",
+  "startedAt":  "2026-10-22T07:58:31.817091Z",
+  "program":  "D:\\MainFile\\Study-Ground\\01_theory_and_resources\\exploring_libraries\\wandb_test\\main.py",
+  "codePath":  "01_theory_and_resources\\exploring_libraries\\wandb_test\\main.py",
+  "codePathLocal":  "main.py",
+  "git":  {
+    "remote":  "https://github.com/Tinnne/Study-Ground",
+    "commit":  "bb987f5e87d5f823aa134a5fcece447386ece7e4"
+  },
+  "email":  "austin.kane1812@gmail.com",
+  "root":  "D:\\MainFile\\Study-Ground\\01_theory_and_resources\\exploring_libraries\\wandb_test",
+  "host":  "AustinPC",
+  "executable":  "D:\\MainFile\\Study-Ground\\01_theory_and_resources\\exploring_libraries\\wandb_test\\.venv\\Scripts\\python.exe",
+  "cpu_count":  6,
+  "cpu_count_logical":  12,
+  "gpu":  "NVIDIA GeForce RTX 4060",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "2048390066176",
+      "used":  "2012895010816"
+    }
+  },
+  "memory":  {
+    "total":  "33915052032"
+  },
+  "cpu":  {
+    "model":  "AMD Ryzen 5 7500F 6-Core Processor"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce RTX 4060",
+      "memoryTotal":  "8585740288",
+      "cudaCores":  3072,
+      "architecture":  "Ada",
+      "uuid":  "GPU-949cce1a-cdb4-0cb1-7e66-e9d1f07a701f",
+      "pciBusId":  "00000000:01:00.0"
+    }
+  ],
+  "cudaVersion":  "13.4",
+  "writerId":  "01a1629e-6b8d-783c-b0b0-c33bddd77920"
+}

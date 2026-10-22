@@ -1,0 +1,11 @@
+[project]
+name = "wandb-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.6",
+    "torch>=2.14.1",
+    "wandb>=0.31.0",
+]

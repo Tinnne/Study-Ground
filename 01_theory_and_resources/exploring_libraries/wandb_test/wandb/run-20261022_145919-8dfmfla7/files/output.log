@@ -1,0 +1,28 @@
+
+[INFO] Running on: cpu
+Starting training...
+Epoch [01/25] -> Loss: 0.7254 | Accuracy: 49.76%
+Epoch [02/25] -> Loss: 0.6932 | Accuracy: 50.55%
+Epoch [03/25] -> Loss: 0.6929 | Accuracy: 51.58%
+Epoch [04/25] -> Loss: 0.6918 | Accuracy: 51.61%
+Epoch [05/25] -> Loss: 0.6902 | Accuracy: 51.87%
+Epoch [06/25] -> Loss: 0.6859 | Accuracy: 52.69%
+Epoch [07/25] -> Loss: 0.6787 | Accuracy: 54.24%
+Epoch [08/25] -> Loss: 0.6670 | Accuracy: 55.57%
+Epoch [09/25] -> Loss: 0.6547 | Accuracy: 56.59%
+Epoch [10/25] -> Loss: 0.6458 | Accuracy: 57.42%
+Epoch [11/25] -> Loss: 0.6338 | Accuracy: 58.70%
+Epoch [12/25] -> Loss: 0.6196 | Accuracy: 59.88%
+Epoch [13/25] -> Loss: 0.6123 | Accuracy: 60.48%
+Epoch [14/25] -> Loss: 0.5999 | Accuracy: 61.63%
+Epoch [15/25] -> Loss: 0.5873 | Accuracy: 62.46%
+Epoch [16/25] -> Loss: 0.5878 | Accuracy: 62.63%
+Epoch [17/25] -> Loss: 0.5762 | Accuracy: 63.63%
+Epoch [18/25] -> Loss: 0.5661 | Accuracy: 64.35%
+Epoch [19/25] -> Loss: 0.5587 | Accuracy: 65.05%
+Epoch [20/25] -> Loss: 0.5516 | Accuracy: 65.56%
+Epoch [21/25] -> Loss: 0.5453 | Accuracy: 66.10%
+Epoch [22/25] -> Loss: 0.5376 | Accuracy: 66.74%
+Epoch [23/25] -> Loss: 0.5308 | Accuracy: 66.97%
+Epoch [24/25] -> Loss: 0.5237 | Accuracy: 67.39%
+Epoch [25/25] -> Loss: 0.5179 | Accuracy: 67.82%
