@@ -20,8 +20,9 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
+    import numpy as np
     import pandas as pd
 
     import matplotlib.pyplot as plt
@@ -29,7 +30,14 @@ def _():
     from sklearn.datasets import load_iris
     from sklearn.tree import DecisionTreeClassifier
 
-    return DecisionTreeClassifier, load_iris
+    return DecisionTreeClassifier, load_iris, np, plt
+
+
+@app.cell
+def _():
+    import sklearn
+    sklearn.set_config(display="text")
+    return
 
 
 @app.cell(hide_code=True)
@@ -75,7 +83,7 @@ def _(iris, tree_clf):
         rounded=True,
         filled=True
     )
-    return
+    return (export_graphviz,)
 
 
 @app.cell(hide_code=True)
@@ -101,7 +109,7 @@ def _():
     from graphviz import Source
 
     Source.from_file("iris_tree.dot")
-    return
+    return (Source,)
 
 
 @app.cell(hide_code=True)
@@ -219,12 +227,174 @@ def _(mo):
     mo.md(r"""
     ## Gini Impurity or Entropy?
 
-    Other than the Gini Impurity, Entropy Impurity can also be used as the `criterion hyperparameter`. Entropy it self measures molecular disorder. When the molecules are well ordered entropy is 0. In Machine Learning, Entropy is frequently used as an impurity measure.
+    Other than the Gini Impurity, Entropy Impurity can also be used as the `criterion hyperparameter`. Entropy it self measures molecular disorder. When the molecules are well ordered entropy is 0. In Machine Learning, Entropy is frequently used as an impurity measure. When it contains instance of only one class, the entropy zero.
+
+    $Equation$: Entropy
+
+    $H_i = -\sum_{\substack{k=1 \\ p_{i,k} \neq 0}}^{n} p_{i,k} \log_2\left(p_{i,k}\right)$
+
+    Compared with Gini Impurity, Entropy Impurity actually lead to similar tress. However Gini Impurity is faster to compute, therefore a good default. Entropy also have its advantage, producing a more balanced tree while gini tends to isolat the most frequent class on its own branch.
     """)
     return
 
 
 @app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Regularization Hyperparameters
+
+    Decision tres make very few assumption about the training data (as opposed to linear models which assume the data is linear, for example). When left unconstrained, the tree will adapt to the training data, very closely making it prone to overfitting. Such models are known as non-parametric model, not because they have no parameters but because the number of parameter could increase as the training go. On the other side, parametric model has a predetermined amount of parameters, which limit its degree of freedom making it less prone to overfitting.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    To reduce the risk of a decision tree overfitting, we apply regularization to it. The regularization of a decision tree depends on the algorithm being used. One general regularization is max_depth which limits the maximum depth of the decision tree.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The `DecisionTreeCassifier` class has a few parameters that restrinc the shape of the tree:
+    - max_features: Maximum number of features that are evaluated at each node.
+    - max_leaf_nodes: Maximum number of leaf nodes.
+    - min_samples_split: Minimum number of samples a node must have before it can split.
+    - min_samples_leaf: Minimum number of sample a leaf node must have to be created.
+    - min_weight_fraction_leaf: Same as min samples leaf but expressed as a fraction of the total number of weighted instance.
+    - min_impurity_decrease: Only split a node if this split reduces impurity this by amount.
+    - ccp_alpha: Controls the *minimal cost-complexity pruning* (MCPP). Which means pruning the tree if it does not reduce impurity enough compared to the number of trees
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    To limit the model's complexity we increase min_* hyperparameters or cpp_alpha, or decrease max_* hyperparameters.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Lets test regularization on the moons dataset: a toy dataset for binary classification, with the data shaped as two interleaving cresent moons.
+    """)
+    return
+
+
+@app.cell
+def _(DecisionTreeClassifier):
+    from sklearn.datasets import make_moons
+
+    X_moons, y_moons = make_moons(n_samples=250, noise=0.2, random_state=42)
+
+    tree_clf1 = DecisionTreeClassifier(random_state=42)
+    tree_clf2 = DecisionTreeClassifier(min_samples_leaf=5, random_state=42)
+    tree_clf1.fit(X_moons, y_moons)
+    tree_clf2.fit(X_moons, y_moons)
+    return X_moons, make_moons, tree_clf1, tree_clf2, y_moons
+
+
+@app.cell(hide_code=True)
+def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
+    # Difference of clf1 and clf2
+
+    def plot_decision_boundary(clf, X, y, axes, cmap):
+        x1, x2 = np.meshgrid(np.linspace(axes[0], axes[1], 100),
+                             np.linspace(axes[2], axes[3], 100))
+        X_new = np.c_[x1.ravel(), x2.ravel()]
+        y_pred = clf.predict(X_new).reshape(x1.shape)
+
+        plt.contourf(x1, x2, y_pred, alpha=0.3, cmap=cmap)
+        plt.contour(x1, x2, y_pred, cmap="Greys", alpha=0.8)
+        colors = {"Wistia": ["#78785c", "#c47b27"], "Pastel1": ["red", "blue"]}
+        markers = ("o", "^")
+        for idx in (0, 1):
+            plt.plot(X[:, 0][y == idx], X[:, 1][y == idx],
+                     color=colors[cmap][idx], marker=markers[idx], linestyle="none")
+        plt.axis(axes)
+        plt.xlabel(r"$x_1$")
+        plt.ylabel(r"$x_2$", rotation=0)
+
+    fig, axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
+    plt.sca(axes[0])
+    plot_decision_boundary(tree_clf1, X_moons, y_moons,
+                           axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
+    plt.title("No restrictions")
+    plt.sca(axes[1])
+    plot_decision_boundary(tree_clf2, X_moons, y_moons,
+                           axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
+    plt.title(f"min_samples_leaf = {tree_clf2.min_samples_leaf}")
+    plt.ylabel("")
+
+    plt.show()
+    return
+
+
+@app.cell
+def _(make_moons, tree_clf1, tree_clf2):
+    X_moons_test, y_moons_test = make_moons(n_samples=1000, noise=0.2, random_state=43)
+
+    print(f"tree_clf1 accuracy: {tree_clf1.score(X_moons_test, y_moons_test)}")
+    print(f"tree_clf2 accuracy: {tree_clf2.score(X_moons_test, y_moons_test)}")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    As we can see based on the chart and the model's performance, the unregularized model, is overfitting on the training set which result in a lower accuracy on the test set.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Regression
+
+    Decision trees are also capable of perfoeming regressin tasks, while linear regression is only able to fit linear data, decision trees can fit all sort if complex datasets.
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    from sklearn.tree import DecisionTreeRegressor
+
+    _rng = np.random.default_rng(seed=42)
+    X_quad = _rng.random((200, 1)) - 0.5
+    y_quad = X_quad * 2 + 0.025 * _rng.standard_normal((200, 1))
+    return DecisionTreeRegressor, X_quad, y_quad
+
+
+@app.cell
+def _(DecisionTreeRegressor, X_quad, y_quad):
+    tree_reg = DecisionTreeRegressor(max_depth=2, random_state=42)
+    tree_reg.fit(X_quad, y_quad)
+    return (tree_reg,)
+
+
+@app.cell(hide_code=True)
+def _(Source, export_graphviz, tree_reg):
+    # Visualize the tree
+    export_graphviz(
+        tree_reg,
+        out_file="my_regression_tree.dot",
+        feature_names=["x1"],
+        rounded=True,
+        filled=True
+    )
+    Source.from_file("my_regression_tree.dot")
+    return
+
+
+@app.cell
 def _(mo):
     mo.md(r"""
 
