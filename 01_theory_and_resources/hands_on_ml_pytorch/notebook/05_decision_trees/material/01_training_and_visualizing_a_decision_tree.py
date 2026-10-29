@@ -86,24 +86,6 @@ def _(iris, tree_clf):
     return (export_graphviz,)
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    since i'm having issues with graphviz not detecting, i state it explicitly here
-    """)
-    return
-
-
-@app.cell
-def _():
-    import os
-
-    graphviz_bin_path = r"C:\Program Files\Graphviz\bin"
-    if graphviz_bin_path not in os.environ["PATH"]:
-        os.environ["PATH"] += os.pathsep + graphviz_bin_path
-    return
-
-
 @app.cell
 def _():
     from graphviz import Source
@@ -397,7 +379,7 @@ def _(Source, export_graphviz, tree_reg):
 @app.cell
 def _(mo):
     mo.md(r"""
-
+ 
     """)
     return
 
