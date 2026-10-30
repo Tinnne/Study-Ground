@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.25.2"
 app = marimo.App()
 
 
@@ -20,7 +20,7 @@ def _(mo):
     return
 
 
-@app.cell(hide_code=True)
+@app.cell
 def _():
     import numpy as np
     import pandas as pd
@@ -86,12 +86,48 @@ def _(iris, tree_clf):
     return (export_graphviz,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     from graphviz import Source
 
     Source.from_file("iris_tree.dot")
     return (Source,)
+
+
+@app.cell
+def _(DecisionTreeClassifier, X_iris, iris, np, plt, tree_clf, y_iris):
+    # extra code – just formatting details
+
+    from matplotlib.colors import ListedColormap
+    custom_cmap = ListedColormap(['#fafab0', '#9898ff', '#a0faa0'])
+    plt.figure(figsize=(8, 4))
+
+    _lengths, _widths = np.meshgrid(np.linspace(0, 7.2, 100), np.linspace(0, 3, 100))
+    X_iris_all = np.c_[_lengths.ravel(), _widths.ravel()]
+    _y_pred = tree_clf.predict(X_iris_all).reshape(_lengths.shape)
+    plt.contourf(_lengths, _widths, _y_pred, alpha=0.3, cmap=custom_cmap)
+    for _idx, (_name, _style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
+        plt.plot(X_iris[:, 0][y_iris == _idx], X_iris[:, 1][y_iris == _idx],
+                 _style, label=f"Iris {_name}")
+
+    # extra code – this section beautifies Figure 5–2
+    _tree_clf_deeper = DecisionTreeClassifier(max_depth=3, random_state=42)
+    _tree_clf_deeper.fit(X_iris, y_iris)
+    _th0, _th1, _th2a, _th2b = _tree_clf_deeper.tree_.threshold[[0, 2, 3, 6]]
+    plt.xlabel("Petal length (cm)")
+    plt.ylabel("Petal width (cm)")
+    plt.plot([_th0, _th0], [0, 3], "k-", linewidth=2)
+    plt.plot([_th0, 7.2], [_th1, _th1], "k--", linewidth=2)
+    plt.plot([_th2a, _th2a], [0, _th1], "k:", linewidth=2)
+    plt.plot([_th2b, _th2b], [_th1, 3], "k:", linewidth=2)
+    plt.text(_th0 - 0.05, 1.0, "Depth=0", horizontalalignment="right", fontsize=15)
+    plt.text(3.2, _th1 + 0.02, "Depth=1", verticalalignment="bottom", fontsize=13)
+    plt.text(_th2a + 0.05, 0.5, "(Depth=2)", fontsize=11)
+    plt.axis([0, 7.2, 0, 3])
+    plt.legend()
+
+    plt.show()
+    return X_iris_all, custom_cmap
 
 
 @app.cell(hide_code=True)
@@ -303,19 +339,19 @@ def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
         plt.xlabel(r"$x_1$")
         plt.ylabel(r"$x_2$", rotation=0)
 
-    fig, axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
-    plt.sca(axes[0])
+    _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
+    plt.sca(_axes[0])
     plot_decision_boundary(tree_clf1, X_moons, y_moons,
                            axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
     plt.title("No restrictions")
-    plt.sca(axes[1])
+    plt.sca(_axes[1])
     plot_decision_boundary(tree_clf2, X_moons, y_moons,
                            axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
     plt.title(f"min_samples_leaf = {tree_clf2.min_samples_leaf}")
     plt.ylabel("")
 
     plt.show()
-    return
+    return (plot_decision_boundary,)
 
 
 @app.cell
@@ -340,7 +376,7 @@ def _(mo):
     mo.md(r"""
     ## Regression
 
-    Decision trees are also capable of perfoeming regressin tasks, while linear regression is only able to fit linear data, decision trees can fit all sort if complex datasets.
+    Decision trees are also capable of performing regressin tasks, while linear regression is only able to fit linear data, decision trees can fit all sort if complex datasets.
     """)
     return
 
@@ -351,7 +387,7 @@ def _(np):
 
     _rng = np.random.default_rng(seed=42)
     X_quad = _rng.random((200, 1)) - 0.5
-    y_quad = X_quad * 2 + 0.025 * _rng.standard_normal((200, 1))
+    y_quad = X_quad ** 2 + 0.025 * _rng.standard_normal((200, 1))
     return DecisionTreeRegressor, X_quad, y_quad
 
 
@@ -367,16 +403,238 @@ def _(Source, export_graphviz, tree_reg):
     # Visualize the tree
     export_graphviz(
         tree_reg,
-        out_file="my_regression_tree.dot",
+        out_file="regression_tree.dot",
         feature_names=["x1"],
         rounded=True,
         filled=True
     )
-    Source.from_file("my_regression_tree.dot")
+    Source.from_file("regression_tree.dot")
     return
 
 
 @app.cell
+def _(mo):
+    mo.md(r"""
+    The tree will look very similar to the tree used for classicication, however the tree returns a value for the instance instead of a class for the instance.
+    """)
+    return
+
+
+@app.cell
+def _(DecisionTreeRegressor, X_quad, y_quad):
+    tree_reg2 = DecisionTreeRegressor(max_depth=3, random_state=42)
+    tree_reg2.fit(X_quad, y_quad)
+    return (tree_reg2,)
+
+
+@app.cell(hide_code=True)
+def _(X_quad, np, plt, tree_reg, tree_reg2, y_quad):
+    # Decision Tree Regression Result
+
+    def plot_regression_predictions(tree_reg, X, y, axes=[-0.5, 0.5, -0.05, 0.25]):
+        x1 = np.linspace(axes[0], axes[1], 500).reshape(-1, 1)
+        y_pred = tree_reg.predict(x1)
+        plt.axis(axes)
+        plt.xlabel("$x_1$")
+        plt.plot(X, y, "b.")
+        plt.plot(x1, y_pred, "r.-", linewidth=2, label=r"$\hat{y}$")
+
+    _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
+    plt.sca(_axes[0])
+    plot_regression_predictions(tree_reg, X_quad, y_quad)
+
+    _th0, _th1a, _th1b = tree_reg.tree_.threshold[[0, 1, 4]]
+    for _split, _style in ((_th0, "k-"), (_th1a, "k--"), (_th1b, "k--")):
+        plt.plot([_split, _split], [-0.05, 0.25], _style, linewidth=2)
+    plt.text(_th0, 0.16, "Depth=0", fontsize=15)
+    plt.text(_th1a + 0.01, -0.01, "Depth=1", horizontalalignment="center", fontsize=13)
+    plt.text(_th1b + 0.01, -0.01, "Depth=1", fontsize=13)
+    plt.ylabel("$y$", rotation=0)
+    plt.legend(loc="upper center", fontsize=16)
+    plt.title("max_depth=2")
+
+    plt.sca(_axes[1])
+    th2s = tree_reg2.tree_.threshold[[2, 5, 9, 12]]
+    plot_regression_predictions(tree_reg2, X_quad, y_quad)
+    for _split, _style in ((_th0, "k-"), (_th1a, "k--"), (_th1b, "k--")):
+        plt.plot([_split, _split], [-0.05, 0.25], _style, linewidth=2)
+    for _split in th2s:
+        plt.plot([_split, _split], [-0.05, 0.25], "k:", linewidth=1)
+    plt.text(th2s[2] + 0.01, 0.15, "Depth=2", fontsize=13)
+    plt.title("max_depth=3")
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: CART Cost Function for Regression
+
+
+    $J(k,t_k) = \frac{m_{left}}{m}\text{MSE}_{left} + \frac{m_{right}}{m}\text{MSE}_{right}
+    \hspace{0.5cm}\text{where}
+    \begin{cases}
+    \text{MSE}_{\text{node}} = \dfrac{\sum_{i \in \text{node}} \left( \hat{y}_{\text{node}} - y^{(i)} \right)^2}{m_{\text{node}}} \\[2ex]
+    \hat{y}_{\text{node}} = \dfrac{\sum_{i \in \text{node}} y^{(i)}}{m_{\text{node}}}
+    \end{cases}$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Sensitivity to Axix Orientation
+
+    Decision trees are relatively easy to understand, simple to use, versatile, and powerful. however, they do have a few limations. First, decision trees love orthogonal decision boundaries, which makes them sensitive to data orientation.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(DecisionTreeClassifier, np, plot_decision_boundary, plt):
+    # Decision Tree Sensitivity to Axis Orientation
+
+    _rng = np.random.default_rng(seed=42)
+    _X_square = _rng.random((100, 2)) - 0.5
+    _y_square = (_X_square[:, 0] > 0).astype(np.int64)
+
+    _angle = np.pi / 4  # 45 degrees
+    _rotation_matrix = np.array([[np.cos(_angle), -np.sin(_angle)],
+                                [np.sin(_angle), np.cos(_angle)]])
+    _X_rotated_square = _X_square.dot(_rotation_matrix)
+
+    _tree_clf_square = DecisionTreeClassifier(random_state=42)
+    _tree_clf_square.fit(_X_square, _y_square)
+    _tree_clf_rotated_square = DecisionTreeClassifier(random_state=42)
+    _tree_clf_rotated_square.fit(_X_rotated_square, _y_square)
+
+    _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
+    plt.sca(_axes[0])
+    plot_decision_boundary(_tree_clf_square, _X_square, _y_square,
+                           axes=[-0.7, 0.7, -0.7, 0.7], cmap="Pastel1")
+    plt.sca(_axes[1])
+    plot_decision_boundary(_tree_clf_rotated_square, _X_rotated_square, _y_square,
+                           axes=[-0.7, 0.7, -0.7, 0.7], cmap="Pastel1")
+    plt.ylabel("")
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    One way to handle this problem is to scale the data and the apply a PCA (Principal Component Analysis) transformation. It works by rotating the data that it reduces correlation between features, which often (not always) makes things easier for trees.
+    """)
+    return
+
+
+@app.cell
+def _(DecisionTreeClassifier, X_iris, y_iris):
+    from sklearn.decomposition import PCA
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    pca_pipeline = make_pipeline(StandardScaler(), PCA())
+    X_iris_rotated = pca_pipeline.fit_transform(X_iris)
+    tree_clf_pca = DecisionTreeClassifier(max_depth=2, random_state=42)
+    tree_clf_pca.fit(X_iris_rotated, y_iris)
+    return X_iris_rotated, tree_clf_pca
+
+
+@app.cell(hide_code=True)
+def _(X_iris_rotated, custom_cmap, iris, np, plt, tree_clf_pca, y_iris):
+    # Decision Tree with PCA
+    plt.figure(figsize=(8, 4))
+
+    _axes = [-2.2, 2.4, -0.6, 0.7]
+    _z0s, _z1s = np.meshgrid(np.linspace(_axes[0], _axes[1], 100),
+                           np.linspace(_axes[2], _axes[3], 100))
+    _X_iris_pca_all = np.c_[_z0s.ravel(), _z1s.ravel()]
+    _y_pred = tree_clf_pca.predict(_X_iris_pca_all).reshape(_z0s.shape)
+
+    plt.contourf(_z0s, _z1s, _y_pred, alpha=0.3, cmap=custom_cmap)
+    for _idx, (_name, _style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
+        plt.plot(X_iris_rotated[:, 0][y_iris == _idx],
+                 X_iris_rotated[:, 1][y_iris == _idx],
+                 _style, label=f"Iris {_name}")
+
+    plt.xlabel("$z_1$")
+    plt.ylabel("$z_2$", rotation=0)
+    _th1, _th2 = tree_clf_pca.tree_.threshold[[0, 2]]
+    plt.plot([_th1, _th1], _axes[2:], "k-", linewidth=2)
+    plt.plot([_th2, _th2], _axes[2:], "k--", linewidth=2)
+    plt.text(_th1 - 0.01, _axes[2] + 0.05, "Depth=0",
+             horizontalalignment="right", fontsize=15)
+    plt.text(_th2 - 0.01, _axes[2] + 0.05, "Depth=1",
+             horizontalalignment="right", fontsize=13)
+    plt.axis(_axes)
+    plt.legend(loc=(0.32, 0.67))
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Decision Trees Have a High Variance
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(
+    DecisionTreeClassifier,
+    X_iris,
+    X_iris_all,
+    custom_cmap,
+    iris,
+    np,
+    plt,
+    y_iris,
+):
+    # extra code – this cell generates Figure 5–9
+
+    _tree_clf_tweaked = DecisionTreeClassifier(max_depth=2, random_state=40)
+    _tree_clf_tweaked.fit(X_iris, y_iris)
+
+    _lengths, _widths = np.meshgrid(np.linspace(0, 7.2, 100), np.linspace(0, 3, 100))
+
+    plt.figure(figsize=(8, 4))
+    y_pred = _tree_clf_tweaked.predict(X_iris_all).reshape(_lengths.shape)
+    plt.contourf(_lengths, _widths, y_pred, alpha=0.3, cmap=custom_cmap)
+
+    for _idx, (name, style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
+        plt.plot(X_iris[:, 0][y_iris == _idx], X_iris[:, 1][y_iris == _idx],
+                 style, label=f"Iris {name}")
+
+    th0, th1 = _tree_clf_tweaked.tree_.threshold[[0, 2]]
+    plt.plot([0, 7.2], [th0, th0], "k-", linewidth=2)
+    plt.plot([0, 7.2], [th1, th1], "k--", linewidth=2)
+    plt.text(1.8, th0 + 0.05, "Depth=0", verticalalignment="bottom", fontsize=15)
+    plt.text(2.3, th1 + 0.05, "Depth=1", verticalalignment="bottom", fontsize=13)
+    plt.xlabel("Petal length (cm)")
+    plt.ylabel("Petal width (cm)")
+    plt.axis([0, 7.2, 0, 3])
+    plt.legend()
+
+    plt.show()
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    Now the issue for a decision tree is that they have a high variance. small changes on the hyperparameter would result in a different model. And since scikit-learn uses a stochastic algorithm, retraining the same decision tree with the same training set may result in a different model.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
  
