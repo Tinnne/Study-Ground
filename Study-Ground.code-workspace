@@ -6,15 +6,15 @@
     },
     {
       "name": "(01) Explore Libraries",
-      "path": "01_theory_and_resources/exploring_libraries",
+      "path": "01_python_foundations/exploring_libraries",
     },
     {
       "name": "(01) HOMLP",
-      "path": "01_theory_and_resources/hands_on_ml_pytorch",
+      "path": "05_machine_learning/hands_on_ml_pytorch",
     },
     {
       "name": "(01) DW Toolkit",
-      "path": "01_theory_and_resources/the_data_warehouse_toolkit",
+      "path": "04_data_engineering/the_data_warehouse_toolkit",
     },
   ],
   "settings": {
