@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "name": "Study-Ground (Root)",
+      "path": ".",
+    },
+    {
+      "name": "(01) Explore Libraries",
+      "path": "01_theory_and_resources/exploring_libraries",
+    },
+    {
+      "name": "(01) HOMLP",
+      "path": "01_theory_and_resources/hands_on_ml_pytorch",
+    },
+    {
+      "name": "(01) DW Toolkit",
+      "path": "01_theory_and_resources/the_data_warehouse_toolkit",
+    },
+  ],
+  "settings": {
+    "python.analysis.useLibraryCodeForTypes": true,
+    "kedro.kedroProjectPath": "d:/MainFile/Study-Ground/01_theory_and_resources/exploring_libraries/kedro_test/spaceflights",
+  },
+}
