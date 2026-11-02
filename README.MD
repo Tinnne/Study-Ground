@@ -2,21 +2,34 @@
 
 My central monorepo for tracking machine learning models, programming paradigms, and data pipelines.
 
-## Project Structure
+## Top-level
 
-* **`01_theory_and_resources/`**: Courses, tutorials, and general programming textbooks.
-* **`02_foundational_math/`**: Linear algebra, calculus, and fundamental math implementations (e.g., SVD image compression).
-* **`03_machine_learning/`**: Practical modeling, pipelines, and library play sandboxes (Polars, Streamlit, etc.).
-* **`04_databases_and_dsa/`**: Database design, SQL query practice, OOP, and LeetCode.
-* **`05_generative_ai/`**: Exploring LLM APIs, agentic frameworks, and prompt engineering.
-* **`06_visualization_and_bi/`**: Data communication, D3.js, and Power BI.
-* **`07_sandbox_and_automation/`**: Automation scripts and minor pet projects.
+```
+Study-Ground/
+├── 01_python_foundations     # Core Python, clean code, and tooling/library experiments
+├── 02_math                   # Math concepts studied and applied in code
+├── 03_algo_and_ds            # Algorithms, data structures, and problem-solving practice
+├── 04_data_engineering       # Databases, warehousing, modeling, and pipelines
+├── 05_machine_learning       # Classical ML, deep learning, and modern AI courses
+├── 06_mlops_and_cloud        # Deploying, tracking, and operating ML on cloud platforms
+├── 07_visualization_and_bi   # Data visualization, dashboards, and BI tooling
+├── COMMITS.MD                # Commit message conventions
+├── LICENSE                   # Repo license
+├── README.MD                 # Repo overview and structure
+├── ruff.toml                 # Shared lint and format config
+└── Study-Ground.code-workspace  # VS Code workspace settings
+```
+## How each project is organized
 
-## Local Development
+Every project separates material that is **not mine** from material that is **mine**:
 
-This repository uses **`uv`** for modern Python packaging.
-Dependencies are kept isolated inside their respective project directories. To run any sub-project:
+```
+<project>/
+├── README.md        # source link, status, key takeaways
+├── reference/       # upstream material (course repos, book files). Never edited.
+├── notebooks/       # my python notebooks: exercises, experiments, solutions
+├── pyproject.toml   # project dependencies
+└── uv.lock
+```
 
-```bash
-cd path/to/project/folder
-uv run main.py
+Not every project has every folder. A project only gets it once there is something to put in them.
