@@ -1,0 +1,324 @@
+import marimo
+
+__generated_with = "0.25.2"
+app = marimo.App()
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # Chapter 6: Ensemble Learning and Random Forest
+    When we ask a complex question to a thousand people, usually the aggregate answer will be better than asking an exps is called as *wisdom of the crowd*. Similarly, if we aggregate the predictions of a group of predictors, we will often get better predictions than a single predictor. A group of predictors is called an ensemle, making the method called *Ensemble Learning*.
+
+    Ensemble methods are usually used near the end of a project, since we need to build good predictors first, then combine them into a better predictor. There are downsides of an ensemble model:
+    - It requires more computing resources;
+    - It can be more complex to deploy and manage;
+    - The predictiona are harder to interpret.
+    However usually the pros outweight the cons making ensemble learning really popular.
+
+    This chapter will discuss several of the most popular ensemble methods such as voting classifiers, bagging and pasting ensembles, random forests, boosting, and stacking ensembles.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Voting Classifiers
+
+    After trying out a few models, we have multiple models with a similar performance
+
+    ![Diverse Classifier](images/01_diverse_classifiers.png)
+
+    A simple way to create an even better classifier is to aggregate the predictions of each classifier. The class that gets the most votes is the ensemble's prediction. This is called as a *hard voting classifier*
+
+    ![Voting Classifiers](images/02_voting_classifiers.png)
+
+    Often times the ensemble classifier would achieve a higher accuracy than the best classifier in the ensemble.
+
+    > Ensemble methods work best when the predictors are independent. One way to get diverse classifiers is to train them using different algorithms.
+
+    Scikit-Learn provides a VotingClassifier class that's quite easy to use.
+    """)
+    return
+
+
+@app.cell
+def _():
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    SEED = 42
+    return SEED, np, plt
+
+
+@app.cell
+def _(SEED):
+    from sklearn.datasets import make_moons
+    from sklearn.ensemble import RandomForestClassifier, VotingClassifier
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.svm import SVC
+
+    X, y = make_moons(n_samples=500, noise=0.3, random_state=SEED)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=SEED)
+
+    voting_clf = VotingClassifier(
+        estimators=[
+            ("lr", LogisticRegression(random_state=SEED)),
+            ("rf", RandomForestClassifier(random_state=SEED)),
+            ("svc", SVC(random_state=SEED)),
+        ]
+    )
+
+    voting_clf.fit(X_train, y_train)
+    return X_test, X_train, voting_clf, y_test, y_train
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    When we fit a `VotingClassifier`, it clones every estimator and fits the clone. The original are accessible through `estimators` attribute, and we use the `estimators_` attribute for the cloned estimator. To also access the estimator names, we use the `named_estimators` or `named_estimators_` attribute
+    """)
+    return
+
+
+@app.cell
+def _(X_test, voting_clf, y_test):
+    for name, clf in voting_clf.named_estimators_.items():
+        print(f"{name} = {clf.score(X_test, y_test):.2%}")
+    return
+
+
+@app.cell
+def _(X_test, voting_clf):
+    print(f"Voting Classifier Result\t: {voting_clf.predict(X_test[:1])}")
+    print(
+        f"Each Predictor Result\t\t:{[clf.predict(X_test[:1]) for clf in voting_clf.estimators_]}"
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    From the results above we can see that the model is doing a hard voting. Two models vote 1 and 1 model vote 0, resulting in the final vote of 1.
+    """)
+    return
+
+
+@app.cell
+def _(X_test, voting_clf, y_test):
+    voting_clf.score(X_test, y_test)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    And we can see it here, that the final model performs better than all the individual predictor. While each predictor is in the 86 to 89% range, the final model accuracy is 91%.
+
+    What we currently use is hard voting, where it takes the most voted class as the final prediction. Another method is *soft voting*, it uses the class probability from each prodictor. This means a more confident estimation will be weighted more compared to a less confident estimation. This will usually result in a better model. However, we must ensure that every predictor is able to estimate class probability.
+    """)
+    return
+
+
+@app.cell
+def _(X_test, X_train, voting_clf, y_test, y_train):
+    voting_clf.voting = "soft"
+    voting_clf.named_estimators["svc"].probability = True
+    voting_clf.fit(X_train, y_train)
+    voting_clf.score(X_test, y_test)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see here that only by changing the voting system from Hard to Soft voting we get another bump on the model's performance.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Bagging and Pasting
+
+    ![random sampling](images/03_random_train_set_sampling.png)
+
+    One way to get a diverse set of predictors is to use different training algorithms. Another way is to use different subsets of the training set. When sampling is performed with replacement it is bagging, without it is pasting.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    In practice ensemble often ends up with similar bias, but a lower variance than a single predictor. Therefore it works best with high-variance and low-bias models (e.g., ensembles of decision trees not ensembles of linear regressors)
+
+    > Use bagging when the data is noisy or the model is prone to overfitting. otherwise prefer pasting as it avoids redundancy, making the model more computationally efficient.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Bagging and Pasting in Scikit-Learn
+
+    Scikit-Learn offers a simple API for both baggin and pasting, the `BaggingClassifier` class.
+    """)
+    return
+
+
+@app.cell
+def _(SEED, X_train, y_train):
+    from sklearn.ensemble import BaggingClassifier
+    from sklearn.tree import DecisionTreeClassifier
+
+    bag_clf = BaggingClassifier(
+        DecisionTreeClassifier(),
+        n_estimators=500,
+        max_samples=100,
+        n_jobs=-1,
+        # bootstrap=False, # Set this to change the mode to pasting
+        random_state=SEED,
+    )
+    bag_clf.fit(X_train, y_train)
+    return BaggingClassifier, DecisionTreeClassifier, bag_clf
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    > A BaggingClassifier automatically performs soft voting instead of hard voting if the base classifier can estimate class probabilities
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(DecisionTreeClassifier, X_train, bag_clf, np, plt, y_train):
+    # Comparison of Decision Tree w/wo Bagging
+
+    def plot_decision_boundary(clf, X, y, alpha=1.0):
+        axes = [-1.5, 2.4, -1, 1.5]
+        x1, x2 = np.meshgrid(
+            np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100)
+        )
+        X_new = np.c_[x1.ravel(), x2.ravel()]
+        y_pred = clf.predict(X_new).reshape(x1.shape)
+
+        plt.contourf(x1, x2, y_pred, alpha=0.3 * alpha, cmap="Wistia")
+        plt.contour(x1, x2, y_pred, cmap="Greys", alpha=0.8 * alpha)
+        colors = ["#78785c", "#c47b27"]
+        markers = ("o", "^")
+        for idx in (0, 1):
+            plt.plot(
+                X[:, 0][y == idx],
+                X[:, 1][y == idx],
+                color=colors[idx],
+                marker=markers[idx],
+                linestyle="none",
+            )
+        plt.axis(axes)
+        plt.xlabel(r"$x_1$")
+        plt.ylabel(r"$x_2$", rotation=0)
+
+    _tree_clf = DecisionTreeClassifier(random_state=42)
+    _tree_clf.fit(X_train, y_train)
+
+    _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
+    plt.sca(_axes[0])
+    plot_decision_boundary(_tree_clf, X_train, y_train)
+    plt.title("Decision Tree")
+    plt.sca(_axes[1])
+    plot_decision_boundary(bag_clf, X_train, y_train)
+    plt.title("Decision Trees with Bagging")
+    plt.ylabel("")
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    From the chart above we can see that bagging overall results in a better model. The ensemble's predictions has a comparable bias, however a smaller variance. (makes roughly the same amount of error, however the decision boundary is less irregular)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Out-of-Bag Evaluation
+
+    With bagging some training instances mau be sampled serveral times, while others may not be sample at all. Default `BaggingClassifier`  samples *m* training instances. With this process it can be proven mathematically that only about 63% of the training instances are sampled on average for each predictor. The remaining 37% which is not sampled are called out-of-bag (OOB) instances.
+
+    A bagging ensemble can be evaluated using OOB instances without the need for a seperate validaton set. With enough estimators, each instance will be an OOB instance for multiple estimators. Which means that those estimators can be used to make a fair ensemble prediction for that instance.
+
+    In Scikit learn we can set `oob_score=True` when creating a `BaggingClassifier` to request an automatic OOB evaluation after training.
+    """)
+    return
+
+
+@app.cell
+def _(BaggingClassifier, DecisionTreeClassifier, SEED, X_train, y_train):
+    bag_clf_with_oob = BaggingClassifier(
+        DecisionTreeClassifier(),
+        n_estimators=500,
+        oob_score=True,
+        n_jobs=-1,
+        random_state=SEED,
+    )
+    bag_clf_with_oob.fit(X_train, y_train)
+    bag_clf_with_oob.oob_score_
+    return (bag_clf_with_oob,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Based on the OOB Instances, it is estimated that the model performance will be around 89%
+    """)
+    return
+
+
+@app.cell
+def _(X_test, bag_clf_with_oob, y_test):
+    from sklearn.metrics import accuracy_score
+
+    y_pred = bag_clf_with_oob.predict(X_test)
+    accuracy_score(y_test, y_pred)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    However when we test it, the model performance is actually 90%, so the OOB evaluation is a bit pessimistic.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Random Patches and Random Subspaces
+
+    The `BaggingClassifier` class supports sampling the features as well. It is controled by `max_features` and `bootstrap_features` hyperparameters. This technique is pretty usefull when dealing with high-dimensional inputs, since it will considerably speed up training. Sampling both training instance and features is called the *random patches* method. While keeping all instances but sampling the features is called the *random subspaces* method.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
+    """)
+    return
+
+
+if __name__ == "__main__":
+    app.run()
