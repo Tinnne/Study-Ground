@@ -7,7 +7,7 @@ app = marimo.App()
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Chapter 5: Decision Trees - Training and Visualizing a Decision Tree
+    # Chapter 5: Decision Trees
     """)
     return
 
@@ -23,7 +23,6 @@ def _(mo):
 @app.cell
 def _():
     import numpy as np
-    import pandas as pd
 
     import matplotlib.pyplot as plt
 
@@ -36,6 +35,7 @@ def _():
 @app.cell
 def _():
     import sklearn
+
     sklearn.set_config(display="text")
     return
 
@@ -78,10 +78,10 @@ def _(iris, tree_clf):
     export_graphviz(
         tree_clf,
         out_file="iris_tree.dot",
-        feature_names =["petal length (cm)", "petal width (cm)"],
+        feature_names=["petal length (cm)", "petal width (cm)"],
         class_names=iris.target_names,
         rounded=True,
-        filled=True
+        filled=True,
     )
     return (export_graphviz,)
 
@@ -99,7 +99,8 @@ def _(DecisionTreeClassifier, X_iris, iris, np, plt, tree_clf, y_iris):
     # extra code – just formatting details
 
     from matplotlib.colors import ListedColormap
-    custom_cmap = ListedColormap(['#fafab0', '#9898ff', '#a0faa0'])
+
+    custom_cmap = ListedColormap(["#fafab0", "#9898ff", "#a0faa0"])
     plt.figure(figsize=(8, 4))
 
     _lengths, _widths = np.meshgrid(np.linspace(0, 7.2, 100), np.linspace(0, 3, 100))
@@ -107,8 +108,12 @@ def _(DecisionTreeClassifier, X_iris, iris, np, plt, tree_clf, y_iris):
     _y_pred = tree_clf.predict(X_iris_all).reshape(_lengths.shape)
     plt.contourf(_lengths, _widths, _y_pred, alpha=0.3, cmap=custom_cmap)
     for _idx, (_name, _style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
-        plt.plot(X_iris[:, 0][y_iris == _idx], X_iris[:, 1][y_iris == _idx],
-                 _style, label=f"Iris {_name}")
+        plt.plot(
+            X_iris[:, 0][y_iris == _idx],
+            X_iris[:, 1][y_iris == _idx],
+            _style,
+            label=f"Iris {_name}",
+        )
 
     # extra code – this section beautifies Figure 5–2
     _tree_clf_deeper = DecisionTreeClassifier(max_depth=3, random_state=42)
@@ -323,8 +328,9 @@ def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
     # Difference of clf1 and clf2
 
     def plot_decision_boundary(clf, X, y, axes, cmap):
-        x1, x2 = np.meshgrid(np.linspace(axes[0], axes[1], 100),
-                             np.linspace(axes[2], axes[3], 100))
+        x1, x2 = np.meshgrid(
+            np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100)
+        )
         X_new = np.c_[x1.ravel(), x2.ravel()]
         y_pred = clf.predict(X_new).reshape(x1.shape)
 
@@ -333,20 +339,27 @@ def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
         colors = {"Wistia": ["#78785c", "#c47b27"], "Pastel1": ["red", "blue"]}
         markers = ("o", "^")
         for idx in (0, 1):
-            plt.plot(X[:, 0][y == idx], X[:, 1][y == idx],
-                     color=colors[cmap][idx], marker=markers[idx], linestyle="none")
+            plt.plot(
+                X[:, 0][y == idx],
+                X[:, 1][y == idx],
+                color=colors[cmap][idx],
+                marker=markers[idx],
+                linestyle="none",
+            )
         plt.axis(axes)
         plt.xlabel(r"$x_1$")
         plt.ylabel(r"$x_2$", rotation=0)
 
     _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
     plt.sca(_axes[0])
-    plot_decision_boundary(tree_clf1, X_moons, y_moons,
-                           axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
+    plot_decision_boundary(
+        tree_clf1, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia"
+    )
     plt.title("No restrictions")
     plt.sca(_axes[1])
-    plot_decision_boundary(tree_clf2, X_moons, y_moons,
-                           axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
+    plot_decision_boundary(
+        tree_clf2, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia"
+    )
     plt.title(f"min_samples_leaf = {tree_clf2.min_samples_leaf}")
     plt.ylabel("")
 
@@ -387,7 +400,7 @@ def _(np):
 
     _rng = np.random.default_rng(seed=42)
     X_quad = _rng.random((200, 1)) - 0.5
-    y_quad = X_quad ** 2 + 0.025 * _rng.standard_normal((200, 1))
+    y_quad = X_quad**2 + 0.025 * _rng.standard_normal((200, 1))
     return DecisionTreeRegressor, X_quad, y_quad
 
 
@@ -406,7 +419,7 @@ def _(Source, export_graphviz, tree_reg):
         out_file="regression_tree.dot",
         feature_names=["x1"],
         rounded=True,
-        filled=True
+        filled=True,
     )
     Source.from_file("regression_tree.dot")
     return
@@ -502,8 +515,9 @@ def _(DecisionTreeClassifier, np, plot_decision_boundary, plt):
     _y_square = (_X_square[:, 0] > 0).astype(np.int64)
 
     _angle = np.pi / 4  # 45 degrees
-    _rotation_matrix = np.array([[np.cos(_angle), -np.sin(_angle)],
-                                [np.sin(_angle), np.cos(_angle)]])
+    _rotation_matrix = np.array(
+        [[np.cos(_angle), -np.sin(_angle)], [np.sin(_angle), np.cos(_angle)]]
+    )
     _X_rotated_square = _X_square.dot(_rotation_matrix)
 
     _tree_clf_square = DecisionTreeClassifier(random_state=42)
@@ -513,11 +527,21 @@ def _(DecisionTreeClassifier, np, plot_decision_boundary, plt):
 
     _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
     plt.sca(_axes[0])
-    plot_decision_boundary(_tree_clf_square, _X_square, _y_square,
-                           axes=[-0.7, 0.7, -0.7, 0.7], cmap="Pastel1")
+    plot_decision_boundary(
+        _tree_clf_square,
+        _X_square,
+        _y_square,
+        axes=[-0.7, 0.7, -0.7, 0.7],
+        cmap="Pastel1",
+    )
     plt.sca(_axes[1])
-    plot_decision_boundary(_tree_clf_rotated_square, _X_rotated_square, _y_square,
-                           axes=[-0.7, 0.7, -0.7, 0.7], cmap="Pastel1")
+    plot_decision_boundary(
+        _tree_clf_rotated_square,
+        _X_rotated_square,
+        _y_square,
+        axes=[-0.7, 0.7, -0.7, 0.7],
+        cmap="Pastel1",
+    )
     plt.ylabel("")
 
     plt.show()
@@ -551,26 +575,40 @@ def _(X_iris_rotated, custom_cmap, iris, np, plt, tree_clf_pca, y_iris):
     plt.figure(figsize=(8, 4))
 
     _axes = [-2.2, 2.4, -0.6, 0.7]
-    _z0s, _z1s = np.meshgrid(np.linspace(_axes[0], _axes[1], 100),
-                           np.linspace(_axes[2], _axes[3], 100))
+    _z0s, _z1s = np.meshgrid(
+        np.linspace(_axes[0], _axes[1], 100), np.linspace(_axes[2], _axes[3], 100)
+    )
     _X_iris_pca_all = np.c_[_z0s.ravel(), _z1s.ravel()]
     _y_pred = tree_clf_pca.predict(_X_iris_pca_all).reshape(_z0s.shape)
 
     plt.contourf(_z0s, _z1s, _y_pred, alpha=0.3, cmap=custom_cmap)
     for _idx, (_name, _style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
-        plt.plot(X_iris_rotated[:, 0][y_iris == _idx],
-                 X_iris_rotated[:, 1][y_iris == _idx],
-                 _style, label=f"Iris {_name}")
+        plt.plot(
+            X_iris_rotated[:, 0][y_iris == _idx],
+            X_iris_rotated[:, 1][y_iris == _idx],
+            _style,
+            label=f"Iris {_name}",
+        )
 
     plt.xlabel("$z_1$")
     plt.ylabel("$z_2$", rotation=0)
     _th1, _th2 = tree_clf_pca.tree_.threshold[[0, 2]]
     plt.plot([_th1, _th1], _axes[2:], "k-", linewidth=2)
     plt.plot([_th2, _th2], _axes[2:], "k--", linewidth=2)
-    plt.text(_th1 - 0.01, _axes[2] + 0.05, "Depth=0",
-             horizontalalignment="right", fontsize=15)
-    plt.text(_th2 - 0.01, _axes[2] + 0.05, "Depth=1",
-             horizontalalignment="right", fontsize=13)
+    plt.text(
+        _th1 - 0.01,
+        _axes[2] + 0.05,
+        "Depth=0",
+        horizontalalignment="right",
+        fontsize=15,
+    )
+    plt.text(
+        _th2 - 0.01,
+        _axes[2] + 0.05,
+        "Depth=1",
+        horizontalalignment="right",
+        fontsize=13,
+    )
     plt.axis(_axes)
     plt.legend(loc=(0.32, 0.67))
 
@@ -609,8 +647,12 @@ def _(
     plt.contourf(_lengths, _widths, y_pred, alpha=0.3, cmap=custom_cmap)
 
     for _idx, (name, style) in enumerate(zip(iris.target_names, ("yo", "bs", "g^"))):
-        plt.plot(X_iris[:, 0][y_iris == _idx], X_iris[:, 1][y_iris == _idx],
-                 style, label=f"Iris {name}")
+        plt.plot(
+            X_iris[:, 0][y_iris == _idx],
+            X_iris[:, 1][y_iris == _idx],
+            style,
+            label=f"Iris {name}",
+        )
 
     th0, th1 = _tree_clf_tweaked.tree_.threshold[[0, 2]]
     plt.plot([0, 7.2], [th0, th0], "k-", linewidth=2)
@@ -630,14 +672,6 @@ def _(
 def _(mo):
     mo.md(r"""
     Now the issue for a decision tree is that they have a high variance. small changes on the hyperparameter would result in a different model. And since scikit-learn uses a stochastic algorithm, retraining the same decision tree with the same training set may result in a different model.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
- 
     """)
     return
 
