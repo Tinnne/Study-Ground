@@ -53,6 +53,12 @@ def _():
     )
 
 
+@app.cell
+def _():
+    SEED = 42
+    return (SEED,)
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -62,10 +68,10 @@ def _(mo):
 
 
 @app.cell
-def _(make_moons, train_test_split):
-    X_moons, y_moons = make_moons(n_samples=10_000, noise=0.4)
+def _(SEED, make_moons, train_test_split):
+    X_moons, y_moons = make_moons(n_samples=10_000, noise=0.4, random_state=SEED)
     X_train, X_test, y_train, y_test = train_test_split(
-        X_moons, y_moons, test_size=0.2, random_state=42, stratify=y_moons
+        X_moons, y_moons, test_size=0.2, random_state=SEED, stratify=y_moons
     )
     return X_moons, X_test, X_train, y_moons, y_test, y_train
 
@@ -100,12 +106,13 @@ def _(mo):
 def _(
     DecisionTreeClassifier,
     GridSearchCV,
+    SEED,
     X_train,
     decision_tree_params,
     y_train,
 ):
     search = GridSearchCV(
-        DecisionTreeClassifier(random_state=42),
+        DecisionTreeClassifier(random_state=SEED),
         decision_tree_params,
         scoring="accuracy",
         cv=5,
@@ -128,8 +135,12 @@ def _(mo):
 def _(X_test, accuracy_score, f1_score, search, y_test):
     y_pred = search.predict(X_test)
 
-    print(accuracy_score(y_test, y_pred))
-    print(f1_score(y_test, y_pred))
+    def clf_eval_metrics(y_test, y_pred):
+        print("Classification Evaluation Metrics:")
+        print(f"> Accuracy: {accuracy_score(y_test, y_pred):.2%}")
+        print(f"> F1: {f1_score(y_test, y_pred):.2%}")
+
+    clf_eval_metrics(y_test, y_pred)
     return
 
 
