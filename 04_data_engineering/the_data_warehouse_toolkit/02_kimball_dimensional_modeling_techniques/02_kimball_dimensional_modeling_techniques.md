@@ -255,29 +255,74 @@ On some cases a dimension may reference to another dimension which is called an 
 
 ### 2.4.1. Conformed Dimensions
 
+Dimension tables comform when attributes in seperate tables have the same column name, contents, and meaning. Therefore information from seperate fact tavles can be combined in a single report by using the conformed dimension's attribute.
+
 ### 2.4.2. Shrunken Dimensions
+
+Conformed dimension are a subset of row or column of a base dimension. Shrunken dimensions are required whe constructing aggregate fact tables. And for business processes that are captured at a higher level of grain. 
 
 ### 2.4.3. Drilling Across
 
+Drilling accross simply mean making seperate queries againts two or more fact tables while the row header consist identical conformed attributes. 
+
 ### 2.4.4. Value Chain
 
-### 2.4.5. Enterprise Data Warehouse Bus Matrix
+A value chain identifies the natural flow of an organization's primary business processes. Operational source systems usually produce transactions or snapshots at each step of the value chain. 
 
-### 2.4.6. Detailed Implementation Bus Matrix
+### 2.4.5. Enterprise Data Warehouse Bus Architecture
 
-### 2.4.7. Opportunity/Stakeholder Matrix
+EDW Bus Architecture is an incremental approach to building an Enterprise DW/BI system. The architecture decomposes DW/BI planning process into manageable pieces by focusing on business processes. 
+
+### 2.4.6. Enterprise Data Warehouse Bus Matrix
+
+![EDW Bus Matrix](images/01_EDW_bus_matrix.png)
+
+The EDW Bus Matrix is a tool for designing an EDW Bus Architecture. The rows of the matrix are business processes and the columns are dimensions. The shaded/checked cells of the matrix indicate whether a dimension is associated with a given business processes. 
+
+### 2.4.7. Detailed Implementation Bus Matrix
+
+![Detailed EDW Bus Matrix](images/02_detailed_EDW_bus_matrix.png)
+
+The detailed implementation bus matrix is a more granular version of the bus matrix where each business process row has been expanded to show specific fact tables. 
+
+### 2.4.8. Opportunity/Stakeholder Matrix
+
+![Stakeholder Matrix](images/03_stakeholder_matrix.png)
+
+After the EDW bus matrix has been identified. We continue to draft a different matrix by replacing the dimension columns with business functions, and create a Opportunity/Stakeholder Matrix. 
+
+### 2.4.9. Common Bus Matrix Mistakes
+
+- **Departmental or Overly Encompassing Rows**
+The matrix rows shouldn't correspond to the boxes on corporate organization representing functional groups. Some departments may be responsible to a single business process. 
+- **Report-Centric or Too Narrowly Defined Rows**
+The bus matrix shoudn't refer a single report or analytics, but it should refer to the business process, suporting numerous analysis. 
+- **Overly Generalized Columns**
+A person column on a bus matrix may refer a wide variety of people, internal, external, and cunstomers. Because there is zero overlap between these populations they should not be lumped intoa single, generic dimension. 
+- **Seperate Columns for Each Level of a Hierarchy**
+The columns of the bus matrix should refer to dimensions at their most granular level. Some business process may require an aggregated version, rather than creating seperate matrix columns, denote the grain level on the matrix 
 
 ## 2.5. Dealing with Slowly Changing Dimension Attributes
 
 ### 2.5.1. Type 0: Retain Original
 
+SCD Type 1 retains the original dimension atttribute and that value is never changed. SCD Type 0 cann be used for attributes labeled "original", such as customer original credit score or a durable identifier. 
+
 ### 2.5.2. Type 1: Overwrite
+
+SCD Type 1 rewrites the old attribute value with the new value. Type 1 attributes always reflect the most recent assignment, therefore it does not retain historical data. 
 
 ### 2.5.3. Type 2: Add New Row
 
+SCD Type 2 adds a new row every time there is an updated attribute value. Therefore this requires generalizing the natural/durable key, by using a surrogate key as the primary key. Three new columns should be added when creating an SCD type 2: effective date, expiration date, and current row indicator. 
+
 ### 2.5.4. Type 3: Add New Attribute
 
+SCD Type 3 adds a new attribute in the dimension to preserve the old attribute. Type 3 are usually called alternate reality. By using SCD Type 3, business user can group and filter fact data by either the current value or alternate reality. 
+
 ### 2.5.5. Type 4: Add Mini-Dimension
+
+SCD Type 4 is used when a group of attributes in a dimension rapidly changes and is split off to a *mini-dimension*. This is called a *rapidly changing monster dimension* and is usually used in multimillion-row dimension tabels. 
 
 ### 2.5.6. Type 5: Add Mini-Dimension and Type 1 Outrigger
 
