@@ -198,7 +198,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(DecisionTreeClassifier, X_train, bag_clf, np, plt, y_train):
+def _(DecisionTreeClassifier, SEED, X_train, bag_clf, np, plt, y_train):
     # Comparison of Decision Tree w/wo Bagging
 
     def plot_decision_boundary(clf, X, y, alpha=1.0):
@@ -225,7 +225,7 @@ def _(DecisionTreeClassifier, X_train, bag_clf, np, plt, y_train):
         plt.xlabel(r"$x_1$")
         plt.ylabel(r"$x_2$", rotation=0)
 
-    _tree_clf = DecisionTreeClassifier(random_state=42)
+    _tree_clf = DecisionTreeClassifier(random_state=SEED)
     _tree_clf.fit(X_train, y_train)
 
     _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
@@ -334,10 +334,7 @@ def _(
     y_train,
 ):
     rf_clf = RandomForestClassifier(
-        n_estimators=500,
-        max_leaf_nodes=16,
-        n_jobs=-1,
-        random_state=4
+        n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4
     )
     rf_clf.fit(X_train, y_train)
 
@@ -374,10 +371,7 @@ def _(X_test, X_train, accuracy_score, y_test, y_train):
     from sklearn.ensemble import ExtraTreesClassifier
 
     et_clf = ExtraTreesClassifier(
-        n_estimators=500,
-        max_leaf_nodes=16,
-        n_jobs=-1,
-        random_state=4
+        n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4
     )
     et_clf.fit(X_train, y_train)
 
@@ -399,13 +393,14 @@ def _(mo):
 
 
 @app.cell
-def _(RandomForestClassifier):
+def _(RandomForestClassifier, SEED):
     from sklearn.datasets import load_iris
+
     iris = load_iris(as_frame=True)
-    rf_clf_iris = RandomForestClassifier(n_estimators=500, random_state=42)
+    rf_clf_iris = RandomForestClassifier(n_estimators=500, random_state=SEED)
     rf_clf_iris.fit(iris.data, iris.target)
-    for score, name in zip(rf_clf_iris.feature_importances_, iris.data.columns):
-        print(f"{score:.2%} {name}")
+    for _score, _name in zip(rf_clf_iris.feature_importances_, iris.data.columns):
+        print(f"{_score:.2%} {_name}")
     return
 
 
@@ -423,6 +418,10 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### AdaBoost
+
+    With AdaBoost (Adaptive Boosting), each new predictor pay attention to the training instances where its predecessor underfits. Which means the new predictors focus on the hard cases. So AdaBoost starts by training a base model, the training instances where the model underfits will be given a higher weight when training the next predictor and the loop continues. Once all of the predictors have been trained, it works very much like bagging or pasting, with the exception that every predictor have its own weight according to their accuracy on the weighted training set.
+
+    > The drawback of a sequential training method is that hte training cannot be parallelized since each predictor can only be trained after the previous predictor has been trained and evaluated. Therefore it does not scale as well as bagging or pasting.
     """)
     return
 
@@ -430,8 +429,128 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
+    $Equation$: Weighted Error Rate of the $j^{th}$ Predictor.
+
+    $r_j = \displaystyle\sum^{m}_{\substack{i=1 \\ \hat{y}^{(i)}_{j} \neq \hat{y}^{(i)}}} w^{(i)} \quad \text{where } \hat{y}^{(i)}_{j} \text{ is the } j^{th} \text{ predictor's prediction for the } i^{th} \text{ instance} $
+
+    On this equation is instance weight $w^{(i)}$ is initially set to 1/m. After a predictor is trained, its weighted error rate $r_1$ is computed.
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: Predictor Weight
+
+    $\alpha_{j} = \eta \log \frac{1-r_j}{r_j}$
+
+    Then the algorithm computed the predictor's weight ($\alpha_{j}$) where $\eta$ is the lerrning rate (default is 1). The more accurate the predictor is the higher its weight will be. If the predictor answers somewhat randomly the weight will be close to zero. However if it is mostly wrong, then its weight will be negative.
+
+    > The original AdaBoost algorithm does not use any learning rate, therefore the default is 1.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: Weight Update Rule
+
+    $\text{for } i = 1, 2, \ldots, m$
+
+    $w^{(i)} \leftarrow
+    \begin{cases}
+    w^{(i)} & \text{if } \hat{y}^{(i)} = y^{(i)} \\
+    w^{(i)} \exp(\alpha_j) & \text{if } \hat{y}^{(i)} \neq y^{(i)}
+    \end{cases}$
+
+    Next the weights of each traning instance is updated. If the model's prediction is wrong it will be multiplied by $\exp(\alpha_j)$. When the model's prediction is true it is left out. After the are the weights are calculated, they are normalized so the sum is once again 1 ($\frac{w^{(i)}}{\sum^m_{i=1}w^{(i)}}$).
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The whole process is then repeated untuk the desired number of predictors is reached or when a perfect predictor is found. To make the ensemble's prediction AdaBoost simply computs the predictions of all the predictors and weighs them using predictor weights $\alpha_j$.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: AdaBoost Predictions
+
+    $\hat{y}(\mathbf{x}) = \underset{k}{\operatorname{argmax}} \displaystyle\sum_{\substack{j=1 \\ \hat{y}_j(\mathbf{x}) = k}}^N \alpha_j \quad \text{where } N \text{ is the number of predictors}$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Scikit-Learn uses a multiclass version of AdaBoost called SAMME (Stagewise Additive Modeling using a Multiclass Exponential loss Function)
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: SAMME Predictor Weight
+
+    $\alpha_j = \eta \log \frac{1-r_j}{r_j} + \ln(K - 1)$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    K stands for the amount of classes in the dataset. If it were to have the same predictor weight as AdaBoost, the 50% target would be to hard to achieve for a weak multiclass leaner. Therefore SAMME relaxes this, and when $K=2$, $\ln(2-1) = 0$ making it the same equation as AdaBoost
+
+    > When an AdaBoost ensemble is overfitting, two options are to reduce the number of estimators or regularize the base estimator.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now lets train an AdaBoost classifier for the moons dataset. Using 30 decision stumps and max_depth=1 for the decision tree(this is the default base estimator).
+    """)
+    return
+
+
+@app.cell
+def _(
+    DecisionTreeClassifier,
+    SEED,
+    X_test,
+    X_train,
+    accuracy_score,
+    y_test,
+    y_train,
+):
+    from sklearn.ensemble import AdaBoostClassifier
+
+    ada_clf = AdaBoostClassifier(
+        DecisionTreeClassifier(max_depth=1),
+        n_estimators=30,
+        learning_rate=0.5,
+        random_state=SEED,
+    )
+    ada_clf.fit(X_train, y_train)
+
+    y_pred_ada = ada_clf.predict(X_test)
+    accuracy_score(y_test, y_pred_ada)
+    return
+
+
+@app.cell
+def _():
     return
 
 
