@@ -26,7 +26,7 @@ Every project separates material that is **not mine** from material that is **mi
 ```
 <project>/
 ├── README.md        # source link, status, key takeaways
-├── reference/       # upstream material (course repos, book files). Never edited.
+├── reference/       # upstream material (course repos, book files). 
 ├── notebooks/       # my python notebooks: exercises, experiments, solutions
 ├── pyproject.toml   # project dependencies
 └── uv.lock
