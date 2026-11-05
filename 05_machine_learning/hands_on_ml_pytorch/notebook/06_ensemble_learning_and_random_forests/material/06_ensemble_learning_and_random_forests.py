@@ -72,7 +72,7 @@ def _(SEED):
     )
 
     voting_clf.fit(X_train, y_train)
-    return X_test, X_train, voting_clf, y_test, y_train
+    return RandomForestClassifier, X_test, X_train, voting_clf, y_test, y_train
 
 
 @app.cell(hide_code=True)
@@ -291,7 +291,7 @@ def _(X_test, bag_clf_with_oob, y_test):
 
     y_pred = bag_clf_with_oob.predict(X_test)
     accuracy_score(y_test, y_pred)
-    return
+    return (accuracy_score,)
 
 
 @app.cell(hide_code=True)
@@ -308,6 +308,121 @@ def _(mo):
     ### Random Patches and Random Subspaces
 
     The `BaggingClassifier` class supports sampling the features as well. It is controled by `max_features` and `bootstrap_features` hyperparameters. This technique is pretty usefull when dealing with high-dimensional inputs, since it will considerably speed up training. Sampling both training instance and features is called the *random patches* method. While keeping all instances but sampling the features is called the *random subspaces* method.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Random Forests
+
+    A Random Forest is an ensemble of decision tres, generally trained via the bagging method (or sometimes pasting), typically with max_samples set to the size of the training set. To do this we do not need to pass a `DecisionTreeClassifier` into `BaggingClassifier`, we can use the `RandomForestClassifier` Class.
+
+    Now lets train a Random Forest with 500 trees, with 16 max_leaf_nodes.
+    """)
+    return
+
+
+@app.cell
+def _(
+    RandomForestClassifier,
+    X_test,
+    X_train,
+    accuracy_score,
+    y_test,
+    y_train,
+):
+    rf_clf = RandomForestClassifier(
+        n_estimators=500,
+        max_leaf_nodes=16,
+        n_jobs=-1,
+        random_state=4
+    )
+    rf_clf.fit(X_train, y_train)
+
+    y_pred_rf = rf_clf.predict(X_test)
+    accuracy_score(y_test, y_pred_rf)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    And just like that we get a model with 92% accuracy on the moons dataset
+
+    The `RandomForestClassifier` introducs extra randomness by searching the best featre among a random subset of features, it samples $\sqrt{n}$ features. We can access it by using the `max_features` attribute of the class("sqrt" is already the default).
+    > This approach trades more bias for a lower variance.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Extra-Trees
+
+    Now, there is an additional way to make a Random Forest more random by using a random threshold for each feature rather than searching for the best possible thresholds. To do this, we just set the attribute `splitter="random"` when creating a decision tree. This is called an *Extremely Randomized Trees* (abbreviated as *extra-trees*). Similar to the sampling approach, randomizing the split will output a more random set of predictors. The trade off is higher bias for a lower variance. This may cause the model to perform worse that a Random Forest, however when suspecting overfitting on noisy or high-dimensional datasets, extra-trees may perform better.
+
+    To create extra-trees we can use Scikit-Learn's `ExtraTreesClassifier`, its API is identical to `RandomForestClassifier` class, however `bootstrap` defaults to false.
+    """)
+    return
+
+
+@app.cell
+def _(X_test, X_train, accuracy_score, y_test, y_train):
+    from sklearn.ensemble import ExtraTreesClassifier
+
+    et_clf = ExtraTreesClassifier(
+        n_estimators=500,
+        max_leaf_nodes=16,
+        n_jobs=-1,
+        random_state=4
+    )
+    et_clf.fit(X_train, y_train)
+
+    y_pred_et = et_clf.predict(X_test)
+    accuracy_score(y_test, y_pred_et)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Feature Importance
+
+    Another great quality of a random forest model is that they can calculate the relative importance of each feature. Scikit-Learn measures a feature's importance by looking at houw much the tree nodes use that feature to reduce the impurity. It is a weighted average the amount of training samples as its weight.
+
+    The feature importance is calculated automatically for each feature after training, which is scaled so the sum of all importances is 1. It is accesible from the `feature_importance_` attribute.
+    """)
+    return
+
+
+@app.cell
+def _(RandomForestClassifier):
+    from sklearn.datasets import load_iris
+    iris = load_iris(as_frame=True)
+    rf_clf_iris = RandomForestClassifier(n_estimators=500, random_state=42)
+    rf_clf_iris.fit(iris.data, iris.target)
+    for score, name in zip(rf_clf_iris.feature_importances_, iris.data.columns):
+        print(f"{score:.2%} {name}")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Boosting
+
+    Boosting (originally called *hypothesis boosting*) referes to any ensemble method that combine several weak learners into a strong learner. The general idea is to train predictors sequentially, correcting its predecessor on each loop. There are many boosting methods available, two the most popular are AdaBoost(Adaptive Boosting) and Gradient Boosting.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### AdaBoost
     """)
     return
 
