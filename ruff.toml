@@ -1,9 +1,6 @@
 force-exclude = true
 
 exclude = [
-    "01_theory_and_resources/azure_databricks_mlops_mlflow",
-    "01_theory_and_resources/hands_on_ml_pytorch",
-    "01_theory_and_resources/huggingface_course",
     "**/data/**",
     "**/reference/**",
     "**/references/**",
