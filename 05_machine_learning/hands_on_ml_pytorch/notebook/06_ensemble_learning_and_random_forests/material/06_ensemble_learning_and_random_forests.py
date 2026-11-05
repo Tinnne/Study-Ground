@@ -49,7 +49,8 @@ def _():
     import matplotlib.pyplot as plt
 
     SEED = 42
-    return SEED, np, plt
+    rng = np.random.default_rng(SEED)
+    return SEED, np, plt, rng
 
 
 @app.cell
@@ -546,6 +547,232 @@ def _(
 
     y_pred_ada = ada_clf.predict(X_test)
     accuracy_score(y_test, y_pred_ada)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ### Gradient Boosting
+
+    Just like AdaBoost, Gradient Boosting works by sequentially adding predictors to an ensemble. However instead of tweaking the instance weights at every iteration, this method tries to fit the new predictor to the residual errors made by the previous predictor.
+
+    Now lets train a gradient bossting algorithm using decision trees as the base predictor. This is know as *Gradient Tree Boosting* or *Gradient Boosted Regression Trees* (GBRT).
+    """)
+    return
+
+
+@app.cell
+def _(SEED, rng):
+    from sklearn.tree import DecisionTreeRegressor
+
+    _m = 100  # number of instance
+    X_gb = rng.random((_m, 1)) - 0.5
+    _noise = 0.05 * rng.standard_normal(_m)
+    y_gb = 3 * X_gb[:, 0] ** 2 + _noise  # y = 3x^2 + Gaussian Noise
+
+    tree_reg1 = DecisionTreeRegressor(max_depth=2, random_state=SEED)
+    tree_reg1.fit(X_gb, y_gb)
+    return DecisionTreeRegressor, X_gb, tree_reg1, y_gb
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The next step is to train a second decision tree on the residual errors made by the first predictor.
+    """)
+    return
+
+
+@app.cell
+def _(DecisionTreeRegressor, SEED, X_gb, tree_reg1, y_gb):
+    y2_gb = y_gb - tree_reg1.predict(X_gb)
+    tree_reg2 = DecisionTreeRegressor(max_depth=2, random_state=SEED + 1)
+    tree_reg2.fit(X_gb, y2_gb)
+    return tree_reg2, y2_gb
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Then we do the same thing using the second predictor's residual error.
+    """)
+    return
+
+
+@app.cell
+def _(DecisionTreeRegressor, SEED, X_gb, tree_reg2, y2_gb):
+    y3_gb = y2_gb - tree_reg2.predict(X_gb)
+    tree_reg3 = DecisionTreeRegressor(max_depth=2, random_state=SEED + 2)
+    tree_reg3.fit(X_gb, y3_gb)
+    return tree_reg3, y3_gb
+
+
+@app.cell
+def _(np, tree_reg1, tree_reg2, tree_reg3):
+    X_gb_new = np.array([[-0.4], [0.0], [0.5]])
+    sum(tree.predict(X_gb_new) for tree in (tree_reg1, tree_reg2, tree_reg3))
+    return (X_gb_new,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    With the tree predictors we add each predictor's prediction to have the ensemble's prediction. Usually the ensemble's predictions will gradually get better as trees are added to the ensemble.
+
+    An easier way to train GBRT is to use Scikit-Learn's `GradientBoostingRegressor` class. Similar to `RandomForestRegressor` it has hyperparameters to control the growth of the decision tree, number of trees, and the ensemble training.
+    """)
+    return
+
+
+@app.cell
+def _(SEED, X_gb, X_gb_new, y_gb):
+    from sklearn.ensemble import GradientBoostingRegressor
+
+    gbrt = GradientBoostingRegressor(
+        max_depth=2,
+        n_estimators=3,
+        learning_rate=1.0,
+        random_state=SEED,
+    )
+    gbrt.fit(X_gb, y_gb)
+    gbrt.predict(X_gb_new)
+    return (GradientBoostingRegressor,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the class delivers exactly the same predictions as the previous model.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(X_gb, np, plt, tree_reg1, tree_reg2, tree_reg3, y2_gb, y3_gb, y_gb):
+    # Gradient Boosting predictions for each iteration
+
+    def plot_predictions(
+        regressors, X, y, axes, style, label=None, data_style="b.", data_label=None
+    ):
+        x1 = np.linspace(axes[0], axes[1], 500)
+        y_pred = sum(regressor.predict(x1.reshape(-1, 1)) for regressor in regressors)
+        plt.plot(X[:, 0], y, data_style, label=data_label)
+        plt.plot(x1, y_pred, style, linewidth=2, label=label)
+        if label or data_label:
+            plt.legend(loc="upper center")
+        plt.axis(axes)
+
+    plt.figure(figsize=(11, 11))
+
+    plt.subplot(3, 2, 1)
+    plot_predictions(
+        [tree_reg1],
+        X_gb,
+        y_gb,
+        axes=[-0.5, 0.5, -0.2, 0.8],
+        style="g-",
+        label="$h_1(x_1)$",
+        data_label="Training set",
+    )
+    plt.ylabel("$y$  ", rotation=0)
+    plt.title("Residuals and tree predictions")
+
+    plt.subplot(3, 2, 2)
+    plot_predictions(
+        [tree_reg1],
+        X_gb,
+        y_gb,
+        axes=[-0.5, 0.5, -0.2, 0.8],
+        style="r-",
+        label="$h(x_1) = h_1(x_1)$",
+        data_label="Training set",
+    )
+    plt.title("Ensemble predictions")
+
+    plt.subplot(3, 2, 3)
+    plot_predictions(
+        [tree_reg2],
+        X_gb,
+        y2_gb,
+        axes=[-0.5, 0.5, -0.4, 0.6],
+        style="g-",
+        label="$h_2(x_1)$",
+        data_style="k+",
+        data_label="Residuals: $y - h_1(x_1)$",
+    )
+    plt.ylabel("$y$  ", rotation=0)
+
+    plt.subplot(3, 2, 4)
+    plot_predictions(
+        [tree_reg1, tree_reg2],
+        X_gb,
+        y_gb,
+        axes=[-0.5, 0.5, -0.2, 0.8],
+        style="r-",
+        label="$h(x_1) = h_1(x_1) + h_2(x_1)$",
+    )
+
+    plt.subplot(3, 2, 5)
+    plot_predictions(
+        [tree_reg3],
+        X_gb,
+        y3_gb,
+        axes=[-0.5, 0.5, -0.4, 0.6],
+        style="g-",
+        label="$h_3(x_1)$",
+        data_style="k+",
+        data_label="Residuals: $y - h_1(x_1) - h_2(x_1)$",
+    )
+    plt.xlabel("$x_1$")
+    plt.ylabel("$y$  ", rotation=0)
+
+    plt.subplot(3, 2, 6)
+    plot_predictions(
+        [tree_reg1, tree_reg2, tree_reg3],
+        X_gb,
+        y_gb,
+        axes=[-0.5, 0.5, -0.2, 0.8],
+        style="r-",
+        label="$h(x_1) = h_1(x_1) + h_2(x_1) + h_3(x_1)$",
+    )
+    plt.xlabel("$x_1$")
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The learning rate scales the contribution of each tree. If it is set to a lower value, more trees will be required to fit the training set, but the predictions will usually generalize better. This technique is called *shrinkage*.
+
+    A Gradient Boosting algorithm is regularized by reducing the amount of tress, with too much tree it will overfit, and with not enough tree it will underfit. One way to find the optimal number of trees is to do cross-validation. However a simpler way is to set the `n_iter_no_change` hyperparameter which will stop adding more trees if the last n trees does not help, its simply early stopping.
+    """)
+    return
+
+
+@app.cell
+def _(GradientBoostingRegressor, SEED, X_gb, y_gb):
+    gbrt_es = GradientBoostingRegressor(
+        max_depth=2,
+        learning_rate=0.05,
+        n_estimators=500,
+        n_iter_no_change=10,
+        random_state=SEED,
+    )
+    gbrt_es.fit(X_gb, y_gb)
+    gbrt_es.n_estimators_
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the model stops improving after 53 predictors and it stops the training. When `n_iter_no_change` parameter is set, the fit() method will automatically split the training set into smaller training and validation set. This allows the model to evaluate its performance as it iterates. The size of the validation set is taken from `validation_fraction` parameter which is 0.1 or 10% by default. and the tolerance parameter, `tol` determines the performance improvement that counts as negligible (default=0.0001).
+
+    It also supports `subsample` hyperparameter which as similar as bagging trades a higher bias for a lower variance, whole speeds up training considerably. This is known as *stochastic gradient boosting*.
+    """)
     return
 
 
