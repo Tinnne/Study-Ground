@@ -69,13 +69,15 @@ def _(SEED):
         estimators=[
             ("lr", LogisticRegression(random_state=SEED)),
             ("rf", RandomForestClassifier(random_state=SEED)),
-            ("svc", SVC(random_state=SEED)),
+            ("svc", SVC(probability=True, random_state=SEED)),
         ]
     )
 
     voting_clf.fit(X_train, y_train)
     return (
+        LogisticRegression,
         RandomForestClassifier,
+        SVC,
         X_test,
         X_train,
         train_test_split,
@@ -862,6 +864,63 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Stacking
+
+    Stacking(Stacked Generalization) works by training a model to perform the aggregation task. So severale models will act as the predictor, and then a final model (called a blender) will receive the predictions of each predictor and makes the final prediction.
+
+    ![Stacking](images/04_stacking.png)
+
+    To create the training set for the blender, we do not train the model and use its raw prediction result as output. We do a cross validation on every predictor and use the out-of-sample predictions as the training set. Which is then used to train the blender. Finally, the predictor are retrainde one last time using the full training set.
+    > It is also a viable option to train multiple blenders on top of the predictors, and the adding another final blender.
+
+    As usually Scikit-Learn have a class for this which is the `Stacking` Classifier/Regressor Class. Since it is a replacement of voting system, we can replace the previous `VotingClassifier` to `StackingClassifier`.
+    """)
+    return
+
+
+@app.cell
+def _(
+    LogisticRegression,
+    RandomForestClassifier,
+    SEED,
+    SVC,
+    X_test,
+    X_train,
+    y_test,
+    y_train,
+):
+    from sklearn.ensemble import StackingClassifier
+
+    stacking_clf = StackingClassifier(
+        estimators=[
+            ("lr", LogisticRegression(random_state=SEED)),
+            ("rf", RandomForestClassifier(random_state=SEED)),
+            ("svc", SVC(probability=True, random_state=SEED)),
+        ],
+        final_estimator=RandomForestClassifier(random_state=SEED + 1),
+        cv=5,
+    )
+    stacking_clf.fit(X_train, y_train)
+    stacking_clf.score(X_test, y_test)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Summary
+
+    | Ensemble method | When to use it | Example use cases |
+    |---|---|---|
+    | Hard voting | Balanced classification dataset with multiple strong but diverse classifiers. | Spam detection, sentiment analysis, disease classification |
+    | Soft voting | Classification dataset with probabilistic models, where confidence scores matter. | Medical diagnosis, credit risk analysis, fake news detection |
+    | Bagging | Structured or semi-structured dataset with high variance and overfitting-prone models. | Financial risk modeling, ecommerce recommendation |
+    | Pasting | Structured or semi-structured dataset where more independent models are needed. | Customer segmentation, protein classification |
+    | Random forest | High-dimensional structured datasets with potentially noisy features. | Customer churn prediction, genetic data analysis, fraud detection |
+    | Extra-trees | Large structured datasets with many features, where speed is critical and reducing variance is important. | Real-time fraud detection, sensor data analysis |
+    | AdaBoost | Small to medium-sized, low-noise, structured datasets with weak learners (e.g., decision stumps), where interpretability is helpful. | Credit scoring, anomaly detection, predictive maintenance |
+    | Gradient boosting | Medium to large structured datasets where high predictive power is required, even at the cost of extra tuning. | Housing price prediction, risk assessment, demand forecasting |
+    | Histogram-based gradient boosting (HGB) | Large structured datasets where training speed and scalability are key. | Click-through rate prediction, ranking algorithms, real-time bidding in advertising |
+    | Stacking | Complex, high-dimensional datasets where combining multiple diverse models can maximize accuracy. | Recommendation engines, autonomous vehicle decision-making, Kaggle competitions |
     """)
     return
 
@@ -869,7 +928,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
+    > Random Forest, AdaBoost, GBRT, and HGB are among the first models to be tested for most machine eearning tasks. Since they require very little preprocessing and perform relatively well, they are great for getting a prototype running quickly.
     """)
     return
 
