@@ -46,11 +46,12 @@ def _(mo):
 @app.cell
 def _():
     import numpy as np
+    import pandas as pd
     import matplotlib.pyplot as plt
 
     SEED = 42
     rng = np.random.default_rng(SEED)
-    return SEED, np, plt, rng
+    return SEED, np, pd, plt, rng
 
 
 @app.cell
@@ -73,7 +74,15 @@ def _(SEED):
     )
 
     voting_clf.fit(X_train, y_train)
-    return RandomForestClassifier, X_test, X_train, voting_clf, y_test, y_train
+    return (
+        RandomForestClassifier,
+        X_test,
+        X_train,
+        train_test_split,
+        voting_clf,
+        y_test,
+        y_train,
+    )
 
 
 @app.cell(hide_code=True)
@@ -557,7 +566,7 @@ def _(mo):
 
     Just like AdaBoost, Gradient Boosting works by sequentially adding predictors to an ensemble. However instead of tweaking the instance weights at every iteration, this method tries to fit the new predictor to the residual errors made by the previous predictor.
 
-    Now lets train a gradient bossting algorithm using decision trees as the base predictor. This is know as *Gradient Tree Boosting* or *Gradient Boosted Regression Trees* (GBRT).
+    Now lets train a gradient boosting algorithm using decision trees as the base predictor. This is know as *Gradient Tree Boosting* or *Gradient Boosted Regression Trees* (GBRT).
     """)
     return
 
@@ -776,8 +785,92 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Histogram-Based Gradient Boosting
+
+    Another implementation of GBRT is *histogram-based gradient boosting* (HGB). HGB works by binning the input features and replacing them with integers. Therefore it makes the possible thresholds and makes training way faster. The time complexity of HGB is $O(b \times m)$ compared to GBRT's $O(n \times m \times \log(m))$ time complexity.
+
+    Since it bins several values into one, HGB will result in a loss of precision, however this will also be a form of regularization to reduce the risk of overfitting. For HGB, Scikit-Learn have the `HistGradientBoosting` Regressor/Classifier class. They work similar with `GradientBoosting` class with a few differences:
+    - Early stopping will be automatically turned on when number of instaces is greater than 10,000.
+    - Subsampling is not supported
+    - n_estimators is renamed to max_iter
+    - `max_leaf_nodes`, `min_samples_leaf`, `max_depth`, and `max_features` are the only tweakable tree hyperparameters.
+
+    Another plus is that HGB supports missing values(it automatically allocate a bin for missing values) and categorical features natively(it will do label encoding).
+    """)
+    return
+
+
 @app.cell
-def _():
+def _(pd, train_test_split):
+    # Data Generator
+
+    from pathlib import Path
+    import tarfile
+    import urllib.request
+
+    def load_housing_data():
+        tarball_path = Path("datasets/housing.tgz")
+        if not tarball_path.is_file():
+            Path("datasets").mkdir(parents=True, exist_ok=True)
+            url = "https://github.com/ageron/data/raw/main/housing.tgz"
+            urllib.request.urlretrieve(url, tarball_path)
+            with tarfile.open(tarball_path) as housing_tarball:
+                housing_tarball.extractall(path="datasets")
+        return pd.read_csv(Path("datasets/housing/housing.csv"))
+
+    housing = load_housing_data()
+    housing["ocean_proximity"] = housing["ocean_proximity"].astype("category")
+    housing_X = housing.drop("median_house_value", axis=1)
+    housing_y = housing["median_house_value"]
+
+    housing_Xtr, housing_Xte, housing_ytr, housing_yte = train_test_split(
+        housing_X,
+        housing_y,
+        test_size=0.2,
+        random_state=42,
+    )
+    return housing_Xte, housing_Xtr, housing_yte, housing_ytr
+
+
+@app.cell
+def _(SEED, housing_Xte, housing_Xtr, housing_yte, housing_ytr):
+    from sklearn.metrics import root_mean_squared_error, r2_score
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    hgb_reg = HistGradientBoostingRegressor(
+        categorical_features="from_dtype", random_state=SEED
+    )
+    hgb_reg.fit(housing_Xtr, housing_ytr)
+    housing_hgb_pred = hgb_reg.predict(housing_Xte)
+    print(f"RMSE: {root_mean_squared_error(housing_yte, housing_hgb_pred):.0f}")
+    print(f"R2: {r2_score(housing_yte, housing_hgb_pred):.2%}")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    In conclusion, HGB is a good option when we have a fairly large dataset with categorical features and missing values, it performs well, doesn't require much preprocessign work, and training is fast. However the binning process may cause it to be less accurate than a GBRT model.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Stacking
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
+    """)
     return
 
 
