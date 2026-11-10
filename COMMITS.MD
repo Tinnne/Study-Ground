@@ -34,19 +34,6 @@ Use one of the following prefixes for your commit types:
 
 ---
 
-## Monorepo Scopes
-
-While the scope is optional, using it helps clarify which specific study directory was modified. Recommended scopes for this repository:
-
-- `math` or `svd`
-- `ml` or `polars` / `streamlit`
-- `leetcode` or `oop`
-- `genai` or `openrouter`
-- `viz` or `d3`
-- `pre-commit` or `readme` / `gitignore`
-
----
-
 ## The Golden Rule: The Imperative Mood
 
 Always write the description as a command (the imperative mood).
