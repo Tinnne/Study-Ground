@@ -78,7 +78,7 @@ def _(SEED):
 
     svm_clf = make_pipeline(StandardScaler(), LinearSVC(C=1, random_state=SEED))
     svm_clf.fit(X_iris, y_iris)
-    return LinearSVC, StandardScaler, make_pipeline, svm_clf
+    return LinearSVC, StandardScaler, X_iris, make_pipeline, svm_clf, y_iris
 
 
 @app.cell
@@ -360,7 +360,84 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## SVM Regression
+
+    For regression purposes, SVM tries to fit as many instances on the street while limiting margin violations(off the street). The width of the street is controled by the hyperparameter $\epsilon$.
+
+    ![epsilon_on_svr](images/06_epsilon_on_svr.png)
+
+    Increasing $\epsilon$ reduces the number of support vectors which regularizes the model. New training instances that are within the margin will not affect the model's prediction (those are called $\epsilon\text{-insensitive}$.
     """)
+    return
+
+
+@app.cell
+def _(np):
+    def generate_polynomial_data(
+        n_samples=100, coefs=(5.0, 3.0), noise_std=2.0, x_range=(0, 10), seed=42
+    ):
+        """Generate y = c0 + c1*x + c2*x^2 + ... + Gaussian noise.
+
+        coefs is ordered from the lowest degree up: (c0, c1, c2, ...).
+        The degree of the polynomial is len(coefs) - 1.
+        """
+        rng = np.random.default_rng(seed)
+        X = rng.uniform(x_range[0], x_range[1], size=(n_samples, 1))
+        x = X.ravel()
+        y = sum(c * x**k for k, c in enumerate(coefs))
+        y = y + rng.normal(0, noise_std, size=n_samples)
+        return X, y
+
+    def generate_linear_data(
+        n_samples=100, slope=3.0, intercept=5.0, noise_std=2.0, x_range=(0, 10), seed=42
+    ):
+        """Generate y = slope * x + intercept + Gaussian noise (degree 1)."""
+        return generate_polynomial_data(
+            n_samples,
+            coefs=(intercept, slope),
+            noise_std=noise_std,
+            x_range=x_range,
+            seed=seed,
+        )
+
+    return generate_linear_data, generate_polynomial_data
+
+
+@app.cell
+def _(SEED, StandardScaler, generate_linear_data, make_pipeline):
+    from sklearn.svm import LinearSVR
+
+    X_lin, y_lin = generate_linear_data(n_samples=100, noise_std=4)
+    svm_lin_reg = make_pipeline(
+        StandardScaler(),
+        LinearSVR(epsilon=0.5, random_state=SEED),
+    )
+    svm_lin_reg.fit(X_lin, y_lin)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    To tackle nonlinear data, same as SVM Classification we can use kernelized SVM model.
+    """)
+    return
+
+
+@app.cell
+def _(StandardScaler, generate_polynomial_data, make_pipeline):
+    from sklearn.svm import SVR
+
+    X_poly, y_poly = generate_polynomial_data(n_samples=100, noise_std=4)
+    svm_poly_reg = make_pipeline(
+        StandardScaler(),
+        SVR(
+            kernel="poly",
+            degree=2,
+            C=0.01,
+            epsilon=0.1,
+        ),
+    )
+    svm_poly_reg.fit(X_poly, y_poly)
     return
 
 
@@ -368,6 +445,54 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Under the Hood of Linear SVM Classifiers
+
+    A linear SVM classifier prediction starts with computing the decision function $\mathbf{\theta^Tx} = \theta_0x_0 + \theta_1x_1 + \dots + \theta_nx_n$. If the result is positive, then the predicted class $\hat{y}$ is positive, otherwise its negative.
+
+    > $\mathbf{\theta^Tx} = \theta_0x_0 + \theta_1x_1 + \dots + \theta_nx_n$ \
+    > is the same as \
+    > $\mathbf{w^Tx} + b = w_1x_1 + \dots + w_nx_n + b$
+    >
+    > $\theta_0$ is used to represent the bias of the model, that is why $x_0 = 1$. Another representation of a model's bias is `b`. Next, $\theta_1 \text{ to } \theta_n$ represent the model's weights, which can also be represented as $w_1$ to $w_n$.
+
+    Now to train a linear SVM Classifier, we need to find the weights and bias that make the street as wide as possible while limiting margin violations. The width of the street correlates strongly with the weights vector, a smaller weight($w$) will result in a wider streed, vice versa. Previously we have the decision_function, points where the decision function result is -1 or 1 are the borders of the street. Since a smaller $w$ will result in a wider street, the target is to find the lowest $w$ while keeping the the violations low.
+
+    Next we want to avoid violations (training instances on the street or on the wrong side). Therefore we need the decision function to be greater than.1 for all positive instances and lower than -1 for negative training instances. if we define $t^{(i)} = -1$ for negative instances, and $t^{(i)} = 1$ for positive instances, then we can write the constraint $t^{(i)}(\mathbf{w}^T\mathbf{x}^{(i)} + b) \ge 1 $
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: Hard Margin Linear SVM Classifier Objective
+
+    $\underset{\mathbf{w},\,b}{\text{minimize}} \quad \frac{1}{2}\mathbf{w}^{\top}\mathbf{w}$
+
+    $\text{subject to} \quad t^{(i)}\left(\mathbf{w}^{\top}\mathbf{x}^{(i)} + b\right) \ge 1, \quad i = 1, \dots, m$
+
+    > We use $\frac{1}{2}\mathbf{w}^{\top}\mathbf{w}$ rather than $\lVert \mathbf{w} \rVert$ because it has a nice derrivative and $\lVert \mathbf{w} \rVert$ is not differentiable at $\mathbf{w} = 0$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    For the soft margin objective, we need to introduce a *slack variable* ($\zeta \ge 0$) for each instance. $\zeta^{(i)}$ measures how much the $i^{th}$ instance is allowed to violate the margin. Now theres a conflict of objective since we need to make $\zeta$ as small as possible to reduce the violations, but also $w$ as small as possible to increase the margin. This is where C comes in, it allows us to define the tradeoff between the two objectives
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: Soft Margin Linear SVM Classifier Objective
+
+    $\underset{w,b,\zeta}{\text{minimize}} \quad \text{C} \sum^{m}_{i=1}\zeta^{(i)} $
+
+    $\text{subject to} \quad t^{(i)}(\mathbf{w}^T\mathbf{x}^{i} + b) \ge 1 - \zeta^{i} \quad \text{and} \quad \zeta^{(i)} \ge 0 \quad \text{for } i = 1,2,\dots,m $
+
+    Both hard and soft margin probles are convex quadratic optimization problems with linear contrains. Such probems are known as *quadratic programming* (QP) problems. The are many off-the-shelf solvers for QP problems. Therefore QP solvers are one of the ways to train an SVM model. Gradient Descent also works for SVMs with the *hinge loss* or *squared hinge loss*.
     """)
     return
 
@@ -376,7 +501,110 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## The Dual Problem
+
+    A constrained optimization problem is known as a promal problem. It is possible to to express a different but closely related problem called a dual problem. Dual problems usually have a lower bound to the solution of the promal problem, and on some conditions it can have the same solution. SVM happen to meet these conditions, so we can pick which to solve.
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: Dual Form of The Linear SVM Objective
+
+    $\begin{aligned}
+    \underset{\boldsymbol{\alpha}}{\text{minimize}} \quad & \frac{1}{2}\sum_{i=1}^{m}\sum_{j=1}^{m}\alpha^{(i)}\alpha^{(j)}t^{(i)}t^{(j)}\,\mathbf{x}^{(i)\top}\mathbf{x}^{(j)} \;-\; \sum_{i=1}^{m}\alpha^{(i)} \\
+    \text{subject to} \quad & \alpha^{(i)} \ge 0 \quad \text{for all } i = 1, 2, \dots, m \quad \text{and} \quad \sum_{i=1}^{m}\alpha^{(i)}t^{(i)} = 0
+    \end{aligned}$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    $Equation$: From the Dual Solution to The Primal Solution
+
+    $\begin{aligned}
+    \hat{\mathbf{w}} &= \sum_{i=1}^{m}\hat{\alpha}^{(i)}t^{(i)}\mathbf{x}^{(i)} \\[1.5ex]
+    \hat{b} &= \frac{1}{n_s}\sum_{\substack{i=1 \\ \hat{\alpha}^{(i)} > 0}}^{m}\left(t^{(i)} - \hat{\mathbf{w}}^{\top}\mathbf{x}^{(i)}\right)
+    \end{aligned}$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Dual problem is faster to solve than the primal one when the number of training instances is smaller than the number of features. It also enables the kernel trick while the primal problem does not
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    from sklearn.base import BaseEstimator
+    from sklearn.utils import check_random_state
+
+    class MyLinearSVC(BaseEstimator):
+        def __init__(self, C=1, eta0=1, eta_d=10000, n_epochs=1000, random_state=None):
+            self.C = C
+            self.eta0 = eta0
+            self.n_epochs = n_epochs
+            self.random_state = random_state
+            self.eta_d = eta_d
+            self.rng = check_random_state(random_state)
+
+        def eta(self, epoch):
+            return self.eta0 / (epoch + self.eta_d)
+
+        def fit(self, X, y):
+            # Random initialization
+            w = self.rng.standard_normal((X.shape[1], 1))  # n feature weights
+            b = 0
+
+            t = np.array(y, dtype=np.float64).reshape(-1, 1) * 2 - 1
+            X_t = X * t
+            self.Js = []
+
+            # Training
+            for epoch in range(self.n_epochs):
+                support_vectors_idx = (X_t.dot(w) + t * b < 1).ravel()
+                X_t_sv = X_t[support_vectors_idx]
+                t_sv = t[support_vectors_idx]
+
+                J = 1 / 2 * (w * w).sum() + self.C * (
+                    (1 - X_t_sv.dot(w)).sum() - b * t_sv.sum()
+                )
+                self.Js.append(J)
+
+                w_gradient_vector = w - self.C * X_t_sv.sum(axis=0).reshape(-1, 1)
+                b_derivative = -self.C * t_sv.sum()
+
+                w = w - self.eta(epoch) * w_gradient_vector
+                b = b - self.eta(epoch) * b_derivative
+
+            self.intercept_ = np.array([b])
+            self.coef_ = np.array([w])
+            support_vectors_idx = (X_t.dot(w) + t * b < 1).ravel()
+            self.support_vectors_ = X[support_vectors_idx]
+            return self
+
+        def decision_function(self, X):
+            return X.dot(self.coef_[0]) + self.intercept_[0]
+
+        def predict(self, X):
+            return self.decision_function(X) >= 0
+
+    return (MyLinearSVC,)
+
+
+@app.cell
+def _(MyLinearSVC, X_iris, np, y_iris):
+    C = 2
+    cus_svm_clf = MyLinearSVC(C=C, eta0=10, eta_d=1000, n_epochs=60000, random_state=2)
+    cus_svm_clf.fit(X_iris, y_iris)
+    cus_svm_clf.predict(np.array([[5, 2], [4, 1]]))
     return
 
 
@@ -384,22 +612,17 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Kernelized SVMs
-    """)
-    return
 
+    In machine learning, a kernel is a function capable of computing the dot product $\phi(a)^T \phi(b)$ without having to compute the transformation or even know the transformation. This makes the process much more computationally efficient while producing the same results.
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    ## Excercises
-    """)
-    return
+    $Equation$: Common Kernels
 
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
- 
+    $\begin{aligned}
+    \text{Linear:} \quad & K(\mathbf{a,b}) = \mathbf{a^Tb} \\
+    \text{Polynomial:} \quad & K(\mathbf{a,b}) = (\gamma\mathbf{a^Tb} + r)^d \\
+    \text{Gaussian RBF:} \quad & K(\mathbf{a,b}) = \exp(-\gamma\lVert \mathbf{a-b} \rVert) \\
+    \text{Sigmoid:} \quad & K(\mathbf{a,b}) = \tanh(\gamma\mathbf{a^Tb} + r) \\
+    \end{aligned}$
     """)
     return
 
