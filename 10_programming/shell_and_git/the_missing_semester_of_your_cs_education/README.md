@@ -1,4 +1,4 @@
-# Title
+# Missing Semester of Your CS Education
 
 - Source: [Missing Semester of Your CS Education by MIT](https://missing.csail.mit.edu/)
 - Status: in progress (ch. 1 of 19)
@@ -31,6 +31,4 @@
 
 ## See also
 
-- [Related notes](../../path/to/file.md)
-
-
+- ...
