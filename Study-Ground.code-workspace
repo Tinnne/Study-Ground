@@ -5,16 +5,20 @@
       "path": ".",
     },
     {
-      "name": "(01) Explore Libraries",
-      "path": "01_python_foundations/exploring_libraries",
+      "name": "Meta",
+      "path": "00_meta",
     },
     {
-      "name": "(01) HOMLP",
-      "path": "05_machine_learning/hands_on_ml_pytorch",
+      "name": "PROG-LIBS",
+      "path": "10_programming/python/exploring_libraries",
     },
     {
-      "name": "(01) DW Toolkit",
-      "path": "04_data_engineering/the_data_warehouse_toolkit",
+      "name": "ML-HOMLP",
+      "path": "60_machine_learning/classical_ml/hands_on_ml_pytorch",
+    },
+    {
+      "name": "DE-DWTK",
+      "path": "50_data_engineering/warehousing/the_data_warehouse_toolkit",
     },
   ],
   "settings": {
