@@ -364,11 +364,12 @@ A collection of one or more characters under a single or double quote. If a stri
 **Example:**
 
 ```py
-'Asabeneh'
-'Finland'
-'Python'
-'I love teaching'
-'I hope you are enjoying the first day of 30DaysOfPython Challenge'
+"Asabeneh"
+
+"Finland"
+"Python"
+"I love teaching"
+"I hope you are enjoying the first day of 30DaysOfPython Challenge"
 ```
 
 #### Booleans
@@ -378,8 +379,8 @@ A boolean data type is either a True or False value. T and F should be always up
 **Example:**
 
 ```python
-    True  #  Is the light on? If it is on, then the value is True
-    False # Is the light on? If it is off, then the value is False
+True  #  Is the light on? If it is on, then the value is True
+False  # Is the light on? If it is off, then the value is False
 ```
 
 #### List
@@ -390,9 +391,24 @@ Python list is an ordered collection which allows to store different data type i
 
 ```py
 [0, 1, 2, 3, 4, 5]  # all are the same data types - a list of numbers
-['Banana', 'Orange', 'Mango', 'Avocado'] # all the same data types - a list of strings (fruits)
-['Finland','Estonia', 'Sweden','Norway'] # all the same data types - a list of strings (countries)
-['Banana', 10, False, 9.81] # different data types in the list - string, integer, boolean and float
+[
+    "Banana",
+    "Orange",
+    "Mango",
+    "Avocado",
+]  # all the same data types - a list of strings (fruits)
+[
+    "Finland",
+    "Estonia",
+    "Sweden",
+    "Norway",
+]  # all the same data types - a list of strings (countries)
+[
+    "Banana",
+    10,
+    False,
+    9.81,
+]  # different data types in the list - string, integer, boolean and float
 ```
 
 #### Dictionary
@@ -403,12 +419,12 @@ A Python dictionary object is an unordered collection of data in a key value pai
 
 ```py
 {
-'first_name':'Asabeneh',
-'last_name':'Yetayeh',
-'country':'Finland',
-'age':250,
-'is_married':True,
-'skills':['JS', 'React', 'Node', 'Python']
+    "first_name": "Asabeneh",
+    "last_name": "Yetayeh",
+    "country": "Finland",
+    "age": 250,
+    "is_married": True,
+    "skills": ["JS", "React", "Node", "Python"],
 }
 ```
 
@@ -419,11 +435,20 @@ A tuple is an ordered collection of different data types like list but tuples ca
 **Example:**
 
 ```py
-('Asabeneh', 'Pawel', 'Brook', 'Abraham', 'Lidiya') # Names
+("Asabeneh", "Pawel", "Brook", "Abraham", "Lidiya")  # Names
 ```
 
 ```py
-('Earth', 'Jupiter', 'Neptune', 'Mars', 'Venus', 'Saturn', 'Uranus', 'Mercury') # planets
+(
+    "Earth",
+    "Jupiter",
+    "Neptune",
+    "Mars",
+    "Venus",
+    "Saturn",
+    "Uranus",
+    "Mercury",
+)  # planets
 ```
 
 #### Set
@@ -436,7 +461,7 @@ In later sections, we will go in detail about each and every Python data type.
 
 ```py
 {2, 4, 3, 5}
-{3.14, 9.81, 2.7} # order is not important in set
+{3.14, 9.81, 2.7}  # order is not important in set
 ```
 
 ### Checking Data types
@@ -458,23 +483,23 @@ The file name is `helloworld.py`
 ```py
 # Day 1 - 30DaysOfPython Challenge
 
-print(2 + 3)             # addition(+)
-print(3 - 1)             # subtraction(-)
-print(2 * 3)             # multiplication(*)
-print(3 / 2)             # division(/)
-print(3 ** 2)            # exponential(**)
-print(3 % 2)             # modulus(%)
-print(3 // 2)            # Floor division operator(//)
+print(2 + 3)  # addition(+)
+print(3 - 1)  # subtraction(-)
+print(2 * 3)  # multiplication(*)
+print(3 / 2)  # division(/)
+print(3**2)  # exponential(**)
+print(3 % 2)  # modulus(%)
+print(3 // 2)  # Floor division operator(//)
 
 # Checking data types
-print(type(10))          # Int
-print(type(3.14))        # Float
-print(type(1 + 3j))      # Complex number
-print(type('Asabeneh'))  # String
-print(type([1, 2, 3]))   # List
-print(type({'name':'Asabeneh'})) # Dictionary
-print(type({9.8, 3.14, 2.7}))    # Set
-print(type((9.8, 3.14, 2.7)))    # Tuple
+print(type(10))  # Int
+print(type(3.14))  # Float
+print(type(1 + 3j))  # Complex number
+print(type("Asabeneh"))  # String
+print(type([1, 2, 3]))  # List
+print(type({"name": "Asabeneh"}))  # Dictionary
+print(type({9.8, 3.14, 2.7}))  # Set
+print(type((9.8, 3.14, 2.7)))  # Tuple
 ```
 
 To run the python file check the image below. You can run the python file either by running the green button on Visual Studio Code or by typing _python helloworld.py_ in the terminal .
