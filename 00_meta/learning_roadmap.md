@@ -7,7 +7,7 @@ Everything I study or plan to study, in one place. An item moves from **Backlog*
 Resources that already have a folder. Status: `[x]` done, `[~]` in progress, `[ ]` not started.
 
 | Status | Resource | Home |
-|---|---|---|
+| --- | --- | --- |
 | [x] | 30 Days of Python | [10_programming/python/30_days_of_python](../10_programming/python/30_days_of_python) |
 | [~] | Python libraries exploration | [10_programming/python/exploring_libraries](../10_programming/python/exploring_libraries) |
 | [x] | Python Clean Code | [10_programming/python/python_clean_code](../10_programming/python/python_clean_code) |
@@ -20,6 +20,7 @@ Resources that already have a folder. Status: `[x]` done, `[~]` in progress, `[ 
 | [~] | Hands-On ML (PyTorch) | [60_machine_learning/classical_ml/hands_on_ml_pytorch](../60_machine_learning/classical_ml/hands_on_ml_pytorch) |
 | [ ] | fast.ai Practical Deep Learning | [60_machine_learning/deep_learning/fastai_practical_deep_learning](../60_machine_learning/deep_learning/fastai_practical_deep_learning) |
 | [ ] | Hugging Face course | [60_machine_learning/nlp_and_llm/huggingface_course](../60_machine_learning/nlp_and_llm/huggingface_course) |
+| [ ] | Design and Analysis of Experiments | [70_experimentation_and_causal/design_of_experiments/design_and_analysis_of_experiment/](../70_experimentation_and_causal/design_of_experiments/design_and_analysis_of_experiment/README.md) |
 | [ ] | 90 Days of DevOps | [80_mlops_and_cloud/devops/90_days_of_devops](../80_mlops_and_cloud/devops/90_days_of_devops) |
 | [ ] | Azure Databricks MLOps with MLflow | [80_mlops_and_cloud/ml_platforms/azure_databricks_mlops_mlflow](../80_mlops_and_cloud/ml_platforms/azure_databricks_mlops_mlflow) |
 | [x] | D3.js | [90_visualization_and_bi/d3_js](../90_visualization_and_bi/d3_js) |
@@ -36,6 +37,7 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 #### sql
 
 #### shell_and_git
+
 - MIT, [*The Missing Semester of Your CS Education*](https://missing.csail.mit.edu/)
 - Janssens, *Data Science at the Command Line*
 
@@ -46,6 +48,7 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 ### 30_algo_and_ds
 
 ### 40_data_analysis
+
 - McKinney, *Python for Data Analysis*
 - Bruce, Bruce, Gedeck, *Practical Statistics for Data Scientists*
 - Knaflic, *Storytelling with Data*
@@ -55,6 +58,7 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 #### warehousing
 
 #### systems_and_architecture
+
 - Kleppmann, *Designing Data-Intensive Applications* (DDIA)
 
 #### pipelines_and_orchestration
@@ -70,11 +74,13 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 #### deep_learning
 
 #### nlp_and_llm
+
 - Raschka, *Build a Large Language Model (From Scratch)*
 
 ### 70_experimentation_and_causal
 
 #### ab_testing
+
 - A/B testing basics (Evan Miller, simulations, one real test)
 - Kohavi, Tang, Xu, *Trustworthy Online Controlled Experiments*
 - Udacity, A/B Testing (free course by Google)
@@ -83,6 +89,7 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 - GrowthBook (open-source experimentation platform)
 
 #### design_of_experiments
+
 - Montgomery, *Design and Analysis of Experiments*
 - Box, Hunter, Hunter, *Statistics for Experimenters*
 
@@ -95,6 +102,7 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 #### ml_platforms
 
 #### ai_engineering
+
 - Huyen, *AI Engineering*
 
 ### 90_visualization_and_bi

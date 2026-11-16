@@ -52,6 +52,7 @@ The scope has two levels: a short **area code** for the top-level skill folder, 
 | `60_machine_learning/classical_ml/hands_on_ml_pytorch` | `ml-homlp` |
 | `60_machine_learning/deep_learning/fastai_practical_deep_learning` | `ml-fastai` |
 | `60_machine_learning/nlp_and_llm/huggingface_course` | `ml-hf` |
+| `70_experimentation_and_causal/design_of_experiments/design_and_analysis_of_experiment` | `exp-dae` |
 | `80_mlops_and_cloud/devops/90_days_of_devops` | `mlops-devops` |
 | `80_mlops_and_cloud/ml_platforms/azure_databricks_mlops_mlflow` | `mlops-azure` |
 | `90_visualization_and_bi/d3_js` | `viz-d3` |
