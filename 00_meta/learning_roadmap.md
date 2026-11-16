@@ -12,6 +12,7 @@ Resources that already have a folder. Status: `[x]` done, `[~]` in progress, `[ 
 | [~] | Python libraries exploration | [10_programming/python/exploring_libraries](../10_programming/python/exploring_libraries) |
 | [x] | Python Clean Code | [10_programming/python/python_clean_code](../10_programming/python/python_clean_code) |
 | [x] | LeetCode (SQL) | [10_programming/sql/leetcode](../10_programming/sql/leetcode/) |
+| [~] | The Missing Semester of Your CS Education | [10_programming/shell_and_git/the_missing_semester_of_your_cs_education](../10_programming/shell_and_git/the_missing_semester_of_your_cs_education) |
 | [~] | LeetCode (algorithms) | [30_algo_and_ds/leetcode](../30_algo_and_ds/leetcode) |
 | [x] | Hash table with TDD | [30_algo_and_ds/hash_table_with_tdd](../30_algo_and_ds/hash_table_with_tdd) |
 | [ ] | Mathematics for Machine Learning | [20_math_and_stats/mathematics_for_machine_learning](../20_math_and_stats/mathematics_for_machine_learning) |
@@ -38,7 +39,6 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 
 #### shell_and_git
 
-- MIT, [*The Missing Semester of Your CS Education*](https://missing.csail.mit.edu/)
 - Janssens, *Data Science at the Command Line*
 
 ### 20_math_and_stats
@@ -90,7 +90,6 @@ Resources I intend to study, grouped by folder. Empty headers are areas with not
 
 #### design_of_experiments
 
-- Montgomery, *Design and Analysis of Experiments*
 - Box, Hunter, Hunter, *Statistics for Experimenters*
 
 #### causal_inference

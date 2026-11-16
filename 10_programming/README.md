@@ -10,6 +10,8 @@ Python, SQL, and shell and Git.
   - [Python Clean Code](python/python_clean_code/README.md) — clean functions and project structure *(done)*
 - **SQL**
   - [LeetCode SQL](sql/leetcode/README.md) — SQL problem solutions (`0175`–`3808`) *(done)*
+- **Shell and Git**
+  - [Missing Semester of Your CS Education](shell_and_git/the_missing_semester_of_your_cs_education/README.md) - Shell and CLI (in progress)
 
 ## See also
 

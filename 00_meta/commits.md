@@ -44,6 +44,7 @@ The scope has two levels: a short **area code** for the top-level skill folder, 
 | `10_programming/python/exploring_libraries` | `prog-libs` |
 | `10_programming/python/python_clean_code` | `prog-cleancode` |
 | `10_programming/sql/leetcode` | `prog-sql` |
+| `10_programming/shell_and_git/the_missing_semester_of_your_cs_education` | `prog-miss` |
 | `20_math_and_stats/mathematics_for_machine_learning` | `math-mml` |
 | `20_math_and_stats/svd_image_compression` | `math-svd` |
 | `30_algo_and_ds/hash_table_with_tdd` | `algo-hashtable` |
