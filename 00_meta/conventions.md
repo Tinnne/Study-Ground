@@ -90,7 +90,7 @@ Use `notebook/` (plural) everywhere.
 
 ## Progress
 - [x] Ch 1
-- [ ] Ch 2
+- [ ] Ch 2S
 
 ## Key takeaways
 - ...
