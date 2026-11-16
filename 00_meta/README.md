@@ -21,15 +21,15 @@ Skills matter more than job titles, so the repo is organized by skill. A skill t
 
 ## Repo layout
 
-| Folder | Scope |
-|---|---|
-| `00_meta` | Role map, roadmap, resources, conventions, commit guide |
-| `10_programming` | Python, SQL, and (later) shell and Git |
-| `20_math_and_stats` | Linear algebra, calculus, probability, and statistics |
-| `30_algo_and_ds` | Algorithms and data structures |
-| `40_data_analysis` | EDA, pandas, analytical thinking |
-| `50_data_engineering` | Warehousing, pipelines, big data, streaming |
-| `60_machine_learning` | Classical ML, deep learning, NLP and LLMs |
-| `70_experimentation_and_causal` | A/B testing, design of experiments, causal inference |
-| `80_mlops_and_cloud` | DevOps, ML platforms, deployment |
-| `90_visualization_and_bi` | Dashboards, D3, Power BI |
+| Folder / File | Description |
+| :--- | :--- |
+| [00_meta/](../00_meta/README.md) | Role map, roadmap, resources, conventions, commit guide |
+| [10_programming/](../10_programming/README.md) | Python (courses, clean code, library experiments) and SQL practice |
+| [20_math_and_stats/](../20_math_and_stats/README.md) | Math and statistics studied and applied in code |
+| [30_algo_and_ds/](../30_algo_and_ds/README.md) | Algorithms, data structures, and problem-solving practice |
+| [40_data_analysis/](../40_data_analysis/README.md) | Exploratory analysis and analytical thinking |
+| [50_data_engineering/](../50_data_engineering/README.md) | Warehousing, modeling, and pipelines |
+| [60_machine_learning/](../60_machine_learning/README.md) | Classical ML, deep learning, and modern AI courses |
+| [70_experimentation_and_causal/](../70_experimentation_and_causal/README.md) | A/B testing, design of experiments, causal inference |
+| [80_mlops_and_cloud/](../80_mlops_and_cloud/README.md) | Deploying, tracking, and operating ML on cloud platforms |
+| [90_visualization_and_bi/](../90_visualization_and_bi/README.md) | Data visualization, dashboards, and BI tooling |
