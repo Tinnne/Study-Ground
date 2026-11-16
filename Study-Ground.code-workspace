@@ -13,6 +13,10 @@
       "path": "10_programming/python/exploring_libraries",
     },
     {
+      "name": "PROG-MISS",
+      "path": "10_programming/shell_and_git/the_missing_semester_of_your_cs_education",
+    },
+    {
       "name": "ML-HOMLP",
       "path": "60_machine_learning/classical_ml/hands_on_ml_pytorch",
     },
