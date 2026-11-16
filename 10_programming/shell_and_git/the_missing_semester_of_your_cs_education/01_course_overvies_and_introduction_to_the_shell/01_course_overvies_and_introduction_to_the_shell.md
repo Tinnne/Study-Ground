@@ -4,13 +4,13 @@
 
 ### What is the shell
 
-Computers have multiple interfaces for giving commands such as GUI (graphical user interfaces), voice interfaces, AR/VR. These are great for 80% of the use cases, since they cover most of a user's needs, however are limited on certain things. This is where the textual iterface, The Shell comes to play. 
+Computers have multiple interfaces for giving commands such as GUI (graphical user interfaces), voice interfaces, AR/VR. These are great for 80% of the use cases, since they cover most of a user's needs, however are limited on certain things. This is where the textual iterface, The Shell comes to play.
 
 On Linux and MacOS the shell is usually bash (Bourne Again SHell). While on Windows it will likely be powershell. Since bash is the most widely used shell, this shell will be the main focus.
 
 ### Why should you care about it
 
-The shell is not just usually much faster than clicking around, it is also more expresive since it is able to combine multiple programs. Additionally, it is also possible to automate nearly any task with the shell. 
+The shell is not just usually much faster than clicking around, it is also more expresive since it is able to combine multiple programs. Additionally, it is also possible to automate nearly any task with the shell.
 
 ### Navigating in the shell
 
@@ -32,7 +32,7 @@ If we want to provide an argument that contains spaces or other special characte
 
 #### man (manual)
 
-One of the most important command when starting out is `man`, short for "manual" which will show more information about any command in the system. For example, `man date` will explain what `date` is and its arguments. Another ways is to use `--help` argument which will work on most commnnds. 
+One of the most important command when starting out is `man`, short for "manual" which will show more information about any command in the system. For example, `man date` will explain what `date` is and its arguments. Another ways is to use `--help` argument which will work on most commnnds.
 
 #### cd (change directory)
 
@@ -40,9 +40,9 @@ One of the most important command when starting out is `man`, short for "manual"
 
 #### pwd
 
-When unsure of the current working directory, we can run `pwd` which produce the current working directory. 
+When unsure of the current working directory, we can run `pwd` which produce the current working directory.
 
-> We can install `zoxide` to speedup `cd` ing, since it wil remember the frequently visited path. 
+> We can install `zoxide` to speedup `cd` ing, since it wil remember the frequently visited path.
 >
 > And `eza` for a more human-friendly `ls`
 
@@ -57,7 +57,7 @@ if we do `echo $PATH` the shell with output which directproes the shell should s
 
 > `bat` can be used as alternative to `cat` for syntax highlighting and scrolling.
 
-There is also `grep pattern file` which finds lines matching `pattern` in `file`. Here `pattern` is actually a regex which can be used for complex patterns. 
+There is also `grep pattern file` which finds lines matching `pattern` in `file`. Here `pattern` is actually a regex which can be used for complex patterns.
 
 > `ripgrep` is the alternative of `grep` for a faster and more human-friendly alternative.
 
