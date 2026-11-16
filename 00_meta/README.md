@@ -5,7 +5,6 @@ This folder holds things about the repo and my learning process, not learning co
 ## Files
 
 - [learning_roadmap.md](learning_roadmap.md): planned study order, with each item linking to its home folder
-- [resources.md](resources.md): reading list, courses, and bookmarks
 - [commits.md](commits.md): commit message format (Conventional Commits)
 - [conventions.md](conventions.md): folder layout, naming rules, README template, cross-link format
 
