@@ -34,7 +34,7 @@ Every project separates material that is **not mine** from material that is **mi
 <project>/
 ├── README.md        # source link, status, key takeaways
 ├── reference/       # upstream material (course repos, book files), kept as downloaded
-├── notebooks/       # my notebooks: exercises, experiments, solutions
+├── notebook/       # my notebook: exercises, experiments, solutions
 ├── src/             # my reusable code, when the project has any
 ├── pyproject.toml   # project dependencies
 └── uv.lock

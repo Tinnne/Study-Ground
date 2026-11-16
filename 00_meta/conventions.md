@@ -46,12 +46,12 @@ resource_name/
 └── reference/
 ```
 
-Course-based resources (exercises and notebooks):
+Course-based resources (exercises and notebook):
 
 ```
 resource_name/
 ├── README.md
-├── notebooks/        # my exercises and solutions, numbered to match the lessons
+├── notebook/        # my exercises and solutions, numbered to match the lessons
 ├── reference/
 ├── pyproject.toml
 └── uv.lock
@@ -63,21 +63,21 @@ Code-based resources (implementations, tools):
 resource_name/
 ├── README.md
 ├── src/
-├── notebooks/
+├── notebook/
 ├── tests/
 ├── reference/
 ├── pyproject.toml
 └── uv.lock
 ```
 
-Use `notebooks/` (plural) everywhere.
+Use `notebook/` (plural) everywhere.
 
 ## Where READMEs go
 
 - Root and `00_meta`: always.
 - Each top-level skill folder: always (scope, contents, `See also`).
 - Each resource or project folder: always (source, progress, takeaways). A README inside `reference/` belongs to the upstream project and does not count.
-- Mid-level grouping folders, organizing subfolders (`notebooks/`, `src/`, `reference/`), and individual problem folders: skip.
+- Mid-level grouping folders, organizing subfolders (`notebook/`, `src/`, `reference/`), and individual problem folders: skip.
 - Placeholder folders: a one-line README, so Git tracks them.
 
 ## Resource README template
