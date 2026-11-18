@@ -5,7 +5,7 @@
 
 ## Progress
 
-- [~] Ch 1: Course Overview + Introduction to the Shell
+- [x] Ch 1: Course Overview + Introduction to the Shell
 - [ ] Ch 2: Command-line Environment
 - [ ] Ch 3: Development Environment and Tools
 - [ ] Ch 4: Debugging and Profiling
@@ -27,7 +27,9 @@
 
 ## Key takeaways
 
-- ...
+- Shell is some sort of programming language.
+- we merge multiple commands into a script, and long scripts can be put inside a .sh file. 
+- It is a really versatile tool to get information about whats inside of our computer.
 
 ## See also
 
