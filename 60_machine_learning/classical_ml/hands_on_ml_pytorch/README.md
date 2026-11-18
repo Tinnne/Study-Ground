@@ -11,7 +11,7 @@
 - [x] Ch 04: Training Models
 - [x] Ch 05: Decision Trees
 - [x] Ch 06: Ensemble Learning and Random Forests
-- [ ] Ch 07: Dimensionality Reduction
+- [~] Ch 07: Dimensionality Reduction
 - [ ] Ch 08: Unsupervised Learning Techniques
 - [ ] Ch 09: Introduction to Artificial Neural Networks
 - [ ] Ch 10: Building Neural Networks with PyTorch
