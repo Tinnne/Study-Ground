@@ -13,10 +13,11 @@ Resources that already have a folder. Status: `[x]` done, `[~]` in progress, `[ 
 | [x] | Python Clean Code | [10_programming/python/python_clean_code](../10_programming/python/python_clean_code) |
 | [x] | LeetCode (SQL) | [10_programming/sql/leetcode](../10_programming/sql/leetcode/) |
 | [~] | The Missing Semester of Your CS Education | [10_programming/shell_and_git/the_missing_semester_of_your_cs_education](../10_programming/shell_and_git/the_missing_semester_of_your_cs_education) |
-| [~] | LeetCode (algorithms) | [30_algo_and_ds/leetcode](../30_algo_and_ds/leetcode) |
-| [x] | Hash table with TDD | [30_algo_and_ds/hash_table_with_tdd](../30_algo_and_ds/hash_table_with_tdd) |
 | [ ] | Mathematics for Machine Learning | [20_math_and_stats/mathematics_for_machine_learning](../20_math_and_stats/mathematics_for_machine_learning) |
 | [x] | SVD image compression | [20_math_and_stats/svd_image_compression](../20_math_and_stats/svd_image_compression) |
+| [ ] | Think Stats | [20_math_and_stats/think_stats](../20_math_and_stats/think_stats) |
+| [~] | LeetCode (algorithms) | [30_algo_and_ds/leetcode](../30_algo_and_ds/leetcode) |
+| [x] | Hash table with TDD | [30_algo_and_ds/hash_table_with_tdd](../30_algo_and_ds/hash_table_with_tdd) |
 | [~] | The Data Warehouse Toolkit | [50_data_engineering/warehousing/the_data_warehouse_toolkit](../50_data_engineering/warehousing/the_data_warehouse_toolkit) |
 | [~] | Hands-On ML (PyTorch) | [60_machine_learning/classical_ml/hands_on_ml_pytorch](../60_machine_learning/classical_ml/hands_on_ml_pytorch) |
 | [ ] | fast.ai Practical Deep Learning | [60_machine_learning/deep_learning/fastai_practical_deep_learning](../60_machine_learning/deep_learning/fastai_practical_deep_learning) |

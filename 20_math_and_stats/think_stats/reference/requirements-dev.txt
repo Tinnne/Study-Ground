@@ -1,0 +1,12 @@
+-r requirements.txt
+black
+nb_black==1.0.5
+flake8
+nbformat
+nbmake
+pytest
+jupytext
+jupyter-book<2
+ghp-import
+sphinx-sitemap
+sphinxext-opengraph
