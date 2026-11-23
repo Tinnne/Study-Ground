@@ -316,6 +316,23 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ### Randomized PCA
+
+    if we sed the `svd_solver` hyperparameter to "randomized" scikit-learn will use a stochastic algorithm caled randomized PCA that will find an approximation of the first PC. Which makes its computational complexity $O(m \times d^2) + O(d^3)$ instead of $O(m \times n^2) + O(n^3)$.
+    """)
+    return
+
+
+@app.cell
+def _(PCA, Xtr_mnist):
+    rnd_pca = PCA(n_components=154, svd_solver="randomized", random_state=42)
+    X_reduced_rnd_pca = rnd_pca.fit_transform(Xtr_mnist)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ### Incremental PCA
 
     The drawbacks of the previous algorithm is that it requires the whole dataset to fit into memory, fortunately there is Incremental PCA (IPCA) which allows splitting the training set into mini-batches.
