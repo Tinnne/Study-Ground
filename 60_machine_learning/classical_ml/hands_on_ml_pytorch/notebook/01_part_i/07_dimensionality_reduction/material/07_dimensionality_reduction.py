@@ -454,6 +454,69 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## LLE
+
+    Locally Linear Embedding (LLE) is a nonlinear dimensionality reduction technique. It is a manifold learning technique, it determines how each training instance relates to its nearest neighobors, then looks for a low dimensional representation. It is good for unrolling twisted manifolds, however it does not scale well.
+    """)
+    return
+
+
+@app.cell
+def _():
+    from sklearn.manifold import LocallyLinearEmbedding
+    from sklearn.datasets import make_swiss_roll
+
+    X_swiss, t = make_swiss_roll(n_samples=1000, noise=0.2, random_state=42)
+    lle = LocallyLinearEmbedding(n_components=2, n_neighbors=10, random_state=42)
+    X_unrolled = lle.fit_transform(X_swiss)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    LLE will unroll the swiss roll and maintain the distance between instances. However it only preserve it on a smaller distance, therefore the final unrolled shaped may be different.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    LLE works by first identifying the k-nearest neighbors for each instance, and then it reconstruct the instance by using a linear funtion on the neighbors.
+
+    $Equation$: LLE Step 1 - Linearly Modeling Local Relationships
+
+    $\widehat{\mathbf{W}} =\underset{\mathbf{W}}{\argmin} \displaystyle\sum^{m}_{i=1} \left( \mathbf{x}^{(i)} - \displaystyle\sum^{m}_{j=1} w_{i,j} \mathbf{x}^{(j)} \right)^2$
+
+    $\text{subject to }\begin{cases}
+        w_{i,j} = 0 & \text{if } \mathbf{x}^{(j)} \text{ is not one of the } k \text{ n.n. of } \mathbf{x}^{(i)} \\
+        \displaystyle\sum_{j=1}^{m} w_{i,j} = 1 & \text{for } i = 1, 2, \cdots, m \\
+    \end{cases}$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    After that, we project the matrix into a lower dimensional space while maintaining the relationship between training instances. Where before we tune the weights, now we keep the weights but tune the instances, to find the optimal position for each instance on a lower dimensional space.
+
+    $Equation$ LLE Step 2.- Reducing Dimensionality while Preserving Relationship
+
+    $ \widehat{\mathbf{Z}} = \underset{\mathbf{Z}}{\argmin} \displaystyle\sum^{m}_{i=1} \left( \mathbf{z}^{(i)} - \displaystyle\sum^{m}_{j=1} \hat{w}_{i,j}\mathbf{z}^{(j)} \right)^2 $
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The computational complexity of Scikit-Learn's `LLE` is:
+    - $O(m \log(m)n \log(k))$ for finding the k-nearest neighbors,
+    - $O(mnk^3)$ for optimizing the weights
+    - $O(dm^2)$ for constructing the low dimensional representations
+
+    The $m^2$ on the last term makes this algorithm scales poorly with large dataset. LLE is heavier than projection, however it can construct a better low dimensional representations, especiall on nonlinear dataset.
     """)
     return
 
@@ -462,6 +525,22 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Other Dimensionality Reduction Techniques
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
     """)
     return
 
