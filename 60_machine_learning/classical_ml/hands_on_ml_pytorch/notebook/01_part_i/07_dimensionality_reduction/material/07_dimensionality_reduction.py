@@ -113,7 +113,7 @@ def _():
     X += 0.28 * rng.standard_normal((m, 3))  # add more noise
     X = Rotation.from_rotvec([np.pi / 29, -np.pi / 20, np.pi / 4]).apply(X)
     X += [0.2, 0, 0.2]  # shift a bit
-    return X, np
+    return X, np, rng
 
 
 @app.cell
@@ -210,7 +210,7 @@ def _(mo):
 def _(PCA, np, pca):
     from sklearn.datasets import fetch_openml
 
-    mnist = fetch_openml('mnist_784', as_frame=False)
+    mnist = fetch_openml("mnist_784", as_frame=False)
     Xtr_mnist, ytr_mnist = mnist.data[:60_000], mnist.target[:60_000]
     Xte_mnist, yte_mnist = mnist.data[60_000:], mnist.target[60_000:]
 
@@ -337,6 +337,40 @@ def _(Xtr_mnist, np):
         inc_pca.partial_fit(Xba_mnist_inc)
 
     Xtr_mnist_inc_reduced = inc_pca.transform(Xtr_mnist)
+    return IncrementalPCA, n_batches
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Alternatively, we can use NumPy's `memmap` class which makes it so that file stored on disk looked like it were entirely on memory.
+    """)
+    return
+
+
+@app.cell
+def _(Xtr_mnist, np):
+    filename = "mnist.mmap"
+    X_mmap_create = np.memmap(filename, dtype="float32", mode="write", shape=Xtr_mnist.shape)
+    X_mmap_create[:] = Xtr_mnist
+    X_mmap_create.flush()
+    return (filename,)
+
+
+@app.cell
+def _(IncrementalPCA, filename, n_batches, np):
+    X_mmap = np.memmap(filename, dtype="float32", mode="readonly").reshape(-1, 784)
+    mmap_batch_size = X_mmap.shape[0] // n_batches
+    mmap_inc_pca = IncrementalPCA(n_components=154, batch_size=mmap_batch_size)
+    mmap_inc_pca.fit(X_mmap)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    > For very high dimensional PCA can be slow since its computational complexity is $O(m \times d^2) + O(d^3)$
+    """)
     return
 
 
@@ -344,6 +378,74 @@ def _(Xtr_mnist, np):
 def _(mo):
     mo.md(r"""
     ## Random Projection
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    As its name suggests, this algorithm projects the data to a lower dimensional space using random linear projection. Even though at first we may think this is not a good idea, it appears that a random projection is actually very likely to preserve distances. However, if too many dimensions are dropped, the information loss will be significant. Fortunately, there is a formula we can use created by Johnson and Lindenstrauss.
+
+    $Equation$: Johnson-Lindenstrauss Minimum Dimension
+
+    $d \ge \dfrac{4\log{(m)}}{\frac{1}{2} \epsilon^2 -\frac{1}{3} \epsilon^3}$
+    """)
+    return
+
+
+@app.cell
+def _():
+    from sklearn.random_projection import johnson_lindenstrauss_min_dim
+
+    m_rnd_proj = 5000       # Instances
+    e_rnd_proj = 0.1        # square distance limit
+    johnson_lindenstrauss_min_dim(m_rnd_proj, eps=e_rnd_proj)
+    return e_rnd_proj, johnson_lindenstrauss_min_dim, m_rnd_proj
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now we know that for a dataset with 5000 instances, to keep its square distance under 10%, we require 7300 dimensions. Next we can use it by creating a random matrix and project the dataset into it
+    """)
+    return
+
+
+@app.cell
+def _(e_rnd_proj, johnson_lindenstrauss_min_dim, m_rnd_proj, np, rng):
+    n_rnd_proj = 20_000
+
+    _rng = np.random.default_rng(seed=42)
+    d_rnd_proj = johnson_lindenstrauss_min_dim(m_rnd_proj, eps=e_rnd_proj)
+    P_rnd_proj = rng.standard_normal((d_rnd_proj, n_rnd_proj)) / np.sqrt(d_rnd_proj)
+
+    X_rnd_proj = rng.standard_normal((m_rnd_proj, n_rnd_proj))
+    X_reduced_rnd_proj = X_rnd_proj @ P_rnd_proj.T
+    return (X_rnd_proj,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Randomized projection is really fast compared to the other algorithms. To train it we only require the loss ($\epsilon$) and instance ($m$). On situations where randomized PCA take too long, we can use Random Projection. However as it is faster, it loss a bit more signal than PCA.
+    """)
+    return
+
+
+@app.cell
+def _(X_rnd_proj):
+    from sklearn.random_projection import GaussianRandomProjection
+
+    gauss_rnd_proj = GaussianRandomProjection(eps=0.1, random_state=42)
+    X_reduced_gauss_rnd_proj = gauss_rnd_proj.fit_transform(X_rnd_proj)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Another class we can use is `SparseRandomProjection` which uses a sparse random matrix and then perform the projection. The benefit of tis is the random matrix is very small compared to the dense gaussian matrix. And since zeros are easier to compute, it will also be faster than the gaussian projection, while only losing very slightly on information.
     """)
     return
 
