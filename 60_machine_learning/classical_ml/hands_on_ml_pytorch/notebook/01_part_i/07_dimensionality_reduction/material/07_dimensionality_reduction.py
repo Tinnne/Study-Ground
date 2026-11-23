@@ -532,15 +532,27 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
-    """)
-    return
+    Other than the mentioned methods, there are a few other popular methods on Scikit-Learn:
 
+    - `sklearn.manifold.mds`
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
- 
+        Multidimensional Scaling (MDS) reduces dimensionality while preserving the distances between instances. It is the same concept as random projection, but MDS works on low-dimensional data while random projection does not do well.
+
+    - `sklearn.manifold.Isomap`
+
+        Isomap connects each instance to its nearest neighbors, then reduces the dimensionality while preserving the geodesic distance between instances.
+
+    - `sklearn.manifold.TSNE`
+
+        t-Distributed Stochastic Neighbor Embedding (t-SNE) tries to keep similar instances close and dissimilar instances appart. However it is not meant to be used as a preprocessing step for an ml model, more of an visualization tool.
+
+    - `skelarn.discriminant_analysis.LinearDiscriminantAnalysis`
+
+        Linear Discriminant Analysis (LDA) is a linear classification algorithm that learns the most discriminative axes between classes. It then uses the axes to project the data, which will keep classes as far appart as possible.
+
+    - UMAP
+
+        Uniform Manifold Approximation and Projection (UMAP) is similar to t-SNE, however it tries to preserve both the local and global datasets. It also scales better than t-SNE. It is accessible from `umap-learn` package
     """)
     return
 
