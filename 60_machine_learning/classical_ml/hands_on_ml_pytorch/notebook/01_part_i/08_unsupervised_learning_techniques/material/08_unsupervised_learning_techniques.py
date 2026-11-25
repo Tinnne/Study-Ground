@@ -287,7 +287,94 @@ def _(X, kmeans):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    > New algorithm called [e-means](https://www.youtube.com/watch?v=AGehkbQrBpY&t=1408s), which is multiple times faster and also better than any other k-means algorithm.
+    > There is also a new algorithm called [e-means](https://www.youtube.com/watch?v=AGehkbQrBpY&t=1408s), which is multiple times faster and also better than any other k-means algorithm.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Finding the optimal number of clusters
+
+    On the previous dataset, we can set the amount of clusters to 5, since we know that the dataset have 5 clusters. However on real dataset, it wouldn't be so easy to know the amout of clusters. One idea is to find the k that will have the lowest inertia, however more clusters will always have a lower inertia. So that algorithm will keep adding more clusters until every instance is represented by a cluster.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(KMeans, X, plt):
+    # Inertia and k
+
+    kmeans_per_k = [KMeans(n_clusters=k, random_state=43).fit(X) for k in range(1, 10)]
+    _inertias = [model.inertia_ for model in kmeans_per_k]
+
+    plt.figure(figsize=(8, 3.5))
+    plt.plot(range(1, 10), _inertias, "bo-")
+    plt.xlabel("$k$")
+    plt.ylabel("Inertia")
+    plt.annotate(
+        "",
+        xy=(3, _inertias[2]),
+        xytext=(3.8, 30000),
+        arrowprops=dict(facecolor="black", shrink=0.1),
+    )
+    plt.text(4, 30000, "Elbow", horizontalalignment="center")
+    plt.grid()
+
+    plt.show()
+    return (kmeans_per_k,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that it is shaped like an arm, and there is an elbow, the point where the inertia lowers way slower after the k amount of cluster. Therefore the more precise way is to use silhoutte score, which is the mean silhoutte coefficient over all the instances.
+
+    $Equation$: Silhoutte Coefficient
+
+    Silhoutte Coef. = $\dfrac{b - a}{max(a, b)}$
+
+    Where:
+
+    - $a$: mean distance to the other instances in the same cluster
+    - $b$: mean distane to the instances of the next closest cluster
+
+    Silhoutte Score will range between -1 to 1, A silhoutte coef. of 1 means that the instances are well inside of its own cluster, while a silhoutte coef. of -1 means that the instance is in the wrong cluster.
+    """)
+    return
+
+
+@app.cell
+def _(X, kmeans):
+    from sklearn.metrics import silhouette_score
+
+    silhouette_score(X, kmeans.labels_)
+    return (silhouette_score,)
+
+
+@app.cell(hide_code=True)
+def _(X, kmeans_per_k, plt, silhouette_score):
+    # Silhoutte Score and k
+
+    _silhouette_scores = [
+        silhouette_score(X, model.labels_) for model in kmeans_per_k[1:]
+    ]
+
+    plt.figure(figsize=(8, 3))
+    plt.plot(range(2, 10), _silhouette_scores, "bo-")
+    plt.xlabel("$k$")
+    plt.ylabel("Silhouette score")
+    plt.grid()
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Using silhoutte scores, we can see the point where our clustering model performs the best, which is on 4 clusters.
     """)
     return
 
