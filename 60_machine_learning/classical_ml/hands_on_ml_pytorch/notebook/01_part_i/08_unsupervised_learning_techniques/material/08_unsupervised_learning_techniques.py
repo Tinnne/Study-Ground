@@ -82,18 +82,18 @@ def _():
     from sklearn.datasets import make_blobs
     from sklearn.cluster import KMeans
 
-    k = 5
-    X, y = make_blobs(
+    k_blobs = 5
+    X_blob, _ = make_blobs(
         n_samples=2000,
         n_features=2,
-        centers=k,
+        centers=k_blobs,
         random_state=42,
     )
-    return KMeans, X, k
+    return KMeans, X_blob, k_blobs
 
 
 @app.cell(hide_code=True)
-def _(X):
+def _(X_blob):
     # plot the dataset
 
     import matplotlib.pyplot as plt
@@ -104,7 +104,7 @@ def _(X):
         plt.ylabel("$x_2$", rotation=0)
 
     plt.figure(figsize=(8, 4))
-    plot_clusters(X)
+    plot_clusters(X_blob)
     plt.gca().set_axisbelow(True)
     plt.grid()
 
@@ -113,9 +113,9 @@ def _(X):
 
 
 @app.cell
-def _(KMeans, X, k):
-    kmeans = KMeans(n_clusters=k, random_state=42)
-    y_pred_kmeans = kmeans.fit_predict(X)
+def _(KMeans, X_blob, k_blobs):
+    kmeans = KMeans(n_clusters=k_blobs, random_state=42)
+    y_pred_kmeans = kmeans.fit_predict(X_blob)
     y_pred_kmeans
     return (kmeans,)
 
@@ -141,7 +141,7 @@ def _(kmeans):
 
 
 @app.cell(hide_code=True)
-def _(X, kmeans, plt):
+def _(X_blob, kmeans, plt):
     # Decision Boundaries
 
     import numpy as np
@@ -208,10 +208,10 @@ def _(X, kmeans, plt):
             plt.tick_params(labelleft=False)
 
     plt.figure(figsize=(8, 4))
-    plot_decision_boundaries(kmeans, X)
+    plot_decision_boundaries(kmeans, X_blob)
 
     plt.show()
-    return
+    return (np,)
 
 
 @app.cell(hide_code=True)
@@ -225,8 +225,8 @@ def _(mo):
 
 
 @app.cell
-def _(X, kmeans):
-    kmeans.transform(X[:4]).round(2)
+def _(X_blob, kmeans):
+    kmeans.transform(X_blob[:4]).round(2)
     return
 
 
@@ -278,9 +278,9 @@ def _(kmeans):
 
 
 @app.cell
-def _(X, kmeans):
+def _(X_blob, kmeans):
     # Score follows the "greater is better" rule therefore the value is negative inertia
-    kmeans.score(X)
+    kmeans.score(X_blob)
     return
 
 
@@ -303,10 +303,12 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(KMeans, X, plt):
+def _(KMeans, X_blob, plt):
     # Inertia and k
 
-    kmeans_per_k = [KMeans(n_clusters=k, random_state=43).fit(X) for k in range(1, 10)]
+    kmeans_per_k = [
+        KMeans(n_clusters=k, random_state=43).fit(X_blob) for k in range(1, 10)
+    ]
     _inertias = [model.inertia_ for model in kmeans_per_k]
 
     plt.figure(figsize=(8, 3.5))
@@ -346,19 +348,19 @@ def _(mo):
 
 
 @app.cell
-def _(X, kmeans):
+def _(X_blob, kmeans):
     from sklearn.metrics import silhouette_score
 
-    silhouette_score(X, kmeans.labels_)
+    silhouette_score(X_blob, kmeans.labels_)
     return (silhouette_score,)
 
 
 @app.cell(hide_code=True)
-def _(X, kmeans_per_k, plt, silhouette_score):
+def _(X_blob, kmeans_per_k, plt, silhouette_score):
     # Silhoutte Score and k
 
     _silhouette_scores = [
-        silhouette_score(X, model.labels_) for model in kmeans_per_k[1:]
+        silhouette_score(X_blob, model.labels_) for model in kmeans_per_k[1:]
     ]
 
     plt.figure(figsize=(8, 3))
@@ -383,6 +385,10 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Limits of k-Means
+
+    Even though k-means have a lot of merits, it is not perfect. First, requires multiple runs to avoid suboptimal results, and we need to specify the number of clusters which is quite hard. It also does not behave well when the clusters have varying sizes, desities, or non spherical shapes.
+
+    > For k-means it is important to scale the inpot features to avoid stretched clusters. It does not guarantee all clusters to be spherical, but it generally helps.
     """)
     return
 
@@ -391,6 +397,351 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Using Clustering for Image Segmentation
+
+    Image segmentation is the task of partitioning an image into multiple segments, and there are several variants of it:
+    - Color Segmentation: Pixels with similar color gets assigned to the same segment.
+    - Semantic Segmentaion: Pixels that belong to the same object type are assigned to the same segment.
+    - Instance Segmentation Pixels that beling to the same individual object are assigned to the same segment.
+
+    The current SOTA in semantic or instance segmentation is achieved by using complex architectures based on CNN or Vision Transformers.
+
+    However, now we are going to try using k-means to do color segmentation which is much simpler. To do so, we use the Pollow package.
+    """)
+    return
+
+
+@app.cell
+def _():
+    from pathlib import Path
+    import urllib.request
+
+    homlp_root = "https://github.com/ageron/handson-mlp/raw/main/"
+    _filename = "ladybug.png"
+    image_filepath = Path(f"my_{_filename}")
+    if not image_filepath.is_file():
+        print("Downloading", _filename)
+        url = f"{homlp_root}/images/unsupervised_learning/{_filename}"
+        urllib.request.urlretrieve(url, image_filepath)
+    return (image_filepath,)
+
+
+@app.cell
+def _(image_filepath, np):
+    import PIL
+
+    image = np.asarray(PIL.Image.open(image_filepath))
+    image.shape
+    return (image,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the image is 3 dimensional, the first is height, second is width, and the final weight is the color channels. Which on this case is RGB. However different images may have a different amount of channer, RGB has 3, grayscale images will only have 1, while images with alpha may have 4.
+    """)
+    return
+
+
+@app.cell
+def _(KMeans, image):
+    X_image = image.reshape(-1, 3)
+    image_kmeans = KMeans(n_clusters=8, random_state=42).fit(X_image)
+    segmented_image = image_kmeans.cluster_centers_[image_kmeans.labels_]
+    segmented_image = segmented_image.reshape(image.shape)
+    return (X_image,)
+
+
+@app.cell(hide_code=True)
+def _(KMeans, X_image, image, plt):
+    # Segmented Image result
+
+    segmented_imgs = []
+    n_colors = (10, 8, 6, 4, 2)
+    for n_clusters in n_colors:
+        _kmeans = KMeans(n_clusters=n_clusters, random_state=42).fit(X_image)
+        segmented_img = _kmeans.cluster_centers_[_kmeans.labels_]
+        segmented_imgs.append(segmented_img.reshape(image.shape))
+
+    plt.figure(figsize=(10, 5))
+    plt.subplots_adjust(wspace=0.05, hspace=0.1)
+
+    plt.subplot(2, 3, 1)
+    plt.imshow(image)
+    plt.title("Original image")
+    plt.axis("off")
+
+    for idx, n_clusters in enumerate(n_colors):
+        plt.subplot(2, 3, 2 + idx)
+        plt.imshow(segmented_imgs[idx] / 255)
+        plt.title(f"{n_clusters} colors")
+        plt.axis("off")
+
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Using Clustering for Semi-Supervised Learning
+
+    Another use case for clustering is in semi-supervised learning, when we have a lot of unlabeled instances and a few of labeled instances, clustering can help on deciding the label for those instances.
+    """)
+    return
+
+
+@app.cell
+def _():
+    from sklearn.datasets import load_digits
+
+    X_digits, y_digits = load_digits(return_X_y=True)
+    Xtr_digits, ytr_digits = X_digits[:1400], y_digits[:1400]
+    Xte_digits, yte_digits = X_digits[1400:], y_digits[1400:]
+    return Xte_digits, Xtr_digits, yte_digits, ytr_digits
+
+
+@app.cell
+def _(Xte_digits, Xtr_digits, yte_digits, ytr_digits):
+    from sklearn.linear_model import LogisticRegression
+
+    n_labeled = 50
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(Xtr_digits[:n_labeled], ytr_digits[:n_labeled])
+    _log_reg.score(Xte_digits, yte_digits)
+    return (LogisticRegression,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the model's accuracy is not great since it only trains on the small subset of data that is already labeled.
+    """)
+    return
+
+
+@app.cell
+def _(KMeans, Xtr_digits):
+    k_digits = 50
+    kmeans_digits = KMeans(n_clusters=k_digits, random_state=42)
+    X_digits_dist = kmeans_digits.fit_transform(Xtr_digits)
+    representative_digits_idx = X_digits_dist.argmin(axis=0)
+    X_representative_digits = Xtr_digits[representative_digits_idx]
+    return (
+        X_digits_dist,
+        X_representative_digits,
+        k_digits,
+        kmeans_digits,
+        representative_digits_idx,
+    )
+
+
+@app.cell
+def _(X_representative_digits, k_digits, plt):
+    plt.figure(figsize=(8, 2))
+    for _index, X_representative_digit in enumerate(X_representative_digits):
+        plt.subplot(k_digits // 10, 10, _index + 1)
+        plt.imshow(
+            X_representative_digit.reshape(8, 8),
+            cmap="binary",
+            interpolation="bilinear",
+        )
+        plt.axis("off")
+
+    plt.show()
+    return
+
+
+@app.cell
+def _(np):
+    # manualy labeled digits
+    y_representative_digits = np.array([
+        8, 0, 1, 3, 6, 7, 5, 4, 2, 8,
+        2, 3, 9, 5, 3, 9, 1, 7, 9, 1,
+        4, 6, 9, 7, 5, 2, 2, 1, 3, 3,
+        6, 0, 4, 9, 8, 1, 8, 4, 2, 4,
+        2, 3, 9, 7, 8, 9, 6, 5, 6, 4,
+    ])
+    return (y_representative_digits,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now, we have a dataset with 50 labeled instance, and each instance is a representation of each cluster. Now lets test the performance
+    """)
+    return
+
+
+@app.cell
+def _(
+    LogisticRegression,
+    X_representative_digits,
+    Xte_digits,
+    y_representative_digits,
+    yte_digits,
+):
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(X_representative_digits, y_representative_digits)
+    _log_reg.score(Xte_digits, yte_digits)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    And we can see here that we got a performance bump. Since it is usually expensive to label instances manually, especially by experts. It is a good idea to use representative instance rather than labeling randomly.
+
+    Now to take this further, we give the same label to all of the instances in the same cluster as the representation instance. This is called label propagation
+    """)
+    return
+
+
+@app.cell
+def _(
+    LogisticRegression,
+    Xte_digits,
+    Xtr_digits,
+    k_digits,
+    kmeans_digits,
+    np,
+    y_representative_digits,
+    yte_digits,
+):
+    ytr_propagated = np.empty(len(Xtr_digits), dtype=np.int64)
+    for _i in range(k_digits):
+        ytr_propagated[kmeans_digits.labels_ == _i] = y_representative_digits[_i]
+
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(Xtr_digits, ytr_propagated)
+    _log_reg.score(Xte_digits, yte_digits)
+    return (ytr_propagated,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    And we got another significant performance bump. Now, we can do even better by ignoring 50% of instances that are farthes from its centroid, since they are likely to be outliers.
+    """)
+    return
+
+
+@app.cell
+def _(
+    LogisticRegression,
+    X_digits_dist,
+    Xte_digits,
+    Xtr_digits,
+    k_digits,
+    kmeans_digits,
+    np,
+    yte_digits,
+    ytr_propagated,
+):
+    percentile_closest = 50
+
+    X_cluster_dist = X_digits_dist[np.arange(len(Xtr_digits)), kmeans_digits.labels_]
+    for _i in range(k_digits):
+        in_cluster = (kmeans_digits.labels_ == _i)
+        cluster_dist = X_cluster_dist[in_cluster]
+        cutoff_distance = np.percentile(cluster_dist, percentile_closest)
+        above_cutoff = (X_cluster_dist > cutoff_distance)
+        X_cluster_dist[in_cluster & above_cutoff] = -1
+    partially_propagated = (X_cluster_dist != -1)
+    Xtr_partially_propagated = Xtr_digits[partially_propagated]
+    ytr_partially_propagated = ytr_propagated[partially_propagated]
+
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(Xtr_partially_propagated, ytr_partially_propagated)
+    _log_reg.score(Xte_digits, yte_digits)
+    return partially_propagated, ytr_partially_propagated
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    And finally we get a litte more performance reaching 88% accuracy with the dataset
+    """)
+    return
+
+
+@app.cell
+def _(LogisticRegression, Xte_digits, Xtr_digits, yte_digits, ytr_digits):
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(Xtr_digits, ytr_digits)
+    _log_reg.score(Xte_digits, yte_digits)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Compared to training with a fully labeled dataset we only lost around 2% accuracy, while only having labeled 50 instances of the dataset.
+    """)
+    return
+
+
+@app.cell
+def _(ytr_digits, ytr_propagated):
+    (ytr_propagated == ytr_digits).mean()
+    return
+
+
+@app.cell
+def _(partially_propagated, ytr_digits, ytr_partially_propagated):
+    (ytr_partially_propagated == ytr_digits[partially_propagated]).mean()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see here that the propagated instance are pretty acurate, with the fully propagated one we obtain 95% accuracy. While the partially propagated instances reach 98% accuracy.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Scikit-Learn provides two class that can propagate labels automatically, `LabelSpreading` and `LabelPropagation` which construct a similarity matrix and then iteratively propagate labels. Ther is also `SelfTrainingClassifier` in the same packages which will train a model on the labeled instances, use it to predict the unlabeled samples, and the update the training set with the label it is most confident.
+    """)
+    return
+
+
+@app.cell
+def _(
+    LogisticRegression,
+    Xte_digits,
+    Xtr_digits,
+    np,
+    representative_digits_idx,
+    y_representative_digits,
+    yte_digits,
+    ytr_digits,
+):
+    from sklearn.semi_supervised import LabelPropagation
+
+    ytr_semi_labeled = np.full(ytr_digits.shape, -1)
+    ytr_semi_labeled[representative_digits_idx] = y_representative_digits
+    label_prop = LabelPropagation(
+        kernel="knn",
+    )
+    label_prop.fit(Xtr_digits, ytr_semi_labeled)
+    ytr_label_prop = label_prop.predict(Xtr_digits)
+
+    _log_reg = LogisticRegression(max_iter=10_000)
+    _log_reg.fit(Xtr_digits, ytr_label_prop)
+    _log_reg.score(Xte_digits, yte_digits)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    To continue improving the model and training set, the next step is to do active learning. Active learning is when human expert interacts with the learning algorithm and providing labels for specific instances when the algorithm request them. There are multiple strategies, however this is the general strategy:
+    1. Train a model on the labeled instances and use it to predict the unlabeled instances.
+    2. Instances where the model have a lower confidence/probability are given to the expert for labeling.
+    3. Iterate this process until the performance benefit is no longer worth the effort.
     """)
     return
 
@@ -399,6 +750,53 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### DBSCAN
+
+    Density-Based Spatial Clustering of Applications with Noise (DBSCAN) algorithm defines clusters as continous regions with high density. It works by:
+    - For each instance the algorithm counts how many instances are located within a small distance $\epsilon$ to it. $\epsilon$*-neighborhood*.
+    - If the instance have at least `min_samples` in its $\epsilon$*-neighborhood*, the it is considered a core instance.
+    - All the instances in the neighborhood of a core instance belong to the same cluster, and this may include oter core instances.
+    - Any instance that is not a core instance and is not in the same neighborhood to a core instance is considered an anomaly.
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    from sklearn.cluster import DBSCAN
+    from sklearn.datasets import make_moons
+
+    X_moons, y_moons = make_moons(n_samples=1000, noise=0.05, random_state=42)
+    dbscan = DBSCAN(eps=0.05, min_samples=5)
+    dbscan.fit(X_moons)
+    np.unique(dbscan.labels_)
+    return (dbscan,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We see that DBSCAN automatically creates the clusters, it created 6 clusters, and there are instances with index -1 which means they are anomalies. the core instances can be accesed with `core_sample_indices_` for its index, and `components_instance` for its values.
+
+    Since it create clusters depending on the core instances and $\epsilon$ we can tune the epsilon to find the best cluster for the dataset. A unique thing about DBSCAN is that it doesnot have a `predict` method, which means it could not predict new instances. This is because classification algorithms would do the job better, so the author decided to let users choose which to use.
+    """)
+    return
+
+
+@app.cell
+def _(dbscan):
+    from sklearn.neighbors import KNeighborsClassifier
+
+    knn = KNeighborsClassifier(n_neighbors=50)
+    knn.fit(dbscan.components_, dbscan.labels_[dbscan.core_sample_indices_])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The previous example only use the core instances for training, however we can also use all of the training instance, or the all but the anomalies too. Overall, DBSCAN is a pretty powerful algorithm to handle clusters of any shapes, however it will struggle with density variation on the clusters. And its complexity is roughly $O(m^2n)$, so it does not scale welll
+
+    > We can also use Hierarchical DBSCAN (HDBSCAN) with Scikit-Learn's `HDBSCAN`, which is often better on varying densities.
     """)
     return
 
@@ -407,6 +805,22 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Other Clustering Algorithms
+
+    There are also a few other notable clustering algorithms:
+    - Agglomerative Clustering \
+        With this algorithm, a hierarchy is built from bottom up. It is like a bunch of tiny bubbles gradually attaching to each other until it creates a group of big bubbles.
+
+    - BIRCH \
+        Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH) is designed for huge datasets. It will build a tree structure and assign each new instance to a cluster, without having to store all of the instances in the tree.
+
+    - Mean-Shift\
+        This algorithm place a circle on each instance, then i computes the mean of all the instances inside the circle, and moves the circle to the mean, it does this untul the circles stop moving. Circles that are close are assigned to the same cluster.
+
+    - Affinity Propagation \
+        Here the instance talk each other and the elect other instances to represent it. It tends to choose representation (exemplars) near it, however it could sometime pick ones that are further if it wants it to win rather than another.
+
+    - Spectral Clustering \
+        This algorithm takes a similarity matrix between instances, reduce its dimensionality, and then uses another clustering algorithm. This algorithm is able to capture complex structures, and can be used to cut graphs.
     """)
     return
 
