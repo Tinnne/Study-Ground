@@ -13,15 +13,15 @@ def _(mo):
 
     - Clustering
 
-        Group similar instances togeter into clusters. A great tool for data analysis, customer segmentation, recommender systems, search engines, image segmentation, semi-supervised learning, dimensionality reduction, and more.
+      Group similar instances togeter into clusters. A great tool for data analysis, customer segmentation, recommender systems, search engines, image segmentation, semi-supervised learning, dimensionality reduction, and more.
 
     - Anomaly Detection
 
-        Learn what normal looks like, then use that to detect anomalies. Usefull for fraud detection, defective product detection, identifying new trends in time series, or removing outliers.
+      Learn what normal looks like, then use that to detect anomalies. Usefull for fraud detection, defective product detection, identifying new trends in time series, or removing outliers.
 
     - Density Estimation
 
-        Estimating the *Probability Density Function* (PDF) of the random process that generated the dataset.
+      Estimating the _Probability Density Function_ (PDF) of the random process that generated the dataset.
     """)
     return
 
@@ -34,37 +34,38 @@ def _(mo):
     Clustering is the task of identifying similar instances and assigning them to clusters, or groups of similar instances. Just like classification tasks, each instances gets assigned to a group. The difference is that clustering does not have any labels. Therefore the algorithm need to figure it out on their own how they would group the instances.
 
     Clustering is used in a wide variety of applications:
+
     - Customer segmentation
 
-        Segment customers base on their data, which hels to understand customers and what each would need. Such as adapting products and targeted marketing campaings.
+      Segment customers base on their data, which hels to understand customers and what each would need. Such as adapting products and targeted marketing campaings.
 
     - Data Analysis
 
-        Split up a dataset into multiple clusters, then analyze each cluster seperately.
+      Split up a dataset into multiple clusters, then analyze each cluster seperately.
 
     - Dimensionality Reduction
 
-        Each instance feature can be replaced with its cluster affinities with other clusters. Which can be used as a method of dimensionality reduction.
+      Each instance feature can be replaced with its cluster affinities with other clusters. Which can be used as a method of dimensionality reduction.
 
     - Feature Engineering
 
-        Cluster affinities can be used as extra features to get a better model performance
+      Cluster affinities can be used as extra features to get a better model performance
 
     - Anomaly Detection
 
-        Instances that have a low affinity to all cluster is likely to be an anomaly, which is used for detecting anomalies happening inside of a system.
+      Instances that have a low affinity to all cluster is likely to be an anomaly, which is used for detecting anomalies happening inside of a system.
 
     - Semi-Supervised Learning
 
-        When only a subset of the training set have been labeled, we can cluster the data and then give instances with the same cluster the label of the labeled data.
+      When only a subset of the training set have been labeled, we can cluster the data and then give instances with the same cluster the label of the labeled data.
 
     - Search Engines
 
-        Some search engines allow reverse image search, to build those sytems, the images on the internet are clustered first, and a search query will return instances that have the highest similarity score
+      Some search engines allow reverse image search, to build those sytems, the images on the internet are clustered first, and a search query will return instances that have the highest similarity score
 
     - Image Segmentation
 
-        Image segmentation cluster pixels by their color and replacing it with the mean of its cluster. THis is used in many object detection and tracking systems.
+      Image segmentation cluster pixels by their color and replacing it with the mean of its cluster. THis is used in many object detection and tracking systems.
     """)
     return
 
@@ -79,8 +80,8 @@ def _(mo):
 
 @app.cell
 def _():
-    from sklearn.datasets import make_blobs
     from sklearn.cluster import KMeans
+    from sklearn.datasets import make_blobs
 
     k_blobs = 5
     X_blob, _ = make_blobs(
@@ -89,7 +90,7 @@ def _():
         centers=k_blobs,
         random_state=42,
     )
-    return KMeans, X_blob, k_blobs
+    return KMeans, X_blob, k_blobs, make_blobs
 
 
 @app.cell(hide_code=True)
@@ -260,6 +261,7 @@ def _(mo):
     $\text{inertia} = \displaystyle\sum_i \Vert \mathbf{x}^{(i)} - \mathbf{c}^{(i)} \Vert^2 $
 
     where:
+
     - $\mathbf{x}$: Training instances
     - $\mathbf{c}$: Centroids
 
@@ -393,6 +395,7 @@ def _(mo):
     ### Using Clustering for Image Segmentation
 
     Image segmentation is the task of partitioning an image into multiple segments, and there are several variants of it:
+
     - Color Segmentation: Pixels with similar color gets assigned to the same segment.
     - Semantic Segmentaion: Pixels that belong to the same object type are assigned to the same segment.
     - Instance Segmentation Pixels that beling to the same individual object are assigned to the same segment.
@@ -406,8 +409,8 @@ def _(mo):
 
 @app.cell
 def _():
-    from pathlib import Path
     import urllib.request
+    from pathlib import Path
 
     homlp_root = "https://github.com/ageron/handson-mlp/raw/main/"
     _filename = "ladybug.png"
@@ -780,6 +783,7 @@ def _(
 def _(mo):
     mo.md(r"""
     To continue improving the model and training set, the next step is to do active learning. Active learning is when human expert interacts with the learning algorithm and providing labels for specific instances when the algorithm request them. There are multiple strategies, however this is the general strategy:
+
     1. Train a model on the labeled instances and use it to predict the unlabeled instances.
     2. Instances where the model have a lower confidence/probability are given to the expert for labeling.
     3. Iterate this process until the performance benefit is no longer worth the effort.
@@ -793,8 +797,9 @@ def _(mo):
     ### DBSCAN
 
     Density-Based Spatial Clustering of Applications with Noise (DBSCAN) algorithm defines clusters as continous regions with high density. It works by:
-    - For each instance the algorithm counts how many instances are located within a small distance $\epsilon$ to it. $\epsilon$*-neighborhood*.
-    - If the instance have at least `min_samples` in its $\epsilon$*-neighborhood*, the it is considered a core instance.
+
+    - For each instance the algorithm counts how many instances are located within a small distance $\epsilon$ to it. $\epsilon$_-neighborhood_.
+    - If the instance have at least `min_samples` in its $\epsilon$_-neighborhood_, the it is considered a core instance.
     - All the instances in the neighborhood of a core instance belong to the same cluster, and this may include oter core instances.
     - Any instance that is not a core instance and is not in the same neighborhood to a core instance is considered an anomaly.
     """)
@@ -848,20 +853,21 @@ def _(mo):
     ### Other Clustering Algorithms
 
     There are also a few other notable clustering algorithms:
+
     - Agglomerative Clustering \
-        With this algorithm, a hierarchy is built from bottom up. It is like a bunch of tiny bubbles gradually attaching to each other until it creates a group of big bubbles.
+       With this algorithm, a hierarchy is built from bottom up. It is like a bunch of tiny bubbles gradually attaching to each other until it creates a group of big bubbles.
 
     - BIRCH \
-        Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH) is designed for huge datasets. It will build a tree structure and assign each new instance to a cluster, without having to store all of the instances in the tree.
+       Balanced Iterative Reducing and Clustering using Hierarchies (BIRCH) is designed for huge datasets. It will build a tree structure and assign each new instance to a cluster, without having to store all of the instances in the tree.
 
     - Mean-Shift\
-        This algorithm place a circle on each instance, then i computes the mean of all the instances inside the circle, and moves the circle to the mean, it does this untul the circles stop moving. Circles that are close are assigned to the same cluster.
+       This algorithm place a circle on each instance, then i computes the mean of all the instances inside the circle, and moves the circle to the mean, it does this untul the circles stop moving. Circles that are close are assigned to the same cluster.
 
     - Affinity Propagation \
-        Here the instance talk each other and the elect other instances to represent it. It tends to choose representation (exemplars) near it, however it could sometime pick ones that are further if it wants it to win rather than another.
+       Here the instance talk each other and the elect other instances to represent it. It tends to choose representation (exemplars) near it, however it could sometime pick ones that are further if it wants it to win rather than another.
 
     - Spectral Clustering \
-        This algorithm takes a similarity matrix between instances, reduce its dimensionality, and then uses another clustering algorithm. This algorithm is able to capture complex structures, and can be used to cut graphs.
+       This algorithm takes a similarity matrix between instances, reduce its dimensionality, and then uses another clustering algorithm. This algorithm is able to capture complex structures, and can be used to cut graphs.
     """)
     return
 
@@ -870,7 +876,57 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Gaussian Mixtures
+
+    Gaussian Mixture Model is a probabilistic model that assumes that the instances were generated from several gaussian distributions. A gaussian distribution will result in an ellipsoid cluster, with various shape, size, density, and orientation.
+
+    There are several implementations of GMM, the simplest one requires the amount of gaussian distributions (k) to be stated. Which assumes that the dataset is generated by several gaussian distributions.
     """)
+    return
+
+
+@app.cell
+def _(make_blobs, np):
+    _X1, _y1 = make_blobs(n_samples=1000, centers=((4, -4), (0, 0)), random_state=42)
+    _X1 = _X1.dot(np.array([[0.374, 0.95], [0.732, 0.598]]))
+    _X2, _y2 = make_blobs(n_samples=250, centers=1, random_state=42)
+    _X2 = _X2 + [6, -8]
+    X_blob_2 = np.r_[_X1, _X2]
+    y_blob_2 = np.r_[_y1, _y2]
+    return (X_blob_2,)
+
+
+@app.cell
+def _(X_blob_2):
+    from sklearn.mixture import GaussianMixture
+
+    gm = GaussianMixture(n_components=3, n_init=10, random_state=42)
+    gm.fit(X_blob_2)
+    return (gm,)
+
+
+@app.cell
+def _(gm):
+    gm.weights_
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the GMM initiated 3 clusters with the weight of 0.4, 0.4, and 0.2 which matched the instance ratio of 500:500:250 on the training set.
+    """)
+    return
+
+
+@app.cell
+def _(gm):
+    gm.means_
+    return
+
+
+@app.cell
+def _(gm):
+    gm.covariances_
     return
 
 
