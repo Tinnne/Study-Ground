@@ -1,3 +1,5 @@
+exclude: ^(.*/)?(reference|references|data)/
+
 repos:
   # 1. Standard Git & File Hygiene
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -12,16 +14,13 @@ repos:
       - id: check-merge-conflict        # Blocks commits with unresolved conflict markers (e.g. <<<<<<<)
       - id: detect-private-key
 
-
   # 2. Modern Python Formatting & Linting (Ruff)
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.1
     hooks:
       - id: ruff                       # Linter and import sorter
-        args: [ --fix ]                # Automatically fixes issues like unused imports
-        exclude: ^(.*/)?(reference|references|data)/
+        args: [--fix]                  # Automatically fixes issues like unused imports
       - id: ruff-format                # Code formatter (makes your code look standardized)
-        exclude: ^(.*/)?(reference|references|data)/
 
   # 3. Jupyter Notebook Cleanliness (Crucial for Data Scientists)
   - repo: https://github.com/kynan/nbstripout
