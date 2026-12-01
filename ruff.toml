@@ -1,4 +1,5 @@
 force-exclude = true
+line-length = 100
 
 exclude = [
     "**/data/**",
@@ -7,4 +8,4 @@ exclude = [
 ]
 
 [lint]
-ignore = ["B018", "DTZ", "ASYNC", "F821", "PLR1711", "I001", "F841"]
+ignore = ["B018", "DTZ", "ASYNC", "F821", "PLR1711", "I001", "F841", "RUF059", "BLE001"]
