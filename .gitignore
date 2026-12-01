@@ -9,8 +9,11 @@
 # Ignore cache files
 **/__pycache__/
 **/*.pyc
+
 **/.ruff_cache/
 **/.pytest_cache/
 **/.mypy_cache/
+
 **/.vscode/
 **/__marimo__/
+**/*.mmap
