@@ -1,6 +1,21 @@
 # Write your MySQL query statement below
-select product_id, "store1" store, store1 price from products where store1
-union all
-select product_id, "store2" store, store2 price from products where store2
-union all
-select product_id, "store3" store, store3 price from products where store3
+SELECT
+    product_id,
+    "store1" AS store,
+    store1 AS price
+FROM products
+WHERE store1
+UNION ALL
+SELECT
+    product_id,
+    "store2" AS store,
+    store2 AS price
+FROM products
+WHERE store2
+UNION ALL
+SELECT
+    product_id,
+    "store3" AS store,
+    store3 AS price
+FROM products
+WHERE store3

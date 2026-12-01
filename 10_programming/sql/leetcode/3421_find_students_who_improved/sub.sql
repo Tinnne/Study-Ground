@@ -5,10 +5,11 @@ WITH dates AS (
         subject,
         score,
         exam_date,
-        MIN(exam_date) OVER(PARTITION BY student_id, subject) AS min_date,
-        MAX(exam_date) OVER(PARTITION BY student_id, subject) AS max_date
+        MIN(exam_date) OVER (PARTITION BY student_id, subject) AS min_date,
+        MAX(exam_date) OVER (PARTITION BY student_id, subject) AS max_date
     FROM scores
 )
+
 SELECT
     student_id,
     subject,

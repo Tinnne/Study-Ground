@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select s.name as employee
-from employee s
-left join employee m on s.managerId = m.id
-where s.salary > m.salary
+SELECT s.name AS employee
+FROM employee AS s
+LEFT JOIN employee AS m ON s.managerid = m.id
+WHERE s.salary > m.salary

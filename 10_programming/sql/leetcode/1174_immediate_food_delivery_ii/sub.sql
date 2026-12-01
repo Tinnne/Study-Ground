@@ -1,12 +1,12 @@
 # Write your MySQL query statement below
-WITH RankedOrders AS (
+WITH RANKEDORDERS AS (
     SELECT
-        order_date,
-        customer_pref_delivery_date,
-        ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date) as rn
-    FROM delivery
+        ORDER_DATE,
+        CUSTOMER_PREF_DELIVERY_DATE,
+        ROW_NUMBER() OVER (PARTITION BY CUSTOMER_ID ORDER BY ORDER_DATE) AS RN
+    FROM DELIVERY
 )
-SELECT
-    ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2) AS immediate_percentage
-FROM RankedOrders
-WHERE rn = 1;
+
+SELECT ROUND(AVG(ORDER_DATE = CUSTOMER_PREF_DELIVERY_DATE) * 100, 2) AS IMMEDIATE_PERCENTAGE
+FROM RANKEDORDERS
+WHERE RN = 1;

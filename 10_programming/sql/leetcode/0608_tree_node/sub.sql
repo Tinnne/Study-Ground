@@ -1,8 +1,9 @@
 # Write your MySQL query statement below
-select id,
-    case
-    when p_id is null then "Root"
-    when id in (select distinct p_id from tree) then "Inner"
-    else "Leaf"
-    end Type
-from tree
+SELECT
+    id,
+    CASE
+        WHEN p_id IS null THEN "Root"
+        WHEN id IN (SELECT DISTINCT p_id FROM tree) THEN "Inner"
+        ELSE "Leaf"
+    END AS type
+FROM tree

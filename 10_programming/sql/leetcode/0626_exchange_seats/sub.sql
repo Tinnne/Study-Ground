@@ -1,10 +1,10 @@
 # Write your MySQL query statement below
-select
-    case
-        when id % 2 <> 0 and id = (select count(*) from seat) then id
-        when id % 2 = 0 then id - 1
-        else id + 1
-        end id,
-    student
-from seat
-order by id
+SELECT
+    student,
+    CASE
+        WHEN id % 2 <> 0 AND id = (SELECT COUNT(*) FROM seat) THEN id
+        WHEN id % 2 = 0 THEN id - 1
+        ELSE id + 1
+    END AS id
+FROM seat
+ORDER BY id

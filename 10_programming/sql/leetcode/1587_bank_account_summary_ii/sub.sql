@@ -1,6 +1,8 @@
 # Write your MySQL query statement below
-select u.name, sum(t.amount) balance
-from users u
-left join transactions t on u.account = t.account
-group by u.name
-having balance > 10000
+SELECT
+    u.name,
+    SUM(t.amount) AS balance
+FROM users AS u
+LEFT JOIN transactions AS t ON u.account = t.account
+GROUP BY u.name
+HAVING balance > 10000

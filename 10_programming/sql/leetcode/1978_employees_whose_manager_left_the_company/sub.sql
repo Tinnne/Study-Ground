@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select employee_id
-from employees
-where salary < 30000 and manager_id not in (select distinct employee_id from employees)
-order by employee_id
+SELECT employee_id
+FROM employees
+WHERE salary < 30000 AND manager_id NOT IN (SELECT DISTINCT employee_id FROM employees)
+ORDER BY employee_id

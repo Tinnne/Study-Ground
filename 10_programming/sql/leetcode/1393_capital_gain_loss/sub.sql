@@ -1,4 +1,6 @@
 # Write your MySQL query statement below
-select stock_name, sum(case operation when "Buy" then price*-1 else price end) capital_gain_loss
-from stocks
-group by stock_name
+SELECT
+    stock_name,
+    SUM(CASE operation WHEN "Buy" THEN price * -1 ELSE price END) AS capital_gain_loss
+FROM stocks
+GROUP BY stock_name

@@ -1,10 +1,10 @@
-CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+CREATE FUNCTION GETNTHHIGHESTSALARY(N INT) RETURNS INT
 BEGIN
-  SET n = n-1;
-  RETURN (
-    select distinct salary
-    from employee
-    order by salary desc
-    limit 1 offset n
-  );
+    SET n = n - 1;
+    RETURN (
+        SELECT DISTINCT salary
+        FROM employee
+        ORDER BY salary DESC
+        LIMIT 1 OFFSET n
+    );
 END

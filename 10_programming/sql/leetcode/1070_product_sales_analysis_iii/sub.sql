@@ -1,12 +1,13 @@
 # Write your MySQL query statement below
-select
+SELECT
     product_id,
-    year first_year,
+    year AS first_year,
     quantity,
     price
-from (
-    select *,
-        rank() over(partition by product_id order by year) rnk
-    from sales
-) a
-where rnk = 1
+FROM (
+    SELECT
+        *,
+        RANK() OVER (PARTITION BY product_id ORDER BY year) AS rnk
+    FROM sales
+) AS a
+WHERE rnk = 1

@@ -1,4 +1,4 @@
 # Write your MySQL query statement below
-select *
-from patients
-where conditions like "diab1%" or conditions like "% diab1%"
+SELECT *
+FROM patients
+WHERE conditions LIKE "diab1%" OR conditions LIKE "% diab1%"

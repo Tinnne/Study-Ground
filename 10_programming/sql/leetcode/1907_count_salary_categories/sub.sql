@@ -1,6 +1,15 @@
 # Write your MySQL query statement below
-select "Low Salary" category, sum(income<20000) accounts_count from accounts
-union
-select "Average Salary" category, sum(income>=20000 and income <=50000) accounts_count from accounts
-union
-select "High Salary" category, sum(income>50000) accounts_count from accounts
+SELECT
+    "Low Salary" AS category,
+    SUM(income < 20000) AS accounts_count
+FROM accounts
+UNION DISTINCT
+SELECT
+    "Average Salary" AS category,
+    SUM(income >= 20000 AND income <= 50000) AS accounts_count
+FROM accounts
+UNION DISTINCT
+SELECT
+    "High Salary" AS category,
+    SUM(income > 50000) AS accounts_count
+FROM accounts

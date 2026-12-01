@@ -1,15 +1,21 @@
 # Write your MySQL query statement below
-with cte as (
-    select visited_on, sum(amount) sum_amt
-    from customer
-    group by visited_on
-)
-select visited_on, amount, round(amount/7, 2) average_amount
-from (
-    select
+WITH cte AS (
+    SELECT
         visited_on,
-        row_number() over(order by visited_on) rn,
-        sum(sum_amt) over (order by visited_on rows between 6 preceding and current row) amount
-    from cte
-) a
-where rn >=7
+        SUM(amount) AS sum_amt
+    FROM customer
+    GROUP BY visited_on
+)
+
+SELECT
+    visited_on,
+    amount,
+    ROUND(amount / 7, 2) AS average_amount
+FROM (
+    SELECT
+        visited_on,
+        ROW_NUMBER() OVER (ORDER BY visited_on) AS rn,
+        SUM(sum_amt) OVER (ORDER BY visited_on ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS amount
+    FROM cte
+) AS a
+WHERE rn >= 7

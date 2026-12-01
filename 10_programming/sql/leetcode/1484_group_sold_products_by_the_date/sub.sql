@@ -1,8 +1,8 @@
 # Write your MySQL query statement below
-select
+SELECT
     sell_date,
-    count(distinct product) num_sold,
-    group_concat(distinct product order by product asc separator ",") products
-from activities
-group by sell_date
-order by sell_date
+    COUNT(DISTINCT product) AS num_sold,
+    GROUP_CONCAT(DISTINCT product ORDER BY product ASC SEPARATOR ",") AS products
+FROM activities
+GROUP BY sell_date
+ORDER BY sell_date

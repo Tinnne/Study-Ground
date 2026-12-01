@@ -1,9 +1,9 @@
 # Write your MySQL query statement below
-select
+SELECT
     user_id,
-    concat(
-        upper(substring(name, 1, 1)),
-        lower(substring(name, 2))
-    ) name
-from users
-order by user_id asc
+    CONCAT(
+        UPPER(SUBSTRING(name, 1, 1)),
+        LOWER(SUBSTRING(name, 2))
+    ) AS name
+FROM users
+ORDER BY user_id ASC

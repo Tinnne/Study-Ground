@@ -1,12 +1,12 @@
 # Write your MySQL query statement below
-select employee_id
-from Employees
-where employee_id not in (select employee_id from Salaries)
+SELECT employee_id
+FROM employees
+WHERE employee_id NOT IN (SELECT employee_id FROM salaries)
 
-union
+UNION DISTINCT
 
-select employee_id
-from Salaries
-where employee_id not in (select employee_id from Employees)
+SELECT employee_id
+FROM salaries
+WHERE employee_id NOT IN (SELECT employee_id FROM employees)
 
-order by employee_id asc
+ORDER BY employee_id ASC

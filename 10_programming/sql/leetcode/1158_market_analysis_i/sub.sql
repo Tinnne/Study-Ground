@@ -1,9 +1,19 @@
-# Write your MySQL query statement below
-select u.user_id buyer_id, u.join_date, ifnull(a.orders_in_2019,0) orders_in_2019
-from (
-    select buyer_id, count(*) orders_in_2019
-    from orders
-    where year(order_date) = 2019
-    group by buyer_id
-) a
-right join users u on u.user_id = a.buyer_id
+-- Write your MySQL query statement below
+WITH orders_2019 AS (
+    SELECT
+        buyer_id,
+        COUNT(*) AS orders_in_2019
+    FROM orders
+    WHERE
+        order_date >= '2019-01-01'
+        AND order_date < '2020-01-01'
+    GROUP BY buyer_id
+)
+
+SELECT
+    u.user_id AS buyer_id,
+    u.join_date,
+    COALESCE(o.orders_in_2019, 0) AS orders_in_2019
+FROM users AS u
+LEFT JOIN orders_2019 AS o
+    ON u.user_id = o.buyer_id;

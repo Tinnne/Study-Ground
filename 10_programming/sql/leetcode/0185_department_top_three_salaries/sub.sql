@@ -1,16 +1,20 @@
 # Write your MySQL query statement below
-with rankedsalary as(
-    select
+WITH rankedsalary AS (
+    SELECT
         departmentid,
         name,
         salary,
-        dense_rank() over(
-            partition by departmentid
-            order by salary desc
-        ) as salaryrank
-    from employee
+        DENSE_RANK() OVER (
+            PARTITION BY departmentid
+            ORDER BY salary DESC
+        ) AS salaryrank
+    FROM employee
 )
-select d.name Department, r.name Employee, r.salary Salary
-from rankedsalary r
-left join department d on r.departmentid = d.id
-where r.salaryrank <=3
+
+SELECT
+    d.name AS department,
+    r.name AS employee,
+    r.salary
+FROM rankedsalary AS r
+LEFT JOIN department AS d ON r.departmentid = d.id
+WHERE r.salaryrank <= 3

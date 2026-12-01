@@ -1,7 +1,10 @@
 # Write your MySQL query statement below
-select x, y, z,
-    case
-    when x + y > z and y + z > x and x + z > y then "Yes"
-    else "No"
-    end triangle
-from triangle
+SELECT
+    x,
+    y,
+    z,
+    CASE
+        WHEN x + y > z AND y + z > x AND x + z > y THEN "Yes"
+        ELSE "No"
+    END AS triangle
+FROM triangle

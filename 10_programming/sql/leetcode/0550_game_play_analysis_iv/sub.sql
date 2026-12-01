@@ -1,20 +1,22 @@
 # Write your MySQL query statement below
 
-with logins as(
-    select
+WITH logins AS (
+    SELECT
         player_id,
         event_date,
-        lead(event_date) over(partition by player_id order by event_date) next_login,
-        rank() over(partition by player_id order by event_date) rnk
-    from activity
+        LEAD(event_date) OVER (PARTITION BY player_id ORDER BY event_date) AS next_login,
+        RANK() OVER (PARTITION BY player_id ORDER BY event_date) AS rnk
+    FROM activity
 )
-select round(
-    sum(case when datediff(next_login, event_date) = 1 then 1 else 0 end)
-    /count(*)
-    , 2
-    ) fraction
-from logins
-where rnk=1
+
+SELECT
+    ROUND(
+        SUM(CASE WHEN DATEDIFF(next_login, event_date) = 1 THEN 1 ELSE 0 END)
+        / COUNT(*),
+        2
+    ) AS fraction
+FROM logins
+WHERE rnk = 1
 
 -- with first_day as(
 --     select *,

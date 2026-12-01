@@ -2,11 +2,12 @@
 WITH borrow_count AS (
     SELECT
         book_id,
-        count(*) AS current_borrowers
+        COUNT(*) AS current_borrowers
     FROM borrowing_records
     WHERE return_date IS NULL
     GROUP BY book_id
 )
+
 SELECT
     l.book_id,
     l.title,
@@ -14,7 +15,7 @@ SELECT
     l.genre,
     l.publication_year,
     b.current_borrowers
-FROM library_books l
-LEFT JOIN borrow_count b ON l.book_id = b.book_id
+FROM library_books AS l
+LEFT JOIN borrow_count AS b ON l.book_id = b.book_id
 WHERE l.total_copies = b.current_borrowers
 ORDER BY b.current_borrowers DESC, l.title ASC

@@ -1,4 +1,7 @@
 # Write your MySQL query statement below
-select event_day day, emp_id, sum(out_time)-sum(in_time) total_time
-from employees
-group by day, emp_id
+SELECT
+    event_day AS day,
+    emp_id,
+    SUM(out_time) - SUM(in_time) AS total_time
+FROM employees
+GROUP BY day, emp_id

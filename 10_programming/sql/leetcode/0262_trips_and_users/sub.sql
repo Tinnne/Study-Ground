@@ -1,10 +1,16 @@
 # Write your MySQL query statement below
-select
-    request_at day,
-    round(sum(status != "completed") / count(*), 2) 'Cancellation Rate'
-from trips
-where
-    client_id not in (select users_id from users where banned = "Yes")
-    and driver_id not in (select users_id from users where banned = "Yes")
-    and request_at between '2013-10-01' and '2013-10-03'
-group by request_at
+SELECT
+    request_at AS day,
+    ROUND(SUM(status != "completed") / COUNT(*), 2) AS 'Cancellation Rate'
+FROM trips
+WHERE
+    client_id NOT IN (
+        SELECT users_id FROM users
+        WHERE banned = "Yes"
+    )
+    AND driver_id NOT IN (
+        SELECT users_id FROM users
+        WHERE banned = "Yes"
+    )
+    AND request_at BETWEEN "2013-10-01" AND "2013-10-03"
+GROUP BY request_at

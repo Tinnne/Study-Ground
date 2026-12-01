@@ -1,9 +1,11 @@
 # Write your MySQL query statement below
-select name as Customers
-from customers c
-left join (
-    select customerId
-    from orders
-    group by customerid
-) o on c.id = o.customerId
-where o.customerid is null
+WITH o AS (
+    SELECT customerid
+    FROM orders
+    GROUP BY customerid
+)
+
+SELECT name AS customers
+FROM customers AS c
+LEFT JOIN o ON c.id = o.customerid
+WHERE o.customerid IS null

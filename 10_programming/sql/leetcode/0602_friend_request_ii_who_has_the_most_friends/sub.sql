@@ -1,13 +1,15 @@
 # Write your MySQL query statement below
-select id, count(*) num
-from (
-    select requester_id id from requestaccepted
-    union all
-    select accepter_id id from requestaccepted
-) a
-group by id
-order by count(*) desc
-limit 1
+SELECT
+    id,
+    COUNT(*) AS num
+FROM (
+    SELECT requester_id AS id FROM requestaccepted
+    UNION ALL
+    SELECT accepter_id AS id FROM requestaccepted
+) AS a
+GROUP BY id
+ORDER BY COUNT(*) DESC
+LIMIT 1
 
 
 -- select *, ifnull(num_req, 0)+ifnull(num_acc, 0) num

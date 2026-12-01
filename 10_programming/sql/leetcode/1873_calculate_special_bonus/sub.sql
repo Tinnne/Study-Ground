@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
-select
+SELECT
     employee_id,
-    case when employee_id%2 = 1 and name not like "M%" then salary else 0 end bonus
-from employees
-order by employee_id asc
+    CASE WHEN employee_id % 2 = 1 AND name NOT LIKE "M%" THEN salary ELSE 0 END AS bonus
+FROM employees
+ORDER BY employee_id ASC

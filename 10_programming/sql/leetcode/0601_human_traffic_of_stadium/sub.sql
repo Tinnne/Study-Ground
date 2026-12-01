@@ -1,18 +1,24 @@
 # Write your MySQL query statement below
-with cte as(
-    select *,
-    id - row_number() over (order by id) as grp
-    from stadium
-    where people >=100
+WITH cte AS (
+    SELECT
+        *,
+        id - ROW_NUMBER() OVER (ORDER BY id) AS grp
+    FROM stadium
+    WHERE people >= 100
 )
-select id, visit_date, people
-from (
-    select *,
-    count(*) over (partition by grp) as cnt
-    from cte
-) t
-where cnt >= 3
-order by visit_date
+
+SELECT
+    id,
+    visit_date,
+    people
+FROM (
+    SELECT
+        *,
+        COUNT(*) OVER (PARTITION BY grp) AS cnt
+    FROM cte
+) AS t
+WHERE cnt >= 3
+ORDER BY visit_date
 
 -- with more100 as(
 --     select *, people>=100 more100

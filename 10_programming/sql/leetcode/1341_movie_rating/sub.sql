@@ -1,19 +1,18 @@
 # Write your MySQL query statement below
 (
-    select u.name results
-    from users u
-    left join movierating m on u.user_id = m.user_id
-    group by u.user_id
-    order by count(*) desc, u.name asc
-    limit 1
+    SELECT u.name AS results
+    FROM users AS u
+    GROUP BY u.user_id
+    ORDER BY COUNT(*) DESC, u.name ASC
+    LIMIT 1
 )
-union all
+UNION ALL
 (
-    select m.title results
-    from movies m
-    left join movierating mr on m.movie_id = mr.movie_id
-    where mr.created_at >= '2020-02-01' and mr.created_at < '2020-03-01'
-    group by m.movie_id
-    order by avg(mr.rating) desc, m.title asc
-    limit 1
+    SELECT m.title AS results
+    FROM movies AS m
+    LEFT JOIN movierating AS mr ON m.movie_id = mr.movie_id
+    WHERE mr.created_at >= '2020-02-01' AND mr.created_at < '2020-03-01'
+    GROUP BY m.movie_id
+    ORDER BY AVG(mr.rating) DESC, m.title ASC
+    LIMIT 1
 )

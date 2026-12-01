@@ -1,5 +1,7 @@
 # Write your MySQL query statement below
-select p.project_id, round(avg(e.experience_years), 2) average_years
-from project p
-left join employee e on p.employee_id = e.employee_id
-group by project_id
+SELECT
+    p.project_id,
+    ROUND(AVG(e.experience_years), 2) AS average_years
+FROM project AS p
+LEFT JOIN employee AS e ON p.employee_id = e.employee_id
+GROUP BY project_id

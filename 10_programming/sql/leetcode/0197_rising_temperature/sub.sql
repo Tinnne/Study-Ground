@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
-select t.id Id
-from weather t
-left join weather y on datediff(t.recorddate, y.recorddate) = 1
-where t.temperature > y.temperature
+SELECT t.id
+FROM weather AS t
+LEFT JOIN weather AS y ON DATEDIFF(t.recorddate, y.recorddate) = 1
+WHERE t.temperature > y.temperature

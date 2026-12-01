@@ -1,6 +1,10 @@
 # Write your MySQL query statement below
-select
+SELECT
     machine_id,
-    round(sum(case activity_type when "start" then timestamp*-1 else timestamp end)/count(distinct process_id), 3) processing_time
-from activity
-group by machine_id
+    ROUND(
+        SUM(CASE activity_type WHEN "start" THEN timestamp * -1 ELSE timestamp END)
+        / COUNT(DISTINCT process_id),
+        3
+    ) AS processing_time
+FROM activity
+GROUP BY machine_id
