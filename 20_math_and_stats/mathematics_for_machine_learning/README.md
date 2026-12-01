@@ -20,7 +20,7 @@
 
 ## Key takeaways
 
-- 
+-
 
 ## See also
 

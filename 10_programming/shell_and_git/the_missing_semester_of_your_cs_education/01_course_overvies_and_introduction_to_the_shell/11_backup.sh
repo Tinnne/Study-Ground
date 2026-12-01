@@ -8,7 +8,7 @@ fi
 today=$(date +%F)
 
 for file in "$@"; do
-    if [ -f "$file" ]; then 
+    if [ -f "$file" ]; then
         base="${file%.*}"
         ext="${file##*.}"
         cat "$file" > "$base-$today.$ext"

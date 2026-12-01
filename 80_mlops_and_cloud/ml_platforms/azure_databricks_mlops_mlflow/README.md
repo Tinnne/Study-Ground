@@ -5,11 +5,11 @@
 
 ## Progress
 
-- 
+-
 
 ## Key takeaways
 
-- 
+-
 
 ## See also
 

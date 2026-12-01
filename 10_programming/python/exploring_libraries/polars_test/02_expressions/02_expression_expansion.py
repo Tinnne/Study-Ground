@@ -46,10 +46,7 @@ def _(df, pl):
     eur_usd_rate = 1.09
 
     col_name = df.with_columns(
-        (
-            pl.col("price", "day_high", "day_low", "year_high", "year_low")
-            / eur_usd_rate
-        ).round(2)
+        (pl.col("price", "day_high", "day_low", "year_high", "year_low") / eur_usd_rate).round(2)
     )
     col_name
     return (eur_usd_rate,)
@@ -130,11 +127,7 @@ def _(df, pl):
 def _(df, pl):
     def amplitude_expressions(time_periods):
         for tp in time_periods:
-            yield (
-                (pl.col(f"{tp}_high") - pl.col(f"{tp}_low"))
-                .round(2)
-                .alias(f"{tp}_amplitude")
-            )
+            yield ((pl.col(f"{tp}_high") - pl.col(f"{tp}_low")).round(2).alias(f"{tp}_amplitude"))
 
     expr_gen = df.with_columns(amplitude_expressions(["day", "year"]))
     expr_gen

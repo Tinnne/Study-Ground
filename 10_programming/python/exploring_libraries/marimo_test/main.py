@@ -90,12 +90,8 @@ def _(benchmark_pandas, benchmark_polars_eager, benchmark_polars_lazy):
     t_polars_l = benchmark_polars_lazy("data.csv")
 
     print(f"Pandas Time:       {t_pandas:.4f}s")
-    print(
-        f"Polars (Eager):    {t_polars_e:.4f}s  ({t_pandas / t_polars_e:.1f}x faster)"
-    )
-    print(
-        f"Polars (Lazy):     {t_polars_l:.4f}s  ({t_pandas / t_polars_l:.1f}x faster)"
-    )
+    print(f"Polars (Eager):    {t_polars_e:.4f}s  ({t_pandas / t_polars_e:.1f}x faster)")
+    print(f"Polars (Lazy):     {t_polars_l:.4f}s  ({t_pandas / t_polars_l:.1f}x faster)")
 
 
 if __name__ == "__main__":

@@ -1,180 +1,180 @@
-0                         , 1
-attr_conc.mean            , 0.20980476831180148
-attr_conc.sd              , 0.11958798177321278
-attr_ent.mean             , 2.2771912775084115
-attr_ent.sd               , 0.06103943244855649
-attr_to_inst              , 0.02666666666666667
-best_node.mean            , 0.6666666666666667
-best_node.mean.relative   , 3.0
-best_node.sd              , 1.1702778228589004e-16
-best_node.sd.relative     , 1.0
-c1                        , 0.9999999999999998
-c2                        , 0.0
-can_cor.mean              , 0.7280089563896481
-can_cor.sd                , 0.3631869233645244
-cat_to_num                , 0.0
-ch                        , 487.33087637489984
-class_conc.mean           , 0.2734738413312675
-class_conc.sd             , 0.1409109632722399
-class_ent                 , 1.584962500721156
-cls_coef                  , 0.2676479865418989
-cohesiveness.mean         , 67.10333333333334
-cohesiveness.sd           , 5.355733510152213
-conceptvar.mean           , 0.495358313970321
-conceptvar.sd             , 0.07796805526728046
-cor.mean                  , 0.594116025760156
-cor.sd                    , 0.3375443182856702
-cov.mean                  , 0.5966542132736764
-cov.sd                    , 0.5582672431248462
-density                   , 0.8331991051454138
-eigenvalues.mean          , 1.1432392617449672
-eigenvalues.sd            , 2.0587713015069764
-elite_nn.mean             , 0.9400000000000001
-elite_nn.mean.relative    , 4.0
-elite_nn.sd               , 0.05837300238472753
-elite_nn.sd.relative      , 6.0
-eq_num_attr               , 1.8780672345507203
-f1.mean                   , 0.2775641932566493
-f1.sd                     , 0.2612622587707819
-f1v.mean                  , 
-f1v.sd                    , 
-f2.mean                   , 0.0063817663817663794
-f2.sd                     , 0.011053543615254369
-f3.mean                   , 0.12333333333333334
-f3.sd                     , 0.21361959960016152
-f4.mean                   , 0.043333333333333335
-f4.sd                     , 0.07505553499465135
-freq_class.mean           , 0.3333333333333333
-freq_class.sd             , 0.0
-g_mean.mean               , 3.2230731578977903
-g_mean.sd                 , 2.0229431040263726
-gravity                   , 3.2082811597489393
-h_mean.mean               , 2.9783891110628673
-h_mean.sd                 , 2.145948231748242
-hubs.mean                 , 0.7826552651117418
-hubs.sd                   , 0.3190970638238786
-impconceptvar.mean        , 42.61
-impconceptvar.sd          , 5.354503216731368
-inst_to_attr              , 37.5
-int                       , 3.322592586185653
-iq_range.mean             , 1.7000000000000002
-iq_range.sd               , 1.2754084313139324
-joint_ent.mean            , 3.0182209990602864
-joint_ent.sd              , 0.3821875549207217
-kurtosis.mean             , -0.8105361276250795
-kurtosis.sd               , 0.7326910069728161
-l1.mean                   , 0.0043314181924341
-l1.sd                     , 0.00750223637812401
-l2.mean                   , 0.013333333333333345
-l2.sd                     , 0.023094010767585053
-l3.mean                   , 0.006666666666666672
-l3.sd                     , 0.011547005383792526
-leaves                    , 9
-leaves_branch.mean        , 3.7777777777777777
-leaves_branch.sd          , 1.2018504251546631
-leaves_corrob.mean        , 0.1111111111111111
-leaves_corrob.sd          , 0.15051762539834182
-leaves_homo.mean          , 37.46666666666667
-leaves_homo.sd            , 13.142298124757328
-leaves_per_class.mean     , 0.3333333333333333
-leaves_per_class.sd       , 0.22222222222222224
-lh_trace                  , 32.477316568194915
-linear_discr.mean         , 0.9800000000000001
-linear_discr.mean.relative, 7.0
-linear_discr.sd           , 0.04499657051403685
-linear_discr.sd.relative  , 2.5
-lsc                       , 0.8166666666666667
-mad.mean                  , 1.0934175
-mad.sd                    , 0.5785781994035033
-max.mean                  , 5.425000000000001
-max.sd                    , 2.4431878083083722
-mean.mean                 , 3.4645000000000006
-mean.sd                   , 1.918485079431164
-median.mean               , 3.6125000000000003
-median.sd                 , 1.919364043982624
-min.mean                  , 1.8499999999999999
-min.sd                    , 1.8083141320025125
-mut_inf.mean              , 0.8439327791692814
-mut_inf.sd                , 0.4222019352579776
-n1                        , 0.10666666666666667
-n2.mean                   , 0.19814444191641126
-n2.sd                     , 0.14669333921747651
-n3.mean                   , 0.06
-n3.sd                     , 0.2382824447791588
-n4.mean                   , 0.04
-n4.sd                     , 0.1966156609245697
-naive_bayes.mean          , 0.9533333333333334
-naive_bayes.mean.relative , 5.0
-naive_bayes.sd            , 0.04499657051403685
-naive_bayes.sd.relative   , 2.5
-nodes                     , 8
-nodes_per_attr            , 2.0
-nodes_per_inst            , 0.05333333333333334
-nodes_per_level.mean      , 1.6
-nodes_per_level.sd        , 0.8944271909999159
-nodes_repeated.mean       , 2.6666666666666665
-nodes_repeated.sd         , 1.5275252316519465
-nr_attr                   , 4
-nr_bin                    , 0
-nr_cat                    , 0
-nr_class                  , 3
-nr_cor_attr               , 0.5
-nr_disc                   , 2
-nr_inst                   , 150
-nr_norm                   , 1.0
-nr_num                    , 4
-nr_outliers               , 1
-nre                       , 1.0986122886681096
-ns_ratio                  , 1.698308838945617
-num_to_cat                , 
-one_itemset.mean          , 0.2
-one_itemset.sd            , 0.04993563108104261
-one_nn.mean               , 0.96
-one_nn.mean.relative      , 6.0
-one_nn.sd                 , 0.05621826951410451
-one_nn.sd.relative        , 5.0
-p_trace                   , 1.191898822470078
-pb                        , -0.68004959585269
-random_node.mean          , 0.6266666666666667
-random_node.mean.relative , 2.0
-random_node.sd            , 0.04661372658534006
-random_node.sd.relative   , 4.0
-range.mean                , 3.5750000000000006
-range.sd                  , 1.6500000000000001
-roy_root                  , 32.191925524310506
-sc                        , 0
-sd.mean                   , 0.9478670787835934
-sd.sd                     , 0.5712994109375844
-sd_ratio                  , 1.2708666438750902
-sil                       , 0.5034774406932961
-skewness.mean             , 0.06273198447775735
-skewness.sd               , 0.29439896290757683
-sparsity.mean             , 0.0287147773948895
-sparsity.sd               , 0.011032357470087495
-t1                        , 0.12
-t2                        , 0.02666666666666667
-t3                        , 0.013333333333333334
-t4                        , 0.5
-t_mean.mean               , 3.4705555555555554
-t_mean.sd                 , 1.9048021402275979
-tree_depth.mean           , 3.0588235294117645
-tree_depth.sd             , 1.4348601079588785
-tree_imbalance.mean       , 0.19491705385114735
-tree_imbalance.sd         , 0.13300709991513865
-tree_shape.mean           , 0.2708333333333333
-tree_shape.sd             , 0.10711960313126631
-two_itemset.mean          , 0.32
-two_itemset.sd            , 0.0851125499534728
-var.mean                  , 1.1432392617449665
-var.sd                    , 1.3325463926454557
-var_importance.mean       , 0.25
-var_importance.sd         , 0.44925548152944056
-vdb                       , 0.7513707094756737
-vdu                       , 2.3392212858877218e-05
-w_lambda                  , 0.023438633222267347
-wg_dist.mean              , 0.46209017658705315
-wg_dist.sd                , 0.05612193762635788
-worst_node.mean           , 0.58
-worst_node.mean.relative  , 1.0
-worst_node.sd             , 0.08344437046897148
-worst_node.sd.relative    , 7.0
+0,1
+attr_conc.mean,0.20980476831180148
+attr_conc.sd,0.11958798177321278
+attr_ent.mean,2.2771912775084115
+attr_ent.sd,0.06103943244855649
+attr_to_inst,0.02666666666666667
+best_node.mean,0.6666666666666667
+best_node.mean.relative,3.0
+best_node.sd,1.1702778228589004e-16
+best_node.sd.relative,1.0
+c1,0.9999999999999998
+c2,0.0
+can_cor.mean,0.7280089563896481
+can_cor.sd,0.3631869233645244
+cat_to_num,0.0
+ch,487.33087637489984
+class_conc.mean,0.2734738413312675
+class_conc.sd,0.1409109632722399
+class_ent,1.584962500721156
+cls_coef,0.2676479865418989
+cohesiveness.mean,67.10333333333334
+cohesiveness.sd,5.355733510152213
+conceptvar.mean,0.495358313970321
+conceptvar.sd,0.07796805526728046
+cor.mean,0.594116025760156
+cor.sd,0.3375443182856702
+cov.mean,0.5966542132736764
+cov.sd,0.5582672431248462
+density,0.8331991051454138
+eigenvalues.mean,1.1432392617449672
+eigenvalues.sd,2.0587713015069764
+elite_nn.mean,0.9400000000000001
+elite_nn.mean.relative,4.0
+elite_nn.sd,0.05837300238472753
+elite_nn.sd.relative,6.0
+eq_num_attr,1.8780672345507203
+f1.mean,0.2775641932566493
+f1.sd,0.2612622587707819
+f1v.mean,
+f1v.sd,
+f2.mean,0.0063817663817663794
+f2.sd,0.011053543615254369
+f3.mean,0.12333333333333334
+f3.sd,0.21361959960016152
+f4.mean,0.043333333333333335
+f4.sd,0.07505553499465135
+freq_class.mean,0.3333333333333333
+freq_class.sd,0.0
+g_mean.mean,3.2230731578977903
+g_mean.sd,2.0229431040263726
+gravity,3.2082811597489393
+h_mean.mean,2.9783891110628673
+h_mean.sd,2.145948231748242
+hubs.mean,0.7826552651117418
+hubs.sd,0.3190970638238786
+impconceptvar.mean,42.61
+impconceptvar.sd,5.354503216731368
+inst_to_attr,37.5
+int,3.322592586185653
+iq_range.mean,1.7000000000000002
+iq_range.sd,1.2754084313139324
+joint_ent.mean,3.0182209990602864
+joint_ent.sd,0.3821875549207217
+kurtosis.mean,-0.8105361276250795
+kurtosis.sd,0.7326910069728161
+l1.mean,0.0043314181924341
+l1.sd,0.00750223637812401
+l2.mean,0.013333333333333345
+l2.sd,0.023094010767585053
+l3.mean,0.006666666666666672
+l3.sd,0.011547005383792526
+leaves,9
+leaves_branch.mean,3.7777777777777777
+leaves_branch.sd,1.2018504251546631
+leaves_corrob.mean,0.1111111111111111
+leaves_corrob.sd,0.15051762539834182
+leaves_homo.mean,37.46666666666667
+leaves_homo.sd,13.142298124757328
+leaves_per_class.mean,0.3333333333333333
+leaves_per_class.sd,0.22222222222222224
+lh_trace,32.477316568194915
+linear_discr.mean,0.9800000000000001
+linear_discr.mean.relative,7.0
+linear_discr.sd,0.04499657051403685
+linear_discr.sd.relative,2.5
+lsc,0.8166666666666667
+mad.mean,1.0934175
+mad.sd,0.5785781994035033
+max.mean,5.425000000000001
+max.sd,2.4431878083083722
+mean.mean,3.4645000000000006
+mean.sd,1.918485079431164
+median.mean,3.6125000000000003
+median.sd,1.919364043982624
+min.mean,1.8499999999999999
+min.sd,1.8083141320025125
+mut_inf.mean,0.8439327791692814
+mut_inf.sd,0.4222019352579776
+n1,0.10666666666666667
+n2.mean,0.19814444191641126
+n2.sd,0.14669333921747651
+n3.mean,0.06
+n3.sd,0.2382824447791588
+n4.mean,0.04
+n4.sd,0.1966156609245697
+naive_bayes.mean,0.9533333333333334
+naive_bayes.mean.relative,5.0
+naive_bayes.sd,0.04499657051403685
+naive_bayes.sd.relative,2.5
+nodes,8
+nodes_per_attr,2.0
+nodes_per_inst,0.05333333333333334
+nodes_per_level.mean,1.6
+nodes_per_level.sd,0.8944271909999159
+nodes_repeated.mean,2.6666666666666665
+nodes_repeated.sd,1.5275252316519465
+nr_attr,4
+nr_bin,0
+nr_cat,0
+nr_class,3
+nr_cor_attr,0.5
+nr_disc,2
+nr_inst,150
+nr_norm,1.0
+nr_num,4
+nr_outliers,1
+nre,1.0986122886681096
+ns_ratio,1.698308838945617
+num_to_cat,
+one_itemset.mean,0.2
+one_itemset.sd,0.04993563108104261
+one_nn.mean,0.96
+one_nn.mean.relative,6.0
+one_nn.sd,0.05621826951410451
+one_nn.sd.relative,5.0
+p_trace,1.191898822470078
+pb,-0.68004959585269
+random_node.mean,0.6266666666666667
+random_node.mean.relative,2.0
+random_node.sd,0.04661372658534006
+random_node.sd.relative,4.0
+range.mean,3.5750000000000006
+range.sd,1.6500000000000001
+roy_root,32.191925524310506
+sc,0
+sd.mean,0.9478670787835934
+sd.sd,0.5712994109375844
+sd_ratio,1.2708666438750902
+sil,0.5034774406932961
+skewness.mean,0.06273198447775735
+skewness.sd,0.29439896290757683
+sparsity.mean,0.0287147773948895
+sparsity.sd,0.011032357470087495
+t1,0.12
+t2,0.02666666666666667
+t3,0.013333333333333334
+t4,0.5
+t_mean.mean,3.4705555555555554
+t_mean.sd,1.9048021402275979
+tree_depth.mean,3.0588235294117645
+tree_depth.sd,1.4348601079588785
+tree_imbalance.mean,0.19491705385114735
+tree_imbalance.sd,0.13300709991513865
+tree_shape.mean,0.2708333333333333
+tree_shape.sd,0.10711960313126631
+two_itemset.mean,0.32
+two_itemset.sd,0.0851125499534728
+var.mean,1.1432392617449665
+var.sd,1.3325463926454557
+var_importance.mean,0.25
+var_importance.sd,0.44925548152944056
+vdb,0.7513707094756737
+vdu,2.3392212858877218e-05
+w_lambda,0.023438633222267347
+wg_dist.mean,0.46209017658705315
+wg_dist.sd,0.05612193762635788
+worst_node.mean,0.58
+worst_node.mean.relative,1.0
+worst_node.sd,0.08344437046897148
+worst_node.sd.relative,7.0

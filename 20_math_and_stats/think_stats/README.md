@@ -22,8 +22,8 @@
 
 ## Key takeaways
 
-- 
+-
 
 ## See also
 
-- 
+-

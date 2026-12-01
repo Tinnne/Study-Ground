@@ -43,7 +43,5 @@ prediction = clf.predict(df)
 prediction_proba = clf.predict_proba(df)
 
 st.subheader("Prediction:")
-st.write(
-    f"#### The user input indicate: {iris.target_names[prediction][0].title()} flower"
-)
+st.write(f"#### The user input indicate: {iris.target_names[prediction][0].title()} flower")
 st.write(f"#### With the confidence of: {prediction_proba.max():.2%}")

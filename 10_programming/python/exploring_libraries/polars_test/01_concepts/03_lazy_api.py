@@ -70,9 +70,7 @@ def _(pl):
     )
 
     print(
-        pl.LazyFrame(schema=schema)
-        .select((pl.col(pl.Float64) * 1.1).name.suffix("*1.1"))
-        .explain()
+        pl.LazyFrame(schema=schema).select((pl.col(pl.Float64) * 1.1).name.suffix("*1.1")).explain()
     )
 
 

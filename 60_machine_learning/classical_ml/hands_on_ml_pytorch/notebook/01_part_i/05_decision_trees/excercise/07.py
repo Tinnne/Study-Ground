@@ -147,9 +147,7 @@ def _(X_test, accuracy_score, f1_score, search, y_test):
 @app.cell
 def _(X_moons, np, plt, search, y_moons):
     def plot_decision_boundary(clf, X, y, axes, cmap):
-        x1, x2 = np.meshgrid(
-            np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100)
-        )
+        x1, x2 = np.meshgrid(np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100))
         X_new = np.c_[x1.ravel(), x2.ravel()]
         y_pred = clf.predict(X_new).reshape(x1.shape)
 
@@ -170,9 +168,7 @@ def _(X_moons, np, plt, search, y_moons):
         plt.xlabel(r"$x_1$")
         plt.ylabel(r"$x_2$", rotation=0)
 
-    plot_decision_boundary(
-        search, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia"
-    )
+    plot_decision_boundary(search, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
     plt.title("No restrictions")
     return
 

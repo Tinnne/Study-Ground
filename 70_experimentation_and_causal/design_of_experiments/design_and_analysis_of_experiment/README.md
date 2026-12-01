@@ -8,7 +8,7 @@
 - [ ] Ch 01: Introduction
 - [ ] Ch 02: Simple Comparative Experiments
 - [ ] Ch 03: Experiments with a Single Factor: The Analysis of Variance
-- [ ] Ch 04: Randomized Blocks, Latin Squares, and Related Designs 
+- [ ] Ch 04: Randomized Blocks, Latin Squares, and Related Designs
 - [ ] Ch 05: Introduction to Factorial Designs
 - [ ] Ch 06: The $2^k$ Factorial Design
 - [ ] Ch 07: Blocking and Confounding in the $2^k$ Factorial Design
@@ -23,8 +23,8 @@
 
 ## Key takeaways
 
-- 
+-
 
 ## See also
 
-- 
+-

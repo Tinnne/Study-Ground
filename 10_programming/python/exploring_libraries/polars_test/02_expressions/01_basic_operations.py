@@ -69,9 +69,7 @@ def _(df, pl):
         ((~pl.col("nrs").is_null()) & (pl.col("groups") == "A")).alias(
             "number not null and group A"
         ),
-        ((pl.col("random") < 0.5) | (pl.col("groups") == "B")).alias(
-            "random < 0.5 or group b"
-        ),
+        ((pl.col("random") < 0.5) | (pl.col("groups") == "B")).alias("random < 0.5 or group b"),
     )
     bool1
 
@@ -82,9 +80,7 @@ def _(df, pl):
         (pl.col("nrs").is_null().not_().and_(pl.col("groups") == "A")).alias(
             "number not null and group A"
         ),
-        ((pl.col("random") < 0.5).or_(pl.col("groups") == "B")).alias(
-            "random < 0.5 or group b"
-        ),
+        ((pl.col("random") < 0.5).or_(pl.col("groups") == "B")).alias("random < 0.5 or group b"),
     )
     bool2
 

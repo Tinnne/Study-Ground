@@ -269,9 +269,7 @@ def _(mo):
 
 @app.cell
 def _(SVC, StandardScaler, X_moons, make_pipeline, y_moons):
-    rbf_kernel_svm_clf = make_pipeline(
-        StandardScaler(), SVC(kernel="rbf", gamma=5, C=0.001)
-    )
+    rbf_kernel_svm_clf = make_pipeline(StandardScaler(), SVC(kernel="rbf", gamma=5, C=0.001))
     rbf_kernel_svm_clf.fit(X_moons, y_moons)
     return
 
@@ -295,9 +293,7 @@ def _(
 
     svm_clfs = []
     for _gamma, _C in _hyperparams:
-        _rbf_kernel_svm_clf = make_pipeline(
-            StandardScaler(), SVC(kernel="rbf", gamma=_gamma, C=_C)
-        )
+        _rbf_kernel_svm_clf = make_pipeline(StandardScaler(), SVC(kernel="rbf", gamma=_gamma, C=_C))
         _rbf_kernel_svm_clf.fit(X_moons, y_moons)
         svm_clfs.append(_rbf_kernel_svm_clf)
 
@@ -573,9 +569,7 @@ def _(np):
                 X_t_sv = X_t[support_vectors_idx]
                 t_sv = t[support_vectors_idx]
 
-                J = 1 / 2 * (w * w).sum() + self.C * (
-                    (1 - X_t_sv.dot(w)).sum() - b * t_sv.sum()
-                )
+                J = 1 / 2 * (w * w).sum() + self.C * ((1 - X_t_sv.dot(w)).sum() - b * t_sv.sum())
                 self.Js.append(J)
 
                 w_gradient_vector = w - self.C * X_t_sv.sum(axis=0).reshape(-1, 1)

@@ -28,7 +28,7 @@
 ## Key takeaways
 
 - Shell is some sort of programming language.
-- we merge multiple commands into a script, and long scripts can be put inside a .sh file. 
+- we merge multiple commands into a script, and long scripts can be put inside a .sh file.
 - It is a really versatile tool to get information about whats inside of our computer.
 
 ## See also

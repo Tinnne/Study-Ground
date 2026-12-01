@@ -215,9 +215,7 @@ def _(DecisionTreeClassifier, SEED, X_train, bag_clf, np, plt, y_train):
 
     def plot_decision_boundary(clf, X, y, alpha=1.0):
         axes = [-1.5, 2.4, -1, 1.5]
-        x1, x2 = np.meshgrid(
-            np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100)
-        )
+        x1, x2 = np.meshgrid(np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100))
         X_new = np.c_[x1.ravel(), x2.ravel()]
         y_pred = clf.predict(X_new).reshape(x1.shape)
 
@@ -345,9 +343,7 @@ def _(
     y_test,
     y_train,
 ):
-    rf_clf = RandomForestClassifier(
-        n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4
-    )
+    rf_clf = RandomForestClassifier(n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4)
     rf_clf.fit(X_train, y_train)
 
     y_pred_rf = rf_clf.predict(X_test)
@@ -382,9 +378,7 @@ def _(mo):
 def _(X_test, X_train, accuracy_score, y_test, y_train):
     from sklearn.ensemble import ExtraTreesClassifier
 
-    et_clf = ExtraTreesClassifier(
-        n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4
-    )
+    et_clf = ExtraTreesClassifier(n_estimators=500, max_leaf_nodes=16, n_jobs=-1, random_state=4)
     et_clf.fit(X_train, y_train)
 
     y_pred_et = et_clf.predict(X_test)
@@ -842,9 +836,7 @@ def _(SEED, housing_Xte, housing_Xtr, housing_yte, housing_ytr):
     from sklearn.metrics import root_mean_squared_error, r2_score
     from sklearn.ensemble import HistGradientBoostingRegressor
 
-    hgb_reg = HistGradientBoostingRegressor(
-        categorical_features="from_dtype", random_state=SEED
-    )
+    hgb_reg = HistGradientBoostingRegressor(categorical_features="from_dtype", random_state=SEED)
     hgb_reg.fit(housing_Xtr, housing_ytr)
     housing_hgb_pred = hgb_reg.predict(housing_Xte)
     print(f"RMSE: {root_mean_squared_error(housing_yte, housing_hgb_pred):.0f}")

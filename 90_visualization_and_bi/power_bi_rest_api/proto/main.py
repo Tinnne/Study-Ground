@@ -19,9 +19,7 @@ def _():
 
 @app.cell
 def _(msal, os, requests):
-    def get_powerbi_embed_config(
-        workspace_id, report_id, dataset_id, rls_role, user_email
-    ):
+    def get_powerbi_embed_config(workspace_id, report_id, dataset_id, rls_role, user_email):
         """
         Generates a Power BI Embed URL and Embed Token with Dynamic RLS.
         """

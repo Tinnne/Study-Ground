@@ -39,9 +39,7 @@ X = torch.randn(num_samples, num_features, device=device)
 y = torch.randint(0, 2, (num_samples,), device=device)
 
 dataset = torch.utils.data.TensorDataset(X, y)
-loader = torch.utils.data.DataLoader(
-    dataset, batch_size=config["batch_size"], shuffle=True
-)
+loader = torch.utils.data.DataLoader(dataset, batch_size=config["batch_size"], shuffle=True)
 
 # 5. Define a small neural network
 model = nn.Sequential(

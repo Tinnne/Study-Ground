@@ -48,9 +48,7 @@ def get_powerbi_embed_config(rls_role, user_email):
     }
 
     # 2. Get the Report Embed URL
-    report_url = (
-        f"https://api.powerbi.com/v1.0/myorg/groups/{WORKSPACE_ID}/reports/{REPORT_ID}"
-    )
+    report_url = f"https://api.powerbi.com/v1.0/myorg/groups/{WORKSPACE_ID}/reports/{REPORT_ID}"
     report_response = requests.get(report_url, headers=headers)
 
     if report_response.status_code != 200:

@@ -1,6 +1,6 @@
 # Experimentation and Causal
 
-A/B testing, design of experiments, and causal inference 
+A/B testing, design of experiments, and causal inference
 
 ## Contents
 

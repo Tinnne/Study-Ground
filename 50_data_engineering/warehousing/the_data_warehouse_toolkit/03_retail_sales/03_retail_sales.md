@@ -21,13 +21,13 @@ Next, we need to declare what the grain for every fact table would be. This mean
 
 ### Step 3: Identify the Dimensions
 
-Fact tables need to be decorated with dim tables to represent all possible descriptions. After the grain is clearly declared, identifying the dimension is a pretty simple process since they represent the 5W + 1H associated with the event. Common examples are date, product, customer, employee, and facility. 
+Fact tables need to be decorated with dim tables to represent all possible descriptions. After the grain is clearly declared, identifying the dimension is a pretty simple process since they represent the 5W + 1H associated with the event. Common examples are date, product, customer, employee, and facility.
 
 ### Step 4: Identify the Facts
 
-Finally we identify the facts that will be required. Facts are measurements that usually are numeric additive figures such as quantity or price. While considering the facts, it is important to cosider both business requirements and the source data. Ignorance would lead to the failure of the DW/BI. 
+Finally we identify the facts that will be required. Facts are measurements that usually are numeric additive figures such as quantity or price. While considering the facts, it is important to cosider both business requirements and the source data. Ignorance would lead to the failure of the DW/BI.
 
-> Facts with different grain should NEVER be combined into one fact table. 
+> Facts with different grain should NEVER be combined into one fact table.
 
 ## Retail Case Study
 
@@ -57,7 +57,7 @@ Here is a summary of the case:
    6. Promotion
    7. Cashier
    8. Method of Payment
-4. Identify the Facts: 
+4. Identify the Facts:
    1. Sales Quantitiy
    2. Regular Unit Price
    3. Discount Unit Price
@@ -94,7 +94,7 @@ The product dimension describes every SKU in the grocery store. While the store 
 
 #### Flatten Many-to-One Hierarchies
 
-The product dimension represent many descriptive attributes of each SKU. Typically, individual SKUs roll up to brands, to categories, to departments which are many to one relationships. These relationships should be flatten, NOT normalized into multiple tables. 
+The product dimension represent many descriptive attributes of each SKU. Typically, individual SKUs roll up to brands, to categories, to departments which are many to one relationships. These relationships should be flatten, NOT normalized into multiple tables.
 
 #### Attributes with Embedded Meaning
 
@@ -102,19 +102,19 @@ Operational codes usually have meaning based on its numbers, number 1-4 may mean
 
 #### Numeric Values as Attributes or Facts
 
-Sometimes there are numeric values that don't clearly fall into the fact or dimension attribute categories. A classic example is product price, it is a numeric value however it changes infrequently. If the value is used for calculation then is should be placed on fact tables, if it is used for filtering it should be place on dim tables, if both then put it on both. 
+Sometimes there are numeric values that don't clearly fall into the fact or dimension attribute categories. A classic example is product price, it is a numeric value however it changes infrequently. If the value is used for calculation then is should be placed on fact tables, if it is used for filtering it should be place on dim tables, if both then put it on both.
 
 ### Store Dimension
 
-The store dimension describes every store in the grocery chain. Unlike product that have a master file, there may not be a comprehensive store master file. With these kind of data, the DW team must assemble the necessary components from multiple operational sources. For this case, the retail may have a real estate department that can help defining a store master file.  
+The store dimension describes every store in the grocery chain. Unlike product that have a master file, there may not be a comprehensive store master file. With these kind of data, the DW team must assemble the necessary components from multiple operational sources. For this case, the retail may have a real estate department that can help defining a store master file.
 
 ### Promotion Dimension
 
-The promotion dimension descrives the promotion conditions under which a product is sold. It includes price reductions, end aisle displays, newspaper ads, and coupons. This dimension is often called a *causal dimension* because it describes factors thought to cause a change in product sales. Since the dimension consist of the combination of multiple promotions, if the promotions are not highly correlated it would have a lot of rows to accomodate the combination of promotions. Therefore it can also be seperated into four seperate dimensions. Both are a viable option with its own drawbacks. 
+The promotion dimension descrives the promotion conditions under which a product is sold. It includes price reductions, end aisle displays, newspaper ads, and coupons. This dimension is often called a *causal dimension* because it describes factors thought to cause a change in product sales. Since the dimension consist of the combination of multiple promotions, if the promotions are not highly correlated it would have a lot of rows to accomodate the combination of promotions. Therefore it can also be seperated into four seperate dimensions. Both are a viable option with its own drawbacks.
 
 #### Null Foreign Keys, Attributes, and Facts
 
-Not all off the product that the consumer buys is under a promotion, therefore we need an indicator to show the no promotion condition. We cannot assign null since it will violate the integrity of the fact table, therefore a unique key such as -2 or -1 are usually placed. And this unique key should be added into the dimension with its own description to indicate the no promotion condition. The usual descritive value is "not applicable" or "unknown". However on fact tables keep them as null since nulls will be properly handled by summarization/aggregation functions. 
+Not all off the product that the consumer buys is under a promotion, therefore we need an indicator to show the no promotion condition. We cannot assign null since it will violate the integrity of the fact table, therefore a unique key such as -2 or -1 are usually placed. And this unique key should be added into the dimension with its own description to indicate the no promotion condition. The usual descritive value is "not applicable" or "unknown". However on fact tables keep them as null since nulls will be properly handled by summarization/aggregation functions.
 
 ### Other Retail Sales Dimension
 

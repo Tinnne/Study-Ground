@@ -88,11 +88,11 @@ find ~ -type -size +100M -exec ls -lh {} \;
 find . -name "*.py" -exec grep -l "TODO" {} \;
 ```
 
-> `fd` is an alternative of `find` with a more human friendly interface. 
+> `fd` is an alternative of `find` with a more human friendly interface.
 
 #### awk
 
-next is `awk` which is built for parsing files. The common use is to check certain part of data files with regular syntax. 
+next is `awk` which is built for parsing files. The common use is to check certain part of data files with regular syntax.
 
 ```{bash}
 # print the second column of data in file
@@ -115,7 +115,7 @@ which grabs ssh logs from a server, search for disconnect messages, extracts the
 
 #### Pipes (`|`)
 
-The previous example introduces pipes (`|`) which allows to make the output of the program before `|` as the input for the program after `|`. 
+The previous example introduces pipes (`|`) which allows to make the output of the program before `|` as the input for the program after `|`.
 
 #### Redirects (`>`, `>>`, and `<`)
 
@@ -132,7 +132,7 @@ The previous example introduces pipes (`|`) which allows to make the output of t
 ```{bash}
 if command1; then command2; command 3; fi
 ```
-will execute `command1` and if it doesn't result in an error, will run `command2` and `command3`. 
+will execute `command1` and if it doesn't result in an error, will run `command2` and `command3`.
 
 ```{}
 if [ -f a.txt ]; then echo True; else echo false; fi

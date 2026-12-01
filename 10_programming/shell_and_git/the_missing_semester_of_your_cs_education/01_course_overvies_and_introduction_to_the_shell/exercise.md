@@ -6,24 +6,24 @@
 
 2. What does the `-l` flag to `ls` do? Run `ls -l /` and examin the output. What do the first 10 characters of each line mean
 
-    It stands for `--long` which will display the extended file metadata. 
+    It stands for `--long` which will display the extended file metadata.
     This is the definition for the first 10 characters:
     - Char 1: file type
     - Char 2-10: permissions
-      Here there is `r`, `w`, and `x` which indicates the permission for read, write and execute. 
+      Here there is `r`, `w`, and `x` which indicates the permission for read, write and execute.
       - Owner permission
       - Group permission
       - Others permission
 
 3. In the command `find ~/Downloads -type f -name "*.zip" -mtime + 30, the `*.zip` is a glob, what is a glob?
 
-    A glob is a pattern that uses wildcard to match file names. Common glob characters are `*`, `?`, `[]`. Therefore regex are not always globs. 
+    A glob is a pattern that uses wildcard to match file names. Common glob characters are `*`, `?`, `[]`. Therefore regex are not always globs.
 
-4. What's the difference between `'single quotes'`, `"double quotes"`, and `` `backticks` ``. 
+4. What's the difference between `'single quotes'`, `"double quotes"`, and `` `backticks` ``.
 
     Single quotes are fully literal, while double quotes are mostly literal but expansions can happen, finally backticks are for command substitution.
 
-5. The shell has three standard streams: stdin(0), stdout(1), and stderr(2) Run `ls /nonexistent /tmp` and redirect stdout to one file and stderr to another. 
+5. The shell has three standard streams: stdin(0), stdout(1), and stderr(2) Run `ls /nonexistent /tmp` and redirect stdout to one file and stderr to another.
 
     we can use `ls /nonexixtent /tmp >file1 2>file2` which will write the stdout to file1 and write the stderr to file2.
 
@@ -35,7 +35,7 @@
 
 7. Why does `cd` have to be built into the shell itself rather than a standlone program? (Hint: think about what a child process can and cannot affect its parent.)
 
-    since `cd` require it to change the parent process's current working directory, it needs to be buit into the shell. If it were a standalone program, then shell will do a fork and create a child, which will change the cwd of the child process, but not the parent process. 
+    since `cd` require it to change the parent process's current working directory, it needs to be buit into the shell. If it were a standalone program, then shell will do a fork and create a child, which will change the cwd of the child process, but not the parent process.
 
 8. Write a script that takes a filename as an argument ($1) and checks whether the file exists using `test -f` or `[ -f ... ]`. it should print different messages depending on whether the file exists.
 
@@ -68,11 +68,11 @@
 
 9. Save the script from the previous exercise to a file. Try running it with `.check.sh`. What happens? Now run chmod +x check.sh and try again. Why is this step necessary? (Hint: look at ls -l check.sh before and after the chmod.)
 
-    This is essential since the file initaly does not have execute access, which means it is unable to run. `chmod +x` give the file execute access, enabling us to run the file. 
+    This is essential since the file initaly does not have execute access, which means it is unable to run. `chmod +x` give the file execute access, enabling us to run the file.
 
 10. What happens if you add -x to the `set` flags in a script? try it with a simple script and observe the output.
 
-    it shows what commands are executed inside of the script. `-x` turns on trace mode which will show the trace outputs(what bash is about to run). This can really help while debugging since we can pinpoint on which line the error happens. 
+    it shows what commands are executed inside of the script. `-x` turns on trace mode which will show the trace outputs(what bash is about to run). This can really help while debugging since we can pinpoint on which line the error happens.
 
 11. Write a command that copies a file to a backup with today's date in the filename (e.g., `notes.txt` -> `notes_2026_01_12.txt`).
 
@@ -87,7 +87,7 @@
     today=$(date +%F)
 
     for file in "$@"; do
-        if [ -f "$file" ]; then 
+        if [ -f "$file" ]; then
             base="${file%.*}"
             ext="${file##*.}"
             cat "$file" > "$base-$today.$ext"
@@ -130,7 +130,7 @@
 
     ```{bash}
     curl https://microsoftedge.github.io/Demos/json-dummy-data/64KB.json \      # take the html from the url
-    | jq -r '.[] | select(.version > 6) | .name'                                # select the names with version above 6   
+    | jq -r '.[] | select(.version > 6) | .name'                                # select the names with version above 6
     ```
 
 17. `awk` can filter lines based on column values and manipulate output. For example, `awk '$3 ~ /pattern/ {$4=""; print}'` prints only lines where the third column matches `pattern`, while omitting the fourth column. Write an `awk` command that prints only lines where the second column is greater than 100, and swaps the first and third column. Test with `printf 'a 50 x\nb 150 y\nc 200 z\n'`
