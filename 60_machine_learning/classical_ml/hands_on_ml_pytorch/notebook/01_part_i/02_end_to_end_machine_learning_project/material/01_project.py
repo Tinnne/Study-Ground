@@ -76,11 +76,11 @@ def _(housing_full):
 def _():
     import matplotlib.pyplot as plt
 
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return (plt,)
 
 
@@ -103,9 +103,11 @@ def _(mo):
 def _(housing_full, pd):
     import numpy as np
 
-    housing_full["income_cat"] = pd.cut(housing_full["median_income"],
-                                        bins=[0., 1.5, 3.0, 4.5, 6., np.inf],
-                                        labels=[1, 2, 3, 4, 5])
+    housing_full["income_cat"] = pd.cut(
+        housing_full["median_income"],
+        bins=[0.0, 1.5, 3.0, 4.5, 6.0, np.inf],
+        labels=[1, 2, 3, 4, 5],
+    )
     return (np,)
 
 
@@ -128,7 +130,12 @@ def _():
 def _(housing_full):
     from sklearn.model_selection import train_test_split
 
-    strat_train_set, strat_test_set = train_test_split(housing_full, test_size=0.2, stratify=housing_full["income_cat"], random_state=42)
+    strat_train_set, strat_test_set = train_test_split(
+        housing_full,
+        test_size=0.2,
+        stratify=housing_full["income_cat"],
+        random_state=42,
+    )
     return strat_test_set, strat_train_set
 
 
@@ -147,10 +154,18 @@ def _(strat_train_set):
 
 @app.cell
 def _(housing_temp, plt):
-    housing_temp.plot(kind="scatter", x="longitude", y="latitude", grid=True,
-                 s=housing_temp["population"]/100, label="population",
-                 c="median_house_value", cmap="jet", colorbar=True,
-                 legend=True)
+    housing_temp.plot(
+        kind="scatter",
+        x="longitude",
+        y="latitude",
+        grid=True,
+        s=housing_temp["population"] / 100,
+        label="population",
+        c="median_house_value",
+        cmap="jet",
+        colorbar=True,
+        legend=True,
+    )
     plt.show()
     return
 
@@ -158,6 +173,7 @@ def _(housing_temp, plt):
 @app.cell
 def _(housing_temp):
     import seaborn as sns
+
     corr_matrix = housing_temp.corr(numeric_only=True)
     sns.heatmap(corr_matrix, cmap="coolwarm_r")
     return (sns,)
@@ -167,7 +183,12 @@ def _(housing_temp):
 def _(housing_temp, plt):
     from pandas.plotting import scatter_matrix
 
-    attributes = ["median_house_value", "median_income", "total_rooms", "housing_median_age"]
+    attributes = [
+        "median_house_value",
+        "median_income",
+        "total_rooms",
+        "housing_median_age",
+    ]
     scatter_matrix(housing_temp[attributes])
     plt.show()
     return
@@ -181,9 +202,9 @@ def _(housing_temp):
 
 @app.cell
 def _(housing_temp):
-    housing_temp["room_per_house"] = housing_temp["total_rooms"]/housing_temp["households"]
-    housing_temp["bedroom_ratio"] = housing_temp["total_bedrooms"]/housing_temp["total_rooms"]
-    housing_temp["people_per_house"] = housing_temp["population"]/housing_temp["households"]
+    housing_temp["room_per_house"] = housing_temp["total_rooms"] / housing_temp["households"]
+    housing_temp["bedroom_ratio"] = housing_temp["total_bedrooms"] / housing_temp["total_rooms"]
+    housing_temp["people_per_house"] = housing_temp["population"] / housing_temp["households"]
     return
 
 
@@ -203,7 +224,7 @@ def _(strat_test_set):
 
 @app.cell
 def _(strat_train_set):
-    housing = strat_train_set.drop("median_house_value",  axis=1)
+    housing = strat_train_set.drop("median_house_value", axis=1)
     housing_labels = strat_train_set[["median_house_value"]].copy()
     return housing, housing_labels
 
@@ -418,21 +439,39 @@ def _(ClusterSimilarity, housing):
 
 @app.cell
 def _(cluster_simil, housing, plt, similarities):
-    housing_renamed = housing.rename(columns={
-        "latitude": "Latitude", "longitude": "Longitude",
-        "population": "Population",
-        "median_house_value": "Median house value (ᴜsᴅ)"})
+    housing_renamed = housing.rename(
+        columns={
+            "latitude": "Latitude",
+            "longitude": "Longitude",
+            "population": "Population",
+            "median_house_value": "Median house value (ᴜsᴅ)",
+        }
+    )
     housing_renamed["Max cluster similarity"] = similarities.max(axis=1)
 
-    housing_renamed.plot(kind="scatter", x="Longitude", y="Latitude", grid=True,
-                         s=housing_renamed["Population"]/100, label="Population",
-                         c="Max cluster similarity",
-                         cmap="jet", colorbar=True,
-                         legend=True, sharex=False, figsize=(10, 7))
-    plt.plot(cluster_simil.kmeans_.cluster_centers_[:, 1],
-             cluster_simil.kmeans_.cluster_centers_[:, 0],
-             linestyle="", color="Black", marker="X", markersize=10,
-             label="Cluster Centers")
+    housing_renamed.plot(
+        kind="scatter",
+        x="Longitude",
+        y="Latitude",
+        grid=True,
+        s=housing_renamed["Population"] / 100,
+        label="Population",
+        c="Max cluster similarity",
+        cmap="jet",
+        colorbar=True,
+        legend=True,
+        sharex=False,
+        figsize=(10, 7),
+    )
+    plt.plot(
+        cluster_simil.kmeans_.cluster_centers_[:, 1],
+        cluster_simil.kmeans_.cluster_centers_[:, 0],
+        linestyle="",
+        color="Black",
+        marker="X",
+        markersize=10,
+        label="Cluster Centers",
+    )
     plt.legend(loc="upper right")
     plt.show()
     return
@@ -450,10 +489,12 @@ def _(mo):
 def _(SimpleImputer, StandardScaler):
     from sklearn.pipeline import Pipeline
 
-    num_pipeline = Pipeline([
-        ("impute", SimpleImputer(strategy="median")),
-        ("standardize", StandardScaler())
-    ])
+    num_pipeline = Pipeline(
+        [
+            ("impute", SimpleImputer(strategy="median")),
+            ("standardize", StandardScaler()),
+        ]
+    )
     num_pipeline
     return Pipeline, num_pipeline
 
@@ -477,8 +518,9 @@ def _(housing_num, num_pipeline):
 @app.cell
 def _(housing_num, housing_num_prepared, num_pipeline, pd):
     df_housing_name_prepared = pd.DataFrame(
-        housing_num_prepared, columns=num_pipeline.get_feature_names_out(),
-        index=housing_num.index
+        housing_num_prepared,
+        columns=num_pipeline.get_feature_names_out(),
+        index=housing_num.index,
     )
     df_housing_name_prepared
     return
@@ -489,19 +531,25 @@ def _(SimpleImputer, make_pipeline, num_pipeline):
     from sklearn.compose import ColumnTransformer
     from sklearn.preprocessing import OneHotEncoder
 
-    num_attribs = ["longitude", "latitude", "housing_median_age", "total_rooms",
-                   "total_bedrooms", "population", "households", "median_income"]
+    num_attribs = [
+        "longitude",
+        "latitude",
+        "housing_median_age",
+        "total_rooms",
+        "total_bedrooms",
+        "population",
+        "households",
+        "median_income",
+    ]
     cat_attribs = ["ocean_proximity"]
 
     cat_pipeline = make_pipeline(
-        SimpleImputer(strategy="most_frequent"),
-        OneHotEncoder(handle_unknown="ignore")
+        SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")
     )
 
-    preprocessing = ColumnTransformer([
-        ("num", num_pipeline, num_attribs),
-        ("cat", cat_pipeline, cat_attribs)
-    ])
+    preprocessing = ColumnTransformer(
+        [("num", num_pipeline, num_attribs), ("cat", cat_pipeline, cat_attribs)]
+    )
     preprocessing
     return ColumnTransformer, OneHotEncoder, cat_pipeline, preprocessing
 
@@ -512,7 +560,7 @@ def _(cat_pipeline, np, num_pipeline):
 
     preprocessing_make_col = make_column_transformer(
         (num_pipeline, make_column_selector(dtype_include=np.number)),
-        (cat_pipeline, make_column_selector(dtype_include=object))
+        (cat_pipeline, make_column_selector(dtype_include=object)),
     )
     preprocessing_make_col
     return (make_column_selector,)
@@ -530,7 +578,8 @@ def _(housing, housing_prepared, pd, preprocessing):
     housing_prepared_fr = pd.DataFrame(
         housing_prepared,
         columns=preprocessing.get_feature_names_out(),
-        index=housing.index)
+        index=housing.index,
+    )
     housing_prepared_fr.head(2)
     return
 
@@ -557,27 +606,42 @@ def _(
         return make_pipeline(
             SimpleImputer(strategy="median"),
             FunctionTransformer(column_ratio, feature_names_out=ratio_name),
-            StandardScaler()
+            StandardScaler(),
         )
 
     log_pipeline = make_pipeline(
         SimpleImputer(strategy="median"),
         FunctionTransformer(np.log, feature_names_out="one-to-one"),
-        StandardScaler()
+        StandardScaler(),
     )
 
-    cluster_simil_pipe = ClusterSimilarity(n_clusters=10, gamma=1., random_state=42)
-    cat_pipeline_final = make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore"))
+    cluster_simil_pipe = ClusterSimilarity(n_clusters=10, gamma=1.0, random_state=42)
+    cat_pipeline_final = make_pipeline(
+        SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")
+    )
     default_num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
 
-    preprocessing_full = ColumnTransformer([
-        ("bedrooms", ratio_pipeline(), ["total_bedrooms", "total_rooms"]),
-        ("rooms_per_house", ratio_pipeline(), ["total_rooms", "households"]),
-        ("people_per_house", ratio_pipeline(), ["population", "households"]),
-        ("log", log_pipeline, ["total_bedrooms", "total_rooms", "population", "households", "median_income"]),
-        ("geo", cluster_simil_pipe, ["latitude", "longitude"]),
-        ("cat", cat_pipeline_final, make_column_selector(dtype_include=object)),
-    ], remainder=default_num_pipeline)
+    preprocessing_full = ColumnTransformer(
+        [
+            ("bedrooms", ratio_pipeline(), ["total_bedrooms", "total_rooms"]),
+            ("rooms_per_house", ratio_pipeline(), ["total_rooms", "households"]),
+            ("people_per_house", ratio_pipeline(), ["population", "households"]),
+            (
+                "log",
+                log_pipeline,
+                [
+                    "total_bedrooms",
+                    "total_rooms",
+                    "population",
+                    "households",
+                    "median_income",
+                ],
+            ),
+            ("geo", cluster_simil_pipe, ["latitude", "longitude"]),
+            ("cat", cat_pipeline_final, make_column_selector(dtype_include=object)),
+        ],
+        remainder=default_num_pipeline,
+    )
     preprocessing_full
     return (preprocessing_full,)
 
@@ -642,6 +706,7 @@ def _(housing_labels):
 @app.cell
 def _(housing_labels, housing_predictions):
     from sklearn.metrics import root_mean_squared_error
+
     lin_rmse = root_mean_squared_error(housing_labels, housing_predictions)
     lin_rmse
     return (root_mean_squared_error,)
@@ -676,7 +741,9 @@ def _(housing, housing_labels, root_mean_squared_error, tree_reg):
 def _(housing, housing_labels, tree_reg):
     from sklearn.model_selection import cross_val_score
 
-    tree_rmses = -cross_val_score(tree_reg, housing, housing_labels, scoring="neg_root_mean_squared_error", cv=10)
+    tree_rmses = -cross_val_score(
+        tree_reg, housing, housing_labels, scoring="neg_root_mean_squared_error", cv=10
+    )
     return cross_val_score, tree_rmses
 
 
@@ -713,8 +780,13 @@ def _(
     from sklearn.ensemble import RandomForestRegressor
 
     forest_reg = make_pipeline(preprocessing_full, RandomForestRegressor(random_state=42))
-    forest_rmses = -cross_val_score(forest_reg, housing, np.ravel(housing_labels),
-                                    scoring = "neg_root_mean_squared_error", cv=10)
+    forest_rmses = -cross_val_score(
+        forest_reg,
+        housing,
+        np.ravel(housing_labels),
+        scoring="neg_root_mean_squared_error",
+        cv=10,
+    )
     pd.Series(forest_rmses).describe()
     return (RandomForestRegressor,)
 
@@ -746,22 +818,27 @@ def _(
 ):
     from sklearn.model_selection import GridSearchCV
 
-    full_pipeline = Pipeline([
-        ("preprocessing", preprocessing_full),
-        ("random_forest", RandomForestRegressor(random_state=42))
-    ])
+    full_pipeline = Pipeline(
+        [
+            ("preprocessing", preprocessing_full),
+            ("random_forest", RandomForestRegressor(random_state=42)),
+        ]
+    )
 
     param_grid = [
         {
-            'preprocessing__geo__n_clusters': [5, 8, 10],
-            'random_forest__max_features': [4, 6, 8]
-        }, {
-            'preprocessing__geo__n_clusters': [10, 15],
-            'random_forest__max_features': [6, 8, 10]
-        }
+            "preprocessing__geo__n_clusters": [5, 8, 10],
+            "random_forest__max_features": [4, 6, 8],
+        },
+        {
+            "preprocessing__geo__n_clusters": [10, 15],
+            "random_forest__max_features": [6, 8, 10],
+        },
     ]
 
-    grid_search = GridSearchCV(full_pipeline, param_grid, cv=3, scoring="neg_root_mean_squared_error")
+    grid_search = GridSearchCV(
+        full_pipeline, param_grid, cv=3, scoring="neg_root_mean_squared_error"
+    )
     grid_search.fit(housing, np.ravel(housing_labels))
     return full_pipeline, grid_search
 
@@ -793,12 +870,18 @@ def _(full_pipeline, housing, housing_labels, np):
     from sklearn.model_selection import RandomizedSearchCV
     from scipy.stats import randint
 
-    param_distribs = {'preprocessing__geo__n_clusters': randint(low=3, high=50),
-                      'random_forest__max_features': randint(low=2, high=20)}
+    param_distribs = {
+        "preprocessing__geo__n_clusters": randint(low=3, high=50),
+        "random_forest__max_features": randint(low=2, high=20),
+    }
 
     rnd_search = RandomizedSearchCV(
-        full_pipeline, param_distributions=param_distribs, n_iter=10, cv=3,
-        scoring='neg_root_mean_squared_error', random_state=42
+        full_pipeline,
+        param_distributions=param_distribs,
+        n_iter=10,
+        cv=3,
+        scoring="neg_root_mean_squared_error",
+        random_state=42,
     )
     rnd_search.fit(housing, np.ravel(housing_labels))
     return (rnd_search,)
@@ -814,7 +897,10 @@ def _(rnd_search):
 
 @app.cell
 def _(feature_importances, final_model):
-    sorted(zip(feature_importances, final_model["preprocessing"].get_feature_names_out()), reverse=True)
+    sorted(
+        zip(feature_importances, final_model["preprocessing"].get_feature_names_out()),
+        reverse=True,
+    )
     return
 
 
@@ -838,7 +924,9 @@ def _(final_predictions, np, y_test):
 
     confidence = 0.95
     squared_errors = (final_predictions - y_test) ** 2
-    boot_result = stats.bootstrap([squared_errors], rmse, confidence_level=confidence, random_state=42)
+    boot_result = stats.bootstrap(
+        [squared_errors], rmse, confidence_level=confidence, random_state=42
+    )
     rmse_lower, rmse_upper = boot_result.confidence_interval
     print(f"{rmse_lower} & {rmse_upper}")
     return

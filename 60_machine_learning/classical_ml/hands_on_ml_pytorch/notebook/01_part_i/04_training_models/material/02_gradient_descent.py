@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -59,9 +59,9 @@ def _(np):
     from sklearn.preprocessing import add_dummy_feature
 
     _rng = np.random.default_rng(seed=42)
-    _m = 1_000 # number of instances
-    X = 2*_rng.random((_m, 1)) # column vector
-    y = 4 + 3*X + _rng.standard_normal((_m, 1)) # column vector
+    _m = 1_000  # number of instances
+    X = 2 * _rng.random((_m, 1))  # column vector
+    y = 4 + 3 * X + _rng.standard_normal((_m, 1))  # column vector
     X_b = add_dummy_feature(X)
     return X, X_b, y
 
@@ -170,16 +170,16 @@ def _(mo):
 
 @app.cell
 def _(X_b, np, y):
-    _eta = 0.1 # learning rate
-    _n_epochs = 1000 # iteration (called epoch)
-    _m = len(X_b) # number of instances (rows)
+    _eta = 0.1  # learning rate
+    _n_epochs = 1000  # iteration (called epoch)
+    _m = len(X_b)  # number of instances (rows)
 
     _rng = np.random.default_rng(seed=42)
     _theta = _rng.standard_normal((2, 1))
 
     for _epoch in range(_n_epochs):
-        _gradients = 2/_m*X_b.T@(X_b@_theta-y) # Gradient Vector
-        _theta = _theta-_eta*_gradients # GD Step
+        _gradients = 2 / _m * X_b.T @ (X_b @ _theta - y)  # Gradient Vector
+        _theta = _theta - _eta * _gradients  # GD Step
     print(_theta)
     return
 
@@ -221,11 +221,11 @@ def _(mo):
 @app.cell
 def _(X_b, np, y):
     _n_epochs = 50
-    _t0, _t1 = 5, 50 # learning schedule parameters
+    _t0, _t1 = 5, 50  # learning schedule parameters
     _m = len(X_b)
 
     def learning_schedule(t):
-        return _t0/(t+_t1)
+        return _t0 / (t + _t1)
 
     _rng = np.random.default_rng(seed=42)
     _theta = _rng.standard_normal((2, 1))
@@ -233,8 +233,8 @@ def _(X_b, np, y):
     for _epoch in range(_n_epochs):
         for iteration in range(_m):
             random_index = _rng.integers(_m)
-            xi = X_b[random_index : random_index+1]
-            yi = y[random_index : random_index+1]
+            xi = X_b[random_index : random_index + 1]
+            yi = y[random_index : random_index + 1]
             _gradients = 2 * xi.T @ (xi @ _theta - yi)
             _eta = learning_schedule(_epoch * _m + iteration)
             _theta = _theta - _eta * _gradients
@@ -254,7 +254,14 @@ def _(mo):
 def _(X, y):
     from sklearn.linear_model import SGDRegressor
 
-    sdg_reg = SGDRegressor(max_iter=1000, tol=1e-5, penalty=None, eta0=0.01, n_iter_no_change=100, random_state=42)
+    sdg_reg = SGDRegressor(
+        max_iter=1000,
+        tol=1e-5,
+        penalty=None,
+        eta0=0.01,
+        n_iter_no_change=100,
+        random_state=42,
+    )
     sdg_reg.fit(X, y.ravel())
     print(sdg_reg.intercept_, sdg_reg.coef_)
     return

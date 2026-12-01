@@ -26,7 +26,6 @@ def _(mo):
 def _():
     from sklearn.datasets import load_iris
 
-    from sklearn.model_selection import train_test_split
     from sklearn.preprocessing import StandardScaler
 
     from sklearn.linear_model import SGDClassifier
@@ -93,8 +92,8 @@ def _(X_iris, lin_clf, scaler, sgd_clf, svm_clf, y_iris):
     plt.plot(lin_line[:, 0], lin_line[:, 1], "k:", label="LinearSVC")
     plt.plot(svc_line[:, 0], svc_line[:, 1], "b--", linewidth=2, label="SVC")
     plt.plot(sgd_line[:, 0], sgd_line[:, 1], "r-", label="SGDClassifier")
-    plt.plot(X_iris[:, 0][y_iris==1], X_iris[:, 1][y_iris==1], "bs") # label="Iris versicolor"
-    plt.plot(X_iris[:, 0][y_iris==0], X_iris[:, 1][y_iris==0], "yo") # label="Iris setosa"
+    plt.plot(X_iris[:, 0][y_iris == 1], X_iris[:, 1][y_iris == 1], "bs")  # label="Iris versicolor"
+    plt.plot(X_iris[:, 0][y_iris == 0], X_iris[:, 1][y_iris == 0], "yo")  # label="Iris setosa"
     plt.xlabel("Petal length")
     plt.ylabel("Petal width")
     plt.legend(loc="upper center")

@@ -35,9 +35,7 @@ def _(SEED):
     wine = load_wine(as_frame=True)
     X = wine.data
     y = wine.target
-    Xtr, Xte, ytr, yte = train_test_split(
-        X, y, test_size=0.2, stratify=y, random_state=SEED
-    )
+    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
     return Xte, Xtr, yte, ytr
 
 
@@ -153,6 +151,7 @@ def _(svm_clf):
 def _(SEED, Xtr, cross_val_score, svm_clf, ytr):
     from sklearn.model_selection import RandomizedSearchCV
     from scipy.stats import loguniform, uniform
+
     param_distrib = {
         "svc__C": uniform(1, 10),
         "svc__gamma": loguniform(0.001, 0.1),

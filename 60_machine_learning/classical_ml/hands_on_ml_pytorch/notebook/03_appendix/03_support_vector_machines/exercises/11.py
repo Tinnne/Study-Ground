@@ -118,7 +118,13 @@ def _(Xtr, rnd_svm_reg, ytr):
 
 @app.cell
 def _(Xte, svm_final, yte):
-    from sklearn.metrics import r2_score, root_mean_squared_error, mean_absolute_error, mean_squared_error
+    from sklearn.metrics import (
+        r2_score,
+        root_mean_squared_error,
+        mean_absolute_error,
+        mean_squared_error,
+    )
+
     rnd_svm_pred = svm_final.predict(Xte)
 
     print(f"R2: {r2_score(yte, rnd_svm_pred)}")

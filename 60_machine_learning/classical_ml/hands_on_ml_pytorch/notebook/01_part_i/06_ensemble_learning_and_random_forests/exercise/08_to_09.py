@@ -163,7 +163,7 @@ def _(Xtr, Xval, et_clf, rf_clf, svm_clf, ytr, yval):
             ("svm", svm_clf),
         ],
         voting="hard",
-        n_jobs=-1
+        n_jobs=-1,
     )
     hvt_clf.fit(Xtr, ytr)
     hvt_clf_score = hvt_clf.score(Xval, yval)
@@ -382,8 +382,8 @@ def _(
             ("et", et_clf),
             ("svm", svm_clf),
         ],
-        final_estimator= RandomForestClassifier(random_state=SEED),
-        cv=5, # this is actually already the default
+        final_estimator=RandomForestClassifier(random_state=SEED),
+        cv=5,  # this is actually already the default
         n_jobs=-1,
     )
     st_clf.fit(Xtr, ytr)

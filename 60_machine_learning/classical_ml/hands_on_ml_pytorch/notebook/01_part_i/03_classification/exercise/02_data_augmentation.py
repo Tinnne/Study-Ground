@@ -31,8 +31,6 @@ def _(mo):
 @app.cell
 def _():
     import numpy as np
-    import pandas as pd
-    import seaborn as sns
     import matplotlib.pyplot as plt
 
     from sklearn.datasets import fetch_openml
@@ -54,7 +52,7 @@ def _(mo):
 
 @app.cell
 def _(fetch_openml):
-    mnist = fetch_openml('mnist_784', as_frame=False)
+    mnist = fetch_openml("mnist_784", as_frame=False)
     X, y = mnist.data, mnist.target
     X
     return X, y
@@ -101,16 +99,13 @@ def _(X_train, plt, shift_image):
     plt.figure(figsize=(12, 3))
     plt.subplot(131)
     plt.title("Original")
-    plt.imshow(image.reshape(28, 28),
-               interpolation="nearest", cmap="Greys")
+    plt.imshow(image.reshape(28, 28), interpolation="nearest", cmap="Greys")
     plt.subplot(132)
     plt.title("Shifted down")
-    plt.imshow(shifted_image_down.reshape(28, 28),
-               interpolation="nearest", cmap="Greys")
+    plt.imshow(shifted_image_down.reshape(28, 28), interpolation="nearest", cmap="Greys")
     plt.subplot(133)
     plt.title("Shifted left")
-    plt.imshow(shifted_image_left.reshape(28, 28),
-               interpolation="nearest", cmap="Greys")
+    plt.imshow(shifted_image_left.reshape(28, 28), interpolation="nearest", cmap="Greys")
     plt.show()
     return
 
@@ -124,7 +119,7 @@ def _(X_train, y_train):
 
 @app.cell
 def _(X_train, np, shift_image, y_train):
-    for dx, dy in((-1, 0), (1, 0), (0, -1), (0, 1)):
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         for image, label in zip(X_train, y_train):
             X_train_augmented.append(shift_image(image, dx, dy))
             y_train_augmented.append(label)
@@ -171,10 +166,10 @@ def _(KNeighborsClassifier, X_train_augmented, y_train_augmented):
 
     # Reduce 784 pixels to 50 dimensions
     pca = PCA(n_components=50)
-    knn = KNeighborsClassifier(n_neighbors=4, weights='distance', n_jobs=-1)
+    knn = KNeighborsClassifier(n_neighbors=4, weights="distance", n_jobs=-1)
 
     # Combine them into a single object for deployment
-    pipe = Pipeline([('pca', pca), ('knn', knn)])
+    pipe = Pipeline([("pca", pca), ("knn", knn)])
     pipe.fit(X_train_augmented, y_train_augmented)
     return (pipe,)
 

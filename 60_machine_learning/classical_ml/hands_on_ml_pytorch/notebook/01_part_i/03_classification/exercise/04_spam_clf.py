@@ -42,15 +42,16 @@ def _():
 
         spam_path = Path() / "datasets" / "spam"
         spam_path.mkdir(parents=True, exist_ok=True)
-        for dir_name, tar_name, url in (("easy_ham", "ham", ham_url),
-                                        ("spam", "spam", spam_url)):
+        for dir_name, tar_name, url in (
+            ("easy_ham", "ham", ham_url),
+            ("spam", "spam", spam_url),
+        ):
             if not (spam_path / dir_name).is_dir():
                 path = (spam_path / tar_name).with_suffix(".tar.bz2")
                 print("Downloading", path)
                 urllib.request.urlretrieve(url, path)
-                tar_bz2_file = tarfile.open(path)
-                tar_bz2_file.extractall(path=spam_path, filter="data")
-                tar_bz2_file.close()
+                with tarfile.open(path) as tar_bz2_file:
+                    tar_bz2_file.extractall(path=spam_path, filter="data")
         return [spam_path / dir_name for dir_name in ("easy_ham", "spam")]
 
     return (fetch_spam_data,)
@@ -64,8 +65,8 @@ def _(fetch_spam_data):
 
 @app.cell
 def _(ham_dir, spam_dir):
-    ham_filenames = [f for f in sorted(ham_dir.iterdir()) if len(f.name)>20]
-    spam_filenames = [f for f in sorted(spam_dir.iterdir()) if len(f.name)>20]
+    ham_filenames = [f for f in sorted(ham_dir.iterdir()) if len(f.name) > 20]
+    spam_filenames = [f for f in sorted(spam_dir.iterdir()) if len(f.name) > 20]
     return ham_filenames, spam_filenames
 
 
@@ -150,10 +151,20 @@ def _():
     from html import unescape
 
     def html_to_plain_text(html):
-        text = re.sub(r'<head.*?>.*?</head>', '', html, flags=re.M | re.S | re.I)
-        text = re.sub(r'<a\s.*?>', ' HYPERLINK ', text, flags=re.M | re.S | re.I)
-        text = re.sub(r'<.*?>', '', text, flags=re.M | re.S)
-        text = re.sub(r'(\s*\n)+', '\n', text, flags=re.M | re.S)
+        text = re.sub(
+            r"<head.*?>.*?</head>",
+            "",
+            html,
+            flags=re.MULTILINE | re.DOTALL | re.IGNORECASE,
+        )
+        text = re.sub(
+            r"<a\s.*?>",
+            " HYPERLINK ",
+            text,
+            flags=re.MULTILINE | re.DOTALL | re.IGNORECASE,
+        )
+        text = re.sub(r"<.*?>", "", text, flags=re.MULTILINE | re.DOTALL)
+        text = re.sub(r"(\s*\n)+", "\n", text, flags=re.MULTILINE | re.DOTALL)
         return unescape(text)
 
     return html_to_plain_text, re
@@ -161,7 +172,9 @@ def _():
 
 @app.cell
 def _(X_train, y_train):
-    html_spam_emails = [email for email in X_train[y_train==1] if get_email_structure(email) == "text/html"]
+    html_spam_emails = [
+        email for email in X_train[y_train == 1] if get_email_structure(email) == "text/html"
+    ]
     html_spam_emails[7].get_content()
     return (html_spam_emails,)
 
@@ -182,7 +195,7 @@ def _(html_to_plain_text):
                 continue
             try:
                 content = part.get_content()
-            except:
+            except Exception:
                 content = str(part.get_payload())
             if ctype == "text/plain":
                 return content
@@ -203,9 +216,16 @@ def _(email_to_text, html_spam_emails):
 @app.cell
 def _():
     import nltk
+
     stemmer = nltk.PorterStemmer()
-    for word in ("Computations", "Computation", "Computing", "Computed", "Compute",
-                 "Compulsive"):
+    for word in (
+        "Computations",
+        "Computation",
+        "Computing",
+        "Computed",
+        "Compute",
+        "Compulsive",
+    ):
         print(word, "=>", stemmer.stem(word))
     return (stemmer,)
 
@@ -225,7 +245,15 @@ def _(Counter, email_to_text, np, re, stemmer, url_extractor):
     from sklearn.base import BaseEstimator, TransformerMixin
 
     class EmailToWordCounterTransformer(BaseEstimator, TransformerMixin):
-        def __init__(self, strip_headers=True, lower_case=True, remove_punctuation=True, replace_urls=True, replace_numbers=True, stemming=True):
+        def __init__(
+            self,
+            strip_headers=True,
+            lower_case=True,
+            remove_punctuation=True,
+            replace_urls=True,
+            replace_numbers=True,
+            stemming=True,
+        ):
             self.strip_headers = strip_headers
             self.lower_case = lower_case
             self.remove_punctuation = remove_punctuation
@@ -281,11 +309,11 @@ def _(BaseEstimator, Counter, TransformerMixin):
             self.vocabulary_size = vocabulary_size
 
         def fit(self, X, y=None):
-            total_count=Counter()
+            total_count = Counter()
             for word_count in X:
                 for word, count in word_count.items():
                     total_count[word] += min(count, 10)
-            most_common = total_count.most_common()[:self.vocabulary_size]
+            most_common = total_count.most_common()[: self.vocabulary_size]
             self.vocabulary_ = {word: index + 1 for index, (word, count) in enumerate(most_common)}
             return self
 
@@ -327,10 +355,12 @@ def _(vocab_transformer):
 def _(EmailToWordCounterTransformer, WordCounterToVectorTransformer, X_train):
     from sklearn.pipeline import Pipeline
 
-    preprocess_pipeline = Pipeline([
-        ("email_to_wordcount", EmailToWordCounterTransformer()),
-        ("wordcount_to_vector", WordCounterToVectorTransformer())
-    ])
+    preprocess_pipeline = Pipeline(
+        [
+            ("email_to_wordcount", EmailToWordCounterTransformer()),
+            ("wordcount_to_vector", WordCounterToVectorTransformer()),
+        ]
+    )
 
     X_train_transformed = preprocess_pipeline.fit_transform(X_train)
     return X_train_transformed, preprocess_pipeline

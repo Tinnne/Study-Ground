@@ -191,9 +191,7 @@ def _(X_blob, kmeans, plt):
         Z = Z.reshape(xx.shape)
 
         plt.contourf(Z, extent=(mins[0], maxs[0], mins[1], maxs[1]), cmap="Pastel2")
-        plt.contour(
-            Z, extent=(mins[0], maxs[0], mins[1], maxs[1]), linewidths=1, colors="k"
-        )
+        plt.contour(Z, extent=(mins[0], maxs[0], mins[1], maxs[1]), linewidths=1, colors="k")
         plot_data(X)
         if show_centroids:
             plot_centroids(clusterer.cluster_centers_)
@@ -306,9 +304,7 @@ def _(mo):
 def _(KMeans, X_blob, plt):
     # Inertia and k
 
-    kmeans_per_k = [
-        KMeans(n_clusters=k, random_state=43).fit(X_blob) for k in range(1, 10)
-    ]
+    kmeans_per_k = [KMeans(n_clusters=k, random_state=43).fit(X_blob) for k in range(1, 10)]
     _inertias = [model.inertia_ for model in kmeans_per_k]
 
     plt.figure(figsize=(8, 3.5))
@@ -319,7 +315,7 @@ def _(KMeans, X_blob, plt):
         "",
         xy=(3, _inertias[2]),
         xytext=(3.8, 30000),
-        arrowprops=dict(facecolor="black", shrink=0.1),
+        arrowprops={"facecolor": "black", "shrink": 0.1},
     )
     plt.text(4, 30000, "Elbow", horizontalalignment="center")
     plt.grid()
@@ -359,9 +355,7 @@ def _(X_blob, kmeans):
 def _(X_blob, kmeans_per_k, plt, silhouette_score):
     # Silhoutte Score and k
 
-    _silhouette_scores = [
-        silhouette_score(X_blob, model.labels_) for model in kmeans_per_k[1:]
-    ]
+    _silhouette_scores = [silhouette_score(X_blob, model.labels_) for model in kmeans_per_k[1:]]
 
     plt.figure(figsize=(8, 3))
     plt.plot(range(2, 10), _silhouette_scores, "bo-")
@@ -554,13 +548,60 @@ def _(X_representative_digits, k_digits, plt):
 @app.cell
 def _(np):
     # manualy labeled digits
-    y_representative_digits = np.array([
-        8, 0, 1, 3, 6, 7, 5, 4, 2, 8,
-        2, 3, 9, 5, 3, 9, 1, 7, 9, 1,
-        4, 6, 9, 7, 5, 2, 2, 1, 3, 3,
-        6, 0, 4, 9, 8, 1, 8, 4, 2, 4,
-        2, 3, 9, 7, 8, 9, 6, 5, 6, 4,
-    ])
+    y_representative_digits = np.array(
+        [
+            8,
+            0,
+            1,
+            3,
+            6,
+            7,
+            5,
+            4,
+            2,
+            8,
+            2,
+            3,
+            9,
+            5,
+            3,
+            9,
+            1,
+            7,
+            9,
+            1,
+            4,
+            6,
+            9,
+            7,
+            5,
+            2,
+            2,
+            1,
+            3,
+            3,
+            6,
+            0,
+            4,
+            9,
+            8,
+            1,
+            8,
+            4,
+            2,
+            4,
+            2,
+            3,
+            9,
+            7,
+            8,
+            9,
+            6,
+            5,
+            6,
+            4,
+        ]
+    )
     return (y_representative_digits,)
 
 
@@ -641,12 +682,12 @@ def _(
 
     X_cluster_dist = X_digits_dist[np.arange(len(Xtr_digits)), kmeans_digits.labels_]
     for _i in range(k_digits):
-        in_cluster = (kmeans_digits.labels_ == _i)
+        in_cluster = kmeans_digits.labels_ == _i
         cluster_dist = X_cluster_dist[in_cluster]
         cutoff_distance = np.percentile(cluster_dist, percentile_closest)
-        above_cutoff = (X_cluster_dist > cutoff_distance)
+        above_cutoff = X_cluster_dist > cutoff_distance
         X_cluster_dist[in_cluster & above_cutoff] = -1
-    partially_propagated = (X_cluster_dist != -1)
+    partially_propagated = X_cluster_dist != -1
     Xtr_partially_propagated = Xtr_digits[partially_propagated]
     ytr_partially_propagated = ytr_propagated[partially_propagated]
 

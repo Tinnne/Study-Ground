@@ -93,7 +93,7 @@ def _(LR, X, y):
     print("Intercept:", model.intercept_)
     print("Coefficient:", model.coef_)
     Puerto_Rico_GDP = [[34_442.8]]
-    print("Predicted life satisfaction in Puerto Rico:", model.predict(Puerto_Rico_GDP)) 
+    print("Predicted life satisfaction in Puerto Rico:", model.predict(Puerto_Rico_GDP))
     return (model,)
 
 
@@ -107,8 +107,16 @@ def _(mo):
 
 @app.cell
 def _(data, model, np, plt):
-    data.plot(kind='scatter', grid=True, x="GDP per capita (USD)", y="Life satisfaction", figsize=(10,6))
-    xline = np.linspace(data['GDP per capita (USD)'].min(), data['GDP per capita (USD)'].max(), 100).reshape(-1, 1)
+    data.plot(
+        kind="scatter",
+        grid=True,
+        x="GDP per capita (USD)",
+        y="Life satisfaction",
+        figsize=(10, 6),
+    )
+    xline = np.linspace(
+        data["GDP per capita (USD)"].min(), data["GDP per capita (USD)"].max(), 100
+    ).reshape(-1, 1)
     yline = model.predict(xline)
     plt.plot(xline, yline, color="red")
     plt.title("Life Satisfaction vs GDP per Capita (USD)")

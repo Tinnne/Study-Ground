@@ -22,7 +22,6 @@ def _(mo):
 
 @app.cell
 def _():
-    import numpy as np
     import pandas as pd
     import matplotlib.pyplot as plt
     from sklearn.neighbors import KNeighborsRegressor as KNNR
@@ -71,7 +70,13 @@ def _(mo):
 
 @app.cell
 def _(data, plt):
-    data.plot(kind='scatter', grid=True, x="GDP per capita (USD)", y="Life satisfaction", figsize=(10,6))
+    data.plot(
+        kind="scatter",
+        grid=True,
+        x="GDP per capita (USD)",
+        y="Life satisfaction",
+        figsize=(10, 6),
+    )
     plt.axis([23500, 60000, 5, 8])
     plt.title("Life Satisfaction vs GDP per Capita (USD)")
     plt.show()
@@ -92,7 +97,7 @@ def _(KNNR, X, y):
     model.fit(X, y)
     print("Number of neighbors:", model.n_neighbors)
     Puerto_Rico_GDP = [[34_442.8]]
-    print("Predicted life satisfaction in Puerto Rico:", model.predict(Puerto_Rico_GDP)) 
+    print("Predicted life satisfaction in Puerto Rico:", model.predict(Puerto_Rico_GDP))
     return Puerto_Rico_GDP, model
 
 
@@ -106,10 +111,24 @@ def _(mo):
 
 @app.cell
 def _(Puerto_Rico_GDP, data, model, plt):
-    ax = data.plot(kind='scatter', grid=True, x="GDP per capita (USD)", y="Life satisfaction", figsize=(10,6), label='All Countries')
+    ax = data.plot(
+        kind="scatter",
+        grid=True,
+        x="GDP per capita (USD)",
+        y="Life satisfaction",
+        figsize=(10, 6),
+        label="All Countries",
+    )
 
     Puerto_Rico_Pred = model.predict(Puerto_Rico_GDP)
-    ax.scatter(Puerto_Rico_GDP, Puerto_Rico_Pred, color='red', s=120, marker='X', label='Puerto Rico Prediction')
+    ax.scatter(
+        Puerto_Rico_GDP,
+        Puerto_Rico_Pred,
+        color="red",
+        s=120,
+        marker="X",
+        label="Puerto Rico Prediction",
+    )
 
     plt.title("Life Satisfaction vs GDP per Capita (USD)")
     plt.legend()

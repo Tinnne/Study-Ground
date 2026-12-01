@@ -328,9 +328,7 @@ def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
     # Difference of clf1 and clf2
 
     def plot_decision_boundary(clf, X, y, axes, cmap):
-        x1, x2 = np.meshgrid(
-            np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100)
-        )
+        x1, x2 = np.meshgrid(np.linspace(axes[0], axes[1], 100), np.linspace(axes[2], axes[3], 100))
         X_new = np.c_[x1.ravel(), x2.ravel()]
         y_pred = clf.predict(X_new).reshape(x1.shape)
 
@@ -352,14 +350,10 @@ def _(X_moons, np, plt, tree_clf1, tree_clf2, y_moons):
 
     _fig, _axes = plt.subplots(ncols=2, figsize=(10, 4), sharey=True)
     plt.sca(_axes[0])
-    plot_decision_boundary(
-        tree_clf1, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia"
-    )
+    plot_decision_boundary(tree_clf1, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
     plt.title("No restrictions")
     plt.sca(_axes[1])
-    plot_decision_boundary(
-        tree_clf2, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia"
-    )
+    plot_decision_boundary(tree_clf2, X_moons, y_moons, axes=[-1.5, 2.4, -1, 1.5], cmap="Wistia")
     plt.title(f"min_samples_leaf = {tree_clf2.min_samples_leaf}")
     plt.ylabel("")
 
@@ -444,7 +438,9 @@ def _(DecisionTreeRegressor, X_quad, y_quad):
 def _(X_quad, np, plt, tree_reg, tree_reg2, y_quad):
     # Decision Tree Regression Result
 
-    def plot_regression_predictions(tree_reg, X, y, axes=[-0.5, 0.5, -0.05, 0.25]):
+    def plot_regression_predictions(tree_reg, X, y, axes=None):
+        if axes is None:
+            axes = [-0.5, 0.5, -0.05, 0.25]
         x1 = np.linspace(axes[0], axes[1], 500).reshape(-1, 1)
         y_pred = tree_reg.predict(x1)
         plt.axis(axes)

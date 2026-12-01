@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -60,7 +60,7 @@ def _(np):
 
     m = 200  # number of instances
     X = 6 * rng.random((m, 1)) - 3
-    y = 0.5 * X ** 2 + 2* X + 3 + rng.standard_normal((m, 1))
+    y = 0.5 * X**2 + 2 * X + 3 + rng.standard_normal((m, 1))
     return X, m, y
 
 
@@ -137,7 +137,9 @@ def _(mo):
 def _(X, y):
     from sklearn.linear_model import Ridge
 
-    ridge_reg = Ridge(alpha=0.1, solver="cholesky") # using matix factorization technique by Andre-Louis Cholesky
+    ridge_reg = Ridge(
+        alpha=0.1, solver="cholesky"
+    )  # using matix factorization technique by Andre-Louis Cholesky
     ridge_reg.fit(X, y)
 
     print(ridge_reg.predict([[1.5]]))
@@ -158,7 +160,14 @@ def _(X, y):
 
     _m = 200
     # l2 indicates that ridge is being used as regularization
-    sgd_reg_l2 = SGDRegressor(penalty="l2", alpha=0.1 / _m, tol=None, max_iter=1000, eta0=0.01, random_state=42)
+    sgd_reg_l2 = SGDRegressor(
+        penalty="l2",
+        alpha=0.1 / _m,
+        tol=None,
+        max_iter=1000,
+        eta0=0.01,
+        random_state=42,
+    )
     sgd_reg_l2.fit(X, y.ravel())
 
     print(sgd_reg_l2.predict([[1.5]]))
@@ -323,12 +332,14 @@ def _(SGDRegressor, X, m, y):
     X_train, y_train = X[: m // 2], y[: m // 2, 0]
     X_valid, y_valid = X[m // 2 :], y[m // 2 :, 0]
 
-    preprocessing = make_pipeline(PolynomialFeatures(degree=90, include_bias=False), StandardScaler())
+    preprocessing = make_pipeline(
+        PolynomialFeatures(degree=90, include_bias=False), StandardScaler()
+    )
     X_train_prep = preprocessing.fit_transform(X_train)
     X_valid_prep = preprocessing.transform(X_valid)
 
     sgd_reg = SGDRegressor(penalty=None, eta0=0.002, random_state=42)
-    n_epochs= 500
+    n_epochs = 500
     best_valid_rmse = float("inf")
     train_errors, val_errors = [], []
 
@@ -352,11 +363,13 @@ def _(best_valid_rmse, n_epochs, np, plt, train_errors, val_errors):
 
     best_epoch = np.argmin(val_errors)
     plt.figure(figsize=(6, 4))
-    plt.annotate('Best model',
-                 xy=(best_epoch, best_valid_rmse),
-                 xytext=(best_epoch, best_valid_rmse + 0.5),
-                 ha="center",
-                 arrowprops=dict(facecolor='black', shrink=0.05))
+    plt.annotate(
+        "Best model",
+        xy=(best_epoch, best_valid_rmse),
+        xytext=(best_epoch, best_valid_rmse + 0.5),
+        ha="center",
+        arrowprops={"facecolor": "black", "shrink": 0.05},
+    )
     plt.plot([0, n_epochs], [best_valid_rmse, best_valid_rmse], "k:", linewidth=2)
     plt.plot(val_errors, "b-", linewidth=3, label="Validation set")
     plt.plot(best_epoch, best_valid_rmse, "bo")

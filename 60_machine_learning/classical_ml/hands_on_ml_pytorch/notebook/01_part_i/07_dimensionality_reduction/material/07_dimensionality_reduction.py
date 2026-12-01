@@ -415,8 +415,8 @@ def _(mo):
 def _():
     from sklearn.random_projection import johnson_lindenstrauss_min_dim
 
-    m_rnd_proj = 5000       # Instances
-    e_rnd_proj = 0.1        # square distance limit
+    m_rnd_proj = 5000  # Instances
+    e_rnd_proj = 0.1  # square distance limit
     johnson_lindenstrauss_min_dim(m_rnd_proj, eps=e_rnd_proj)
     return e_rnd_proj, johnson_lindenstrauss_min_dim, m_rnd_proj
 

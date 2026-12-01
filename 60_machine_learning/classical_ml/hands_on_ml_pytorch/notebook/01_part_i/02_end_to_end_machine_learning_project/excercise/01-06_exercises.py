@@ -26,10 +26,6 @@ def _():
     import numpy as np
     import pandas as pd
 
-    # Data Visualization
-    import seaborn as sns
-    import matplotlib.pyplot as plt
-
     # File Management
     import tarfile
     import urllib.request
@@ -53,7 +49,6 @@ def _():
     from sklearn.neighbors import KNeighborsRegressor
 
     ## Custom Function
-    from sklearn.utils.validation import check_array
     from sklearn.utils.validation import check_is_fitted
     from sklearn.utils.validation import validate_data
     from sklearn.utils.estimator_checks import check_estimator
@@ -82,10 +77,6 @@ def _():
 
     from sklearn.model_selection import GridSearchCV
     from sklearn.model_selection import RandomizedSearchCV
-
-    from sklearn.experimental import enable_halving_search_cv
-    from sklearn.model_selection import HalvingGridSearchCV
-    from sklearn.model_selection import HalvingRandomSearchCV
 
     ## Feature Selection
     from sklearn.feature_selection import SelectFromModel
@@ -160,12 +151,17 @@ def _(mo):
 
 @app.cell
 def _(housing_full, np, pd, train_test_split):
-    housing_full["income_cat"] = pd.cut(housing_full["median_income"],
-                                        bins=[0., 1.5, 3.0, 4.5, 6., np.inf],
-                                        labels=[1, 2, 3, 4, 5])
-    strat_train_set, strat_test_set = train_test_split(housing_full, test_size=0.2, 
-                                                       stratify=housing_full['income_cat'],
-                                                       random_state=42)
+    housing_full["income_cat"] = pd.cut(
+        housing_full["median_income"],
+        bins=[0.0, 1.5, 3.0, 4.5, 6.0, np.inf],
+        labels=[1, 2, 3, 4, 5],
+    )
+    strat_train_set, strat_test_set = train_test_split(
+        housing_full,
+        test_size=0.2,
+        stratify=housing_full["income_cat"],
+        random_state=42,
+    )
     return strat_test_set, strat_train_set
 
 
@@ -190,7 +186,7 @@ def _(mo):
 def _(BaseEstimator, KMeans, TransformerMixin, rbf_kernel):
     class ClusterSimilarity(BaseEstimator, TransformerMixin):
         def __init__(self, n_clusters=10, gamma=1.0, random_state=None):
-            self.n_clusters= n_clusters
+            self.n_clusters = n_clusters
             self.gamma = gamma
             self.random_state = random_state
 
@@ -198,10 +194,10 @@ def _(BaseEstimator, KMeans, TransformerMixin, rbf_kernel):
             self.kmeans_ = KMeans(self.n_clusters, random_state=self.random_state)
             self.kmeans_.fit(X, sample_weight=sample_weight)
             return self
-    
+
         def transform(self, X):
             return rbf_kernel(X, self.kmeans_.cluster_centers_, gamma=self.gamma)
-    
+
         def get_feature_names_out(self, names=None):
             return [f"Cluster {i} similarity" for i in range(self.n_clusters)]
 
@@ -221,7 +217,7 @@ def _(
     np,
 ):
     def column_ratio(X):
-        return X[:,[0]]/X[:,[1]]
+        return X[:, [0]] / X[:, [1]]
 
     def ratio_name(function_transformer, feature_names_in):
         return ["ratio"]
@@ -230,35 +226,44 @@ def _(
         return make_pipeline(
             SimpleImputer(strategy="median"),
             FunctionTransformer(column_ratio, feature_names_out=ratio_name),
-            StandardScaler()
+            StandardScaler(),
         )
 
     log_pipeline = make_pipeline(
         SimpleImputer(strategy="median"),
         FunctionTransformer(np.log, feature_names_out="one-to-one"),
-        StandardScaler()
+        StandardScaler(),
     )
 
     cluster_simil = ClusterSimilarity(n_clusters=10, gamma=1.0, random_state=42)
 
     cat_pipeline = make_pipeline(
-        SimpleImputer(strategy="most_frequent"),
-        OneHotEncoder(handle_unknown="ignore")
+        SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")
     )
 
-    num_pipeline = make_pipeline(
-        SimpleImputer(strategy="median"),
-        StandardScaler()
-    )
+    num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
 
-    preprocessing = ColumnTransformer([
-        ("bedroom_ratio", ratio_pipeline(), ["total_bedrooms", "total_rooms"]),
-        ("rooms_per_house", ratio_pipeline(), ["total_rooms", "households"]),
-        ("people_per_house", ratio_pipeline(), ["population", "households"]),
-        ("log", log_pipeline, ["total_bedrooms", "total_rooms", "population", "households", "median_income"]),
-        ("geo", cluster_simil, ["latitude", "longitude"]),
-        ("cat", cat_pipeline, make_column_selector(dtype_include=object))
-    ], remainder = num_pipeline)
+    preprocessing = ColumnTransformer(
+        [
+            ("bedroom_ratio", ratio_pipeline(), ["total_bedrooms", "total_rooms"]),
+            ("rooms_per_house", ratio_pipeline(), ["total_rooms", "households"]),
+            ("people_per_house", ratio_pipeline(), ["population", "households"]),
+            (
+                "log",
+                log_pipeline,
+                [
+                    "total_bedrooms",
+                    "total_rooms",
+                    "population",
+                    "households",
+                    "median_income",
+                ],
+            ),
+            ("geo", cluster_simil, ["latitude", "longitude"]),
+            ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
+        ],
+        remainder=num_pipeline,
+    )
     preprocessing
     return (preprocessing,)
 
@@ -282,10 +287,7 @@ def _(mo):
 
 @app.cell
 def _(Pipeline, SVR, preprocessing):
-    SVR_pipeline = Pipeline([
-        ("preprocessing", preprocessing), 
-        ("svr", SVR())
-    ])
+    SVR_pipeline = Pipeline([("preprocessing", preprocessing), ("svr", SVR())])
     SVR_pipeline
     return (SVR_pipeline,)
 
@@ -302,20 +304,23 @@ def _(mo):
 def _():
     param_grid = [
         {
-            'svr__kernel': ["linear"],
-            'svr__C': [10., 30., 100., 300., 1000., 3000., 10000., 30000.]
-        }, {
-            'svr__kernel': ["rbf"],
-            'svr__C': [10., 30., 100., 300., 1000., 3000., 10000., 30000.],
-            'svr__gamma': [0.5, 1, 2, 4]
-        }
+            "svr__kernel": ["linear"],
+            "svr__C": [10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0, 30000.0],
+        },
+        {
+            "svr__kernel": ["rbf"],
+            "svr__C": [10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0, 30000.0],
+            "svr__gamma": [0.5, 1, 2, 4],
+        },
     ]
     return (param_grid,)
 
 
 @app.cell
 def _(GridSearchCV, SVR_pipeline, housing, housing_labels, param_grid):
-    grid_search = GridSearchCV(SVR_pipeline, param_grid, cv=3, scoring="neg_root_mean_squared_error", verbose=2)
+    grid_search = GridSearchCV(
+        SVR_pipeline, param_grid, cv=3, scoring="neg_root_mean_squared_error", verbose=2
+    )
     # grid_search = HalvingGridSearchCV(SVR_pipeline, param_grid, cv=3, scoring="neg_root_mean_squared_error", verbose=2)
     grid_search.fit(housing.iloc[:5000], housing_labels[:5000])
     return (grid_search,)
@@ -352,10 +357,10 @@ def _(mo):
 @app.cell
 def _(expon, randint):
     param_distribs = {
-        'svr__kernel': ["linear", "rbf"],
+        "svr__kernel": ["linear", "rbf"],
         # 'preprocessing__geo__n_clusters': randint(low=1, high=20),
-        'svr__C': randint(low=20, high=200_000),
-        'svr__gamma': expon(scale=1.0)
+        "svr__C": randint(low=20, high=200_000),
+        "svr__gamma": expon(scale=1.0),
     }
     return (param_distribs,)
 
@@ -368,9 +373,15 @@ def _(
     housing_labels,
     param_distribs,
 ):
-    rand_search = RandomizedSearchCV(SVR_pipeline, param_distribs, n_iter = 50, cv= 3, 
-                                     scoring='neg_root_mean_squared_error', random_state=42,
-                                     verbose=2)
+    rand_search = RandomizedSearchCV(
+        SVR_pipeline,
+        param_distribs,
+        n_iter=50,
+        cv=3,
+        scoring="neg_root_mean_squared_error",
+        random_state=42,
+        verbose=2,
+    )
     rand_search.fit(housing.iloc[:5000], housing_labels.iloc[:5000])
     return (rand_search,)
 
@@ -404,11 +415,16 @@ def _(
     preprocessing,
     rand_search,
 ):
-    selector_SVR_pipeline = Pipeline([
-        ("preprocessing", preprocessing), 
-        ("selector", SelectFromModel(RandomForestRegressor(random_state=42), threshold=0.005)),
-        ("svr", SVR())
-    ])
+    selector_SVR_pipeline = Pipeline(
+        [
+            ("preprocessing", preprocessing),
+            (
+                "selector",
+                SelectFromModel(RandomForestRegressor(random_state=42), threshold=0.005),
+            ),
+            ("svr", SVR()),
+        ]
+    )
     best_params = rand_search.best_params_
     selector_SVR_pipeline.set_params(**best_params)
     selector_SVR_pipeline
@@ -450,19 +466,19 @@ def _(BaseEstimator, MetaEstimatorMixin, TransformerMixin, clone, pd):
         def __init__(self, regressor, target_features):
             self.regressor = regressor
             self.target_features = target_features
-    
+
         def fit(self, X, y=None):
             if hasattr(X, "columns"):
                 self.feature_names_in_ = list(X.columns)
                 X_df = X
             else:
                 X_df = pd.DataFrame(X)
-        
+
             self.input_features_ = [c for c in X_df.columns if c not in self.target_features]
             self.regressor_ = clone(self.regressor)
             self.regressor_.fit(X_df[self.input_features_], X_df[self.target_features])
             return self
-    
+
         def transform(self, X):
             columns = X.columns if hasattr(X, "columns") else None
             X_df = pd.DataFrame(X, columns=columns)
@@ -472,7 +488,7 @@ def _(BaseEstimator, MetaEstimatorMixin, TransformerMixin, clone, pd):
             extra_columns = [f"pred_{t}" for t in self.target_features]
             preds_df = pd.DataFrame(preds, columns=extra_columns, index=X_df.index)
             return pd.concat([X_df, preds_df], axis=1)
-    
+
         def get_feature_names_out(self, names=None):
             extra_columns = [f"pred_{t}" for t in self.target_features]
             return self.feature_names_in_ + extra_columns
@@ -489,9 +505,16 @@ def _(FeatureFromRegressor, KNeighborsRegressor):
 
 @app.cell
 def _(ColumnTransformer, clone, knn_transformer, preprocessing):
-    transformers = [(name, clone(transformer), columns) for name, transformer, columns in preprocessing.transformers]
+    transformers = [
+        (name, clone(transformer), columns)
+        for name, transformer, columns in preprocessing.transformers
+    ]
     geo_index = [name for name, _, _ in transformers].index("geo")
-    transformers[geo_index] = ("geo", knn_transformer, ["latitude", "longitude", "median_income"])
+    transformers[geo_index] = (
+        "geo",
+        knn_transformer,
+        ["latitude", "longitude", "median_income"],
+    )
     new_geo_preprocessing = ColumnTransformer(transformers)
     new_geo_preprocessing
     return (new_geo_preprocessing,)
@@ -499,19 +522,32 @@ def _(ColumnTransformer, clone, knn_transformer, preprocessing):
 
 @app.cell
 def _(Pipeline, SVR, new_geo_preprocessing, rand_search):
-    new_geo_pipeline = Pipeline([
-        ('preprocessing', new_geo_preprocessing),
-        ('svr', SVR(C=rand_search.best_params_["svr__C"],
+    new_geo_pipeline = Pipeline(
+        [
+            ("preprocessing", new_geo_preprocessing),
+            (
+                "svr",
+                SVR(
+                    C=rand_search.best_params_["svr__C"],
                     gamma=rand_search.best_params_["svr__gamma"],
-                    kernel=rand_search.best_params_["svr__kernel"])),
-    ])
+                    kernel=rand_search.best_params_["svr__kernel"],
+                ),
+            ),
+        ]
+    )
     new_geo_pipeline
     return (new_geo_pipeline,)
 
 
 @app.cell
 def _(cross_val_score, housing, housing_labels, new_geo_pipeline, pd):
-    new_pipe_rmses = -cross_val_score(new_geo_pipeline, housing.iloc[:5000], housing_labels.iloc[:5000], scoring="neg_root_mean_squared_error", cv=3)
+    new_pipe_rmses = -cross_val_score(
+        new_geo_pipeline,
+        housing.iloc[:5000],
+        housing_labels.iloc[:5000],
+        scoring="neg_root_mean_squared_error",
+        cv=3,
+    )
     pd.Series(new_pipe_rmses).describe()
     return
 
@@ -539,12 +575,18 @@ def _(
         "preprocessing__geo__regressor__n_neighbors": range(1, 30),
         "preprocessing__geo__regressor__weights": ["distance", "uniform"],
         "svr__C": loguniform(20, 200_000),
-        "svr__gamma": expon(scale=1.0)
+        "svr__gamma": expon(scale=1.0),
     }
 
-    new_geo_rnd_search = RandomizedSearchCV(new_geo_pipeline, param_distribs, n_iter = 50, cv= 3,
-                                     scoring='neg_root_mean_squared_error', random_state=42,
-                                     verbose=2)
+    new_geo_rnd_search = RandomizedSearchCV(
+        new_geo_pipeline,
+        param_distribs,
+        n_iter=50,
+        cv=3,
+        scoring="neg_root_mean_squared_error",
+        random_state=42,
+        verbose=2,
+    )
     new_geo_rnd_search.fit(housing.iloc[:5000], housing_labels.iloc[:5000])
     return new_geo_rnd_search, param_distribs
 
@@ -577,14 +619,14 @@ def _(BaseEstimator, TransformerMixin, check_is_fitted, np, validate_data):
     class StandardScalerClone(TransformerMixin, BaseEstimator):
         def __init__(self, with_mean=True):
             self.with_mean = with_mean
-    
+
         def fit(self, X, y=None):
             X = validate_data(self, X, ensure_2d=True, reset=False)
             self.n_features_in_ = X.shape[1]
             if self.with_mean:
                 self.mean_ = np.mean(X, axis=0)
             self.scale_ = np.std(X, axis=0, ddof=0)
-            self.scale_[self.scale_==0] = 1
+            self.scale_[self.scale_ == 0] = 1
             return self
 
         def transform(self, X):
@@ -593,15 +635,19 @@ def _(BaseEstimator, TransformerMixin, check_is_fitted, np, validate_data):
             if self.with_mean:
                 X = X - self.mean_
             return X / self.scale_
-    
+
         def inverse_transform(self, X):
             check_is_fitted(self)
             X = validate_data(self, X, ensure_2d=True, reset=False)
             return X * self.scale_ + self.mean_
-    
+
         def get_feature_names_out(self, input_features=None):
             if input_features is None:
-                return getattr(self, "feature_names_in_", [f"x{i}" for i in range(self.n_features_in_)])
+                return getattr(
+                    self,
+                    "feature_names_in_",
+                    [f"x{i}" for i in range(self.n_features_in_)],
+                )
             else:
                 if len(input_features) != self.n_features_in_:
                     raise ValueError("Invalid number of features")

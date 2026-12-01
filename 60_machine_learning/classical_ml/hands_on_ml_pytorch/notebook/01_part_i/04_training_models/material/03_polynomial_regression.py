@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -74,7 +74,7 @@ def _(np):
 
     m = 200  # number of instances
     X = 6 * rng.random((m, 1)) - 3
-    y = 0.5 * X ** 2 + 2* X + 3 + rng.standard_normal((m, 1))
+    y = 0.5 * X**2 + 2 * X + 3 + rng.standard_normal((m, 1))
     return X, y
 
 

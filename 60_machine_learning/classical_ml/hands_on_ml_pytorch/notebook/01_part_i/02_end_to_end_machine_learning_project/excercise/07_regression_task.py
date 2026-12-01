@@ -46,8 +46,6 @@ def _():
 
     # File Management
     import os
-    import tarfile
-    import urllib.request
     from pathlib import Path
     import kagglehub
 
@@ -61,21 +59,13 @@ def _():
     from sklearn.model_selection import train_test_split
 
     ## Cluster Similarity
-    from sklearn.cluster import KMeans
-    from sklearn.metrics.pairwise import rbf_kernel
-    from sklearn.neighbors import KNeighborsRegressor
 
     ## Custom Function
-    from sklearn.utils.validation import check_array
     from sklearn.utils.validation import check_is_fitted
-    from sklearn.utils.validation import validate_data
-    from sklearn.utils.estimator_checks import check_estimator
 
     ## Custom Transformer
-    from sklearn.base import clone
     from sklearn.base import BaseEstimator
     from sklearn.base import TransformerMixin
-    from sklearn.base import MetaEstimatorMixin
 
     ## Pipeline
     from sklearn.pipeline import Pipeline
@@ -85,28 +75,14 @@ def _():
 
     # Modeling
     ## Models
-    from sklearn.svm import SVR
     from xgboost import XGBRegressor
     from sklearn.ensemble import RandomForestRegressor
 
     ## Pipeline
     from sklearn.compose import TransformedTargetRegressor
 
-    ## Cross Validation
-    from sklearn.model_selection import cross_val_score
-
     ## Hyperparameter Tuning
-    from scipy.stats import randint, expon, loguniform
-
     from sklearn.model_selection import GridSearchCV
-    from sklearn.model_selection import RandomizedSearchCV
-
-    from sklearn.experimental import enable_halving_search_cv
-    from sklearn.model_selection import HalvingGridSearchCV
-    from sklearn.model_selection import HalvingRandomSearchCV
-
-    ## Feature Selection
-    from sklearn.feature_selection import SelectFromModel
 
     # Evaluation
     import shap
@@ -121,11 +97,15 @@ def _():
     # Config
     ## Pipeline
     from sklearn import set_config
+
     set_config(transform_output="pandas")
 
     ## Warnings
     import warnings
-    warnings.filterwarnings("ignore", category=UserWarning, module="sklearn.preprocessing._encoders")
+
+    warnings.filterwarnings(
+        "ignore", category=UserWarning, module="sklearn.preprocessing._encoders"
+    )
     return (
         BaseEstimator,
         ColumnTransformer,
@@ -213,22 +193,27 @@ def _(cars_full):
 
 @app.cell
 def _(cars_full, np, pd, train_test_split):
-    cars_full["selling_price_cat"] = pd.cut(cars_full["selling_price"],
-                                       bins=[0., 1_000_000, 2_000_000, 4_000_000, np.inf],
-                                       labels=[1, 2, 3, 4])
-    strat_train_set, strat_test_set = train_test_split(cars_full, test_size=0.2,
-                                                       stratify=cars_full['selling_price_cat'],
-                                                       random_state=42)
+    cars_full["selling_price_cat"] = pd.cut(
+        cars_full["selling_price"],
+        bins=[0.0, 1_000_000, 2_000_000, 4_000_000, np.inf],
+        labels=[1, 2, 3, 4],
+    )
+    strat_train_set, strat_test_set = train_test_split(
+        cars_full,
+        test_size=0.2,
+        stratify=cars_full["selling_price_cat"],
+        random_state=42,
+    )
     return strat_test_set, strat_train_set
 
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -239,15 +224,18 @@ def _(np, pd):
         temp_df = text.str.extract(r"(\d+\.?\d*)\D*(\d+\.?\d*)?\-?(\d+\.?\d*)?")
         temp_df.columns = ["torque", "rpm_low", "rpm_high"]
         for col in temp_df.columns:
-            temp_df[col] = pd.to_numeric(temp_df[col], errors='coerce')
+            temp_df[col] = pd.to_numeric(temp_df[col], errors="coerce")
         clean_torque = temp_df["torque"]
-        clean_torque = np.where(torque.str.contains("kg", case=False), clean_torque*9.8, clean_torque)
+        clean_torque = np.where(
+            torque.str.contains("kg", case=False), clean_torque * 9.8, clean_torque
+        )
         clean_torque = clean_torque.round(2)
-        final_rpm = np.where(temp_df["rpm_high"].isna(), temp_df["rpm_low"], (temp_df["rpm_low"]+temp_df["rpm_high"])/2)
-        return pd.DataFrame({
-            "a": clean_torque,
-            "b": final_rpm
-        })
+        final_rpm = np.where(
+            temp_df["rpm_high"].isna(),
+            temp_df["rpm_low"],
+            (temp_df["rpm_low"] + temp_df["rpm_high"]) / 2,
+        )
+        return pd.DataFrame({"a": clean_torque, "b": final_rpm})
 
     return (clean_torque_plot,)
 
@@ -258,13 +246,15 @@ def _(clean_torque_plot, np, strat_train_set):
 
     cars_plot["brand"] = cars_plot["name"].str.split().str[0]
 
-    cars_plot["age"] = 2020-cars_plot["year"]
+    cars_plot["age"] = 2020 - cars_plot["year"]
 
     cars_plot["mileage"] = cars_plot["mileage"].str.extract(r"(\d+\.?\d*)").astype(float)
     cars_plot["engine"] = cars_plot["engine"].str.extract(r"(\d+)").astype(float)
     cars_plot["max_power"] = cars_plot["max_power"].str.extract(r"(\d+\.?\d*)").astype(float)
 
-    cars_plot["km_per_year"] = cars_plot["km_driven"]/np.where(cars_plot["age"]==0, 1, cars_plot["age"])
+    cars_plot["km_per_year"] = cars_plot["km_driven"] / np.where(
+        cars_plot["age"] == 0, 1, cars_plot["age"]
+    )
 
     cars_plot[["torque", "rpm"]] = clean_torque_plot(cars_plot["torque"])
     cars_plot
@@ -283,15 +273,15 @@ def _(cars_plot, plt):
 def _(cars_plot, plt, sns):
     corr_matrix = cars_plot.corr(numeric_only=True)
     plt.figure(figsize=(12, 10))
-    sns.heatmap(corr_matrix, cmap="coolwarm", annot=True, linewidth=.5)
+    sns.heatmap(corr_matrix, cmap="coolwarm", annot=True, linewidth=0.5)
     plt.show()
     return
 
 
 @app.cell
 def _(cars_plot, plt, scatter_matrix):
-    attributes_num = cars_plot.select_dtypes(include='number').columns
-    scatter_matrix(cars_plot[attributes_num], figsize=(12,12))
+    attributes_num = cars_plot.select_dtypes(include="number").columns
+    scatter_matrix(cars_plot[attributes_num], figsize=(12, 12))
     plt.tight_layout()
     plt.show()
     return
@@ -300,9 +290,9 @@ def _(cars_plot, plt, scatter_matrix):
 @app.cell
 def _(cars_plot, math, plt):
     attributes_obj = cars_plot.select_dtypes(include=object)
-    attributes_obj = [c for c in attributes_obj if cars_plot[c].nunique()<30]
+    attributes_obj = [c for c in attributes_obj if cars_plot[c].nunique() < 30]
     num_cols = len(attributes_obj)
-    fig, axes = plt.subplots(math.ceil(num_cols/3), 3, figsize=(12, math.ceil(num_cols/3)*4))
+    _fig, axes = plt.subplots(math.ceil(num_cols / 3), 3, figsize=(12, math.ceil(num_cols / 3) * 4))
     axes = axes.flatten()
 
     for i, col in enumerate(attributes_obj):
@@ -348,14 +338,12 @@ def _(mo):
 @app.cell
 def _(FunctionTransformer, make_pipeline):
     def age(X):
-        return 2020-X
+        return 2020 - X
 
     def age_name(function_transformer, feature_names_in):
         return ["age"]
 
-    age_pipeline = make_pipeline(
-        FunctionTransformer(age, feature_names_out=age_name)
-    )
+    age_pipeline = make_pipeline(FunctionTransformer(age, feature_names_out=age_name))
     return (age_pipeline,)
 
 
@@ -405,10 +393,12 @@ def _(
         def get_feature_names_out(self, feature_names_in=None):
             return ["brand"]
 
-    brand_pipeline = Pipeline([
-        ("extract_brand", FunctionTransformer(brand, feature_names_out=brand_name)),
-        ("group_rare_brand", RareBrandGrouper(threshold=0.05))
-    ])
+    brand_pipeline = Pipeline(
+        [
+            ("extract_brand", FunctionTransformer(brand, feature_names_out=brand_name)),
+            ("group_rare_brand", RareBrandGrouper(threshold=0.05)),
+        ]
+    )
     return (brand_pipeline,)
 
 
@@ -450,14 +440,17 @@ def _(FunctionTransformer, make_pipeline, np, pd):
         temp_df = text.str.extract(r"(\d+\.?\d*)\D*(\d+\.?\d*)?\-?(\d+\.?\d*)?")
         temp_df.columns = ["torque", "rpm_low", "rpm_high"]
         for col in temp_df.columns:
-            temp_df[col] = pd.to_numeric(temp_df[col], errors='coerce')
+            temp_df[col] = pd.to_numeric(temp_df[col], errors="coerce")
         clean_torque = temp_df["torque"]
-        clean_torque = np.where(X.str.contains("kg", case=False), clean_torque*9.8, clean_torque).round(2)
-        final_rpm = np.where(temp_df["rpm_high"].isna(), temp_df["rpm_low"], (temp_df["rpm_low"]+temp_df["rpm_high"])/2)
-        result = pd.DataFrame({
-            "a": clean_torque,
-            "b": final_rpm
-        })
+        clean_torque = np.where(
+            X.str.contains("kg", case=False), clean_torque * 9.8, clean_torque
+        ).round(2)
+        final_rpm = np.where(
+            temp_df["rpm_high"].isna(),
+            temp_df["rpm_low"],
+            (temp_df["rpm_low"] + temp_df["rpm_high"]) / 2,
+        )
+        result = pd.DataFrame({"a": clean_torque, "b": final_rpm})
         return result.to_numpy()
 
     def clean_torque_name(function_transformer, feature_names_in):
@@ -482,9 +475,9 @@ def _(FunctionTransformer, make_pipeline):
     def km_per_year(X):
         km_driven = X.iloc[:, 0]
         year = X.iloc[:, 1]
-        calculated_age = 2020-year
+        calculated_age = 2020 - year
         calculated_age = calculated_age.fillna(1).replace(0, 1)
-        return km_driven/calculated_age
+        return km_driven / calculated_age
 
     def km_per_year_name(function_transformer, feature_names_in):
         return ["km_per_year"]
@@ -512,22 +505,24 @@ def _(
     km_per_year_pipeline,
     remove_units_pipeline,
 ):
-    feature_engineering = ColumnTransformer([
-        # Passthroughs & Drops
-        ("km_driven", "passthrough", ["km_driven"]),
-        ("drop_col", "drop", ["selling_price_cat"]),
-
-        # Simple Transformations
-        ("age", age_pipeline, ["year"]),
-        ("mileage", remove_units_pipeline, ["mileage"]),
-        ("engine", remove_units_pipeline, ["engine"]),
-        ("max_power", remove_units_pipeline, ["max_power"]),
-
-        # Multi-Column or Complex Pipelines
-        ("brand", brand_pipeline, ["name"]),
-        ("km_per_year", km_per_year_pipeline, ["km_driven", "year"]),
-        ("torque", clean_torque_pipeline, ["torque"]),
-    ], remainder="passthrough", verbose_feature_names_out=False)
+    feature_engineering = ColumnTransformer(
+        [
+            # Passthroughs & Drops
+            ("km_driven", "passthrough", ["km_driven"]),
+            ("drop_col", "drop", ["selling_price_cat"]),
+            # Simple Transformations
+            ("age", age_pipeline, ["year"]),
+            ("mileage", remove_units_pipeline, ["mileage"]),
+            ("engine", remove_units_pipeline, ["engine"]),
+            ("max_power", remove_units_pipeline, ["max_power"]),
+            # Multi-Column or Complex Pipelines
+            ("brand", brand_pipeline, ["name"]),
+            ("km_per_year", km_per_year_pipeline, ["km_driven", "year"]),
+            ("torque", clean_torque_pipeline, ["torque"]),
+        ],
+        remainder="passthrough",
+        verbose_feature_names_out=False,
+    )
     return (feature_engineering,)
 
 
@@ -551,18 +546,15 @@ def _(
     log_pipeline = make_pipeline(
         SimpleImputer(strategy="median"),
         FunctionTransformer(np.log1p, feature_names_out="one-to-one"),
-        StandardScaler()
+        StandardScaler(),
     )
 
     cat_pipeline = make_pipeline(
         SimpleImputer(strategy="most_frequent"),
-        OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False)
+        OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False),
     )
 
-    num_pipeline = make_pipeline(
-        SimpleImputer(strategy="median"),
-        StandardScaler()
-    )
+    num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
     return cat_pipeline, log_pipeline, num_pipeline
 
 
@@ -574,10 +566,14 @@ def _(
     make_column_selector,
     num_pipeline,
 ):
-    preprocessing = ColumnTransformer([
-        ("log", log_pipeline, ["age", "km_driven", "km_per_year", "torque", "rpm"]),
-        ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
-    ], remainder=num_pipeline, verbose_feature_names_out=False)
+    preprocessing = ColumnTransformer(
+        [
+            ("log", log_pipeline, ["age", "km_driven", "km_per_year", "torque", "rpm"]),
+            ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
+        ],
+        remainder=num_pipeline,
+        verbose_feature_names_out=False,
+    )
     return (preprocessing,)
 
 
@@ -616,16 +612,16 @@ def _(
     root_mean_squared_error,
 ):
     RF = RandomForestRegressor()
-    RF_pipeline = Pipeline([
-        ("feature_engineering", feature_engineering),
-        ("preprocessing", preprocessing),
-        ("rf", RF)
-    ])
+    RF_pipeline = Pipeline(
+        [
+            ("feature_engineering", feature_engineering),
+            ("preprocessing", preprocessing),
+            ("rf", RF),
+        ]
+    )
 
     RF_model = TransformedTargetRegressor(
-        regressor=RF_pipeline,
-        func=np.log1p,
-        inverse_func=np.expm1
+        regressor=RF_pipeline, func=np.log1p, inverse_func=np.expm1
     )
 
     RF_model.fit(cars, cars_labels)
@@ -672,17 +668,18 @@ def _(
     root_mean_squared_error,
 ):
     XGB = XGBRegressor()
-    XGB_pipeline = Pipeline([
-        ("feature_engineering", feature_engineering),
-        ("preprocessing", preprocessing),
-        ("xgb", XGB)
-    ])
+    XGB_pipeline = Pipeline(
+        [
+            ("feature_engineering", feature_engineering),
+            ("preprocessing", preprocessing),
+            ("xgb", XGB),
+        ]
+    )
 
     XGB_model = TransformedTargetRegressor(
         regressor=XGB_pipeline,
         func=np.log1p,
         inverse_func=np.expm1,
-
     )
     XGB_model.fit(cars, cars_labels)
     XGB_pred = XGB_model.predict(cars_test)
@@ -719,15 +716,25 @@ def _(mo):
 
 @app.cell
 def _():
-    RF_param_grid = [{
-        'regressor__feature_engineering__brand__group_rare_brand__threshold': [0.0, 0.02, 0.05, 0.1, 1]
-    }]
+    RF_param_grid = [
+        {
+            "regressor__feature_engineering__brand__group_rare_brand__threshold": [
+                0.0,
+                0.02,
+                0.05,
+                0.1,
+                1,
+            ]
+        }
+    ]
     return (RF_param_grid,)
 
 
 @app.cell
 def _(GridSearchCV, RF_model, RF_param_grid, cars, cars_labels, cars_test):
-    RF_grid_search = GridSearchCV(RF_model, RF_param_grid, cv=5, scoring='neg_root_mean_squared_error', verbose=1)
+    RF_grid_search = GridSearchCV(
+        RF_model, RF_param_grid, cv=5, scoring="neg_root_mean_squared_error", verbose=1
+    )
     RF_grid_search.fit(cars, cars_labels)
     RF_GS_pred = RF_grid_search.predict(cars_test)
     print(f"Best Parameters: {RF_grid_search.best_params_}")
@@ -761,7 +768,7 @@ def _(
     # --- PLOT 2: Residual Analysis ---
     _residuals = cars_labels_test - RF_GS_pred
     _axes[1].scatter(RF_GS_pred, _residuals, alpha=0.3)
-    _axes[1].axhline(0, color='red', linestyle='--')
+    _axes[1].axhline(0, color="red", linestyle="--")
     _axes[1].set_title("Residual Analysis")
     _axes[1].set_xlabel("Predicted Price")
     _axes[1].set_ylabel("Residual (Error)")
@@ -778,12 +785,23 @@ def _(
     RF_GS_mae = mean_absolute_error(cars_labels_test, RF_GS_pred)
     RF_GS_mse = mean_squared_error(cars_labels_test, RF_GS_pred)
     RF_GS_rmse = root_mean_squared_error(cars_labels_test, RF_GS_pred)
-    print(f"r2: {RF_GS_r2:,.4f}\nMAE: {RF_GS_mae:,.0f}\nMSE: {RF_GS_mse:,.0f}\nRMSE: {RF_GS_rmse:,.0f}")
+    print(
+        f"r2: {RF_GS_r2:,.4f}\nMAE: {RF_GS_mae:,.0f}\nMSE: {RF_GS_mse:,.0f}\nRMSE: {RF_GS_rmse:,.0f}"
+    )
 
     # Model Consistency
     _cv_results = pd.DataFrame(RF_grid_search.cv_results_)
     _best_index = RF_grid_search.best_index_
-    _fold_scores = _cv_results.loc[_best_index, ['split0_test_score', 'split1_test_score', 'split2_test_score', 'split3_test_score', 'split4_test_score']]
+    _fold_scores = _cv_results.loc[
+        _best_index,
+        [
+            "split0_test_score",
+            "split1_test_score",
+            "split2_test_score",
+            "split3_test_score",
+            "split4_test_score",
+        ],
+    ]
     print(f"Standard Deviation across folds:{_fold_scores.std():,.2f}")
     return
 
@@ -798,23 +816,37 @@ def _(mo):
 
 @app.cell
 def _():
-    XGB_param_grid = [{
-        # 'regressor__xgb__subsample': [0.8],
-        # 'regressor__xgb__colsample_bytree': [0.8],
-        # 'regressor__xgb__gamma': [0, 0.1],
-        # 'regressor__xgb__learning_rate': [0.01, 0.03, 0.1],
-        # 'regressor__xgb__max_depth': [4, 6, 8],
-        # 'regressor__xgb__min_child_weight': [1, 4, 16],
-        # 'regressor__xgb__n_estimators': [400, 1600],
-        'regressor__feature_engineering__brand__group_rare_brand__threshold': [0.0, 0.02, 0.05, 0.1, 1]
-    }]
+    XGB_param_grid = [
+        {
+            # 'regressor__xgb__subsample': [0.8],
+            # 'regressor__xgb__colsample_bytree': [0.8],
+            # 'regressor__xgb__gamma': [0, 0.1],
+            # 'regressor__xgb__learning_rate': [0.01, 0.03, 0.1],
+            # 'regressor__xgb__max_depth': [4, 6, 8],
+            # 'regressor__xgb__min_child_weight': [1, 4, 16],
+            # 'regressor__xgb__n_estimators': [400, 1600],
+            "regressor__feature_engineering__brand__group_rare_brand__threshold": [
+                0.0,
+                0.02,
+                0.05,
+                0.1,
+                1,
+            ]
+        }
+    ]
     return (XGB_param_grid,)
 
 
 @app.cell
 def _(GridSearchCV, XGB_model, XGB_param_grid, cars, cars_labels, cars_test):
     # Model Training
-    XGB_grid_search = GridSearchCV(XGB_model, XGB_param_grid, cv=5, scoring='neg_root_mean_squared_error', verbose=1)
+    XGB_grid_search = GridSearchCV(
+        XGB_model,
+        XGB_param_grid,
+        cv=5,
+        scoring="neg_root_mean_squared_error",
+        verbose=1,
+    )
     XGB_grid_search.fit(cars, cars_labels)
     XGB_GS_pred = XGB_grid_search.predict(cars_test)
     print(f"Best Parameters: {XGB_grid_search.best_params_}")
@@ -848,7 +880,7 @@ def _(
     # --- PLOT 2: Residual Analysis ---
     _residuals = cars_labels_test - XGB_GS_pred
     _axes[1].scatter(XGB_GS_pred, _residuals, alpha=0.3)
-    _axes[1].axhline(0, color='red', linestyle='--')
+    _axes[1].axhline(0, color="red", linestyle="--")
     _axes[1].set_title("Residual Analysis")
     _axes[1].set_xlabel("Predicted Price")
     _axes[1].set_ylabel("Residual (Error)")
@@ -865,12 +897,23 @@ def _(
     XGB_GS_mae = mean_absolute_error(cars_labels_test, XGB_GS_pred)
     XGB_GS_mse = mean_squared_error(cars_labels_test, XGB_GS_pred)
     XGB_GS_rmse = root_mean_squared_error(cars_labels_test, XGB_GS_pred)
-    print(f"r2: {XGB_GS_r2:,.4f}\nMAE: {XGB_GS_mae:,.0f}\nMSE: {XGB_GS_mse:,.0f}\nRMSE: {XGB_GS_rmse:,.0f}")
+    print(
+        f"r2: {XGB_GS_r2:,.4f}\nMAE: {XGB_GS_mae:,.0f}\nMSE: {XGB_GS_mse:,.0f}\nRMSE: {XGB_GS_rmse:,.0f}"
+    )
 
     # Model Consistency
     _cv_results = pd.DataFrame(XGB_grid_search.cv_results_)
     _best_index = XGB_grid_search.best_index_
-    _fold_scores = _cv_results.loc[_best_index, ['split0_test_score', 'split1_test_score', 'split2_test_score', 'split3_test_score', 'split4_test_score']]
+    _fold_scores = _cv_results.loc[
+        _best_index,
+        [
+            "split0_test_score",
+            "split1_test_score",
+            "split2_test_score",
+            "split3_test_score",
+            "split4_test_score",
+        ],
+    ]
     print(f"Standard Deviation across folds:{_fold_scores.std():,.2f}")
     return
 
@@ -888,7 +931,7 @@ def _(Pipeline, XGB_grid_search, cars_test, shap):
     _my_pipeline = XGB_grid_search.best_estimator_.regressor_
     _preprocessor_pipeline = Pipeline(_my_pipeline.steps[:-1])
     _X_test_transformed = _preprocessor_pipeline.transform(cars_test)
-    _XGB_model = _my_pipeline.named_steps['xgb']
+    _XGB_model = _my_pipeline.named_steps["xgb"]
 
     _explainer = shap.Explainer(_XGB_model, _X_test_transformed)
     _shap_values = _explainer(_X_test_transformed)
@@ -902,7 +945,7 @@ def _(Pipeline, RF_grid_search, cars_test, shap):
     _my_pipeline = RF_grid_search.best_estimator_.regressor_
     _preprocessor_pipeline = Pipeline(_my_pipeline.steps[:-1])
     _X_test_transformed = _preprocessor_pipeline.transform(cars_test)
-    _RF_model = _my_pipeline.named_steps['rf']
+    _RF_model = _my_pipeline.named_steps["rf"]
 
     _explainer = shap.Explainer(_RF_model, _X_test_transformed)
     _shap_values = _explainer(_X_test_transformed)
@@ -968,7 +1011,7 @@ def _(
     # --- PLOT 2: Residual Analysis ---
     residuals = cars_labels_test - imported_model_pred
     _axes[1].scatter(imported_model_pred, residuals, alpha=0.3)
-    _axes[1].axhline(0, color='red', linestyle='--')
+    _axes[1].axhline(0, color="red", linestyle="--")
     _axes[1].set_title("Residual Analysis")
     _axes[1].set_xlabel("Predicted Price")
     _axes[1].set_ylabel("Residual (Error)")
@@ -985,12 +1028,23 @@ def _(
     imported_model_mae = mean_absolute_error(cars_labels_test, imported_model_pred)
     imported_model_mse = mean_squared_error(cars_labels_test, imported_model_pred)
     imported_model_rmse = root_mean_squared_error(cars_labels_test, imported_model_pred)
-    print(f"r2: {imported_model_r2:,.4f}\nMAE: {imported_model_mae:,.0f}\nMSE: {imported_model_mse:,.0f}\nRMSE: {imported_model_rmse:,.0f}")
+    print(
+        f"r2: {imported_model_r2:,.4f}\nMAE: {imported_model_mae:,.0f}\nMSE: {imported_model_mse:,.0f}\nRMSE: {imported_model_rmse:,.0f}"
+    )
 
     # Model Consistency
     cv_results = pd.DataFrame(XGB_grid_search.cv_results_)
     best_index = XGB_grid_search.best_index_
-    fold_scores = cv_results.loc[best_index, ['split0_test_score', 'split1_test_score', 'split2_test_score', 'split3_test_score', 'split4_test_score']]
+    fold_scores = cv_results.loc[
+        best_index,
+        [
+            "split0_test_score",
+            "split1_test_score",
+            "split2_test_score",
+            "split3_test_score",
+            "split4_test_score",
+        ],
+    ]
     print(f"Standard Deviation across folds:{fold_scores.std():,.2f}")
     return
 

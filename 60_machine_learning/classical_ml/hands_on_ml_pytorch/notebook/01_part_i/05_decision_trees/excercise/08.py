@@ -95,7 +95,7 @@ def _(mo):
 
 @app.cell
 def _(DecisionTreeClassifier, SEED, ShuffleSplit, X_moons, np, y_moons):
-    y_pred=np.empty([10000])
+    y_pred = np.empty([10000])
 
     rs = ShuffleSplit(n_splits=1000, test_size=0.2, random_state=SEED)
     for _i, (_train_index, _test_index) in enumerate(rs.split(X_moons)):
@@ -146,10 +146,12 @@ def _(
     y_moons,
 ):
     # Split the data first to prevent data leakage
-    X_train, X_test, y_train, y_test = train_test_split(X_moons, y_moons, test_size=0.2, stratify=y_moons, random_state=SEED)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_moons, y_moons, test_size=0.2, stratify=y_moons, random_state=SEED
+    )
 
     # Initiate the pred and models
-    y_pred_forest=np.empty([rs.n_splits, y_test.shape[0]])
+    y_pred_forest = np.empty([rs.n_splits, y_test.shape[0]])
     model_forest = [DecisionTreeClassifier(max_depth=8, max_leaf_nodes=32, random_state=42)] * 1000
 
     # Fit and Predict the Models

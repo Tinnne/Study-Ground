@@ -56,11 +56,10 @@ def _():
     from sklearn.compose import ColumnTransformer
     from sklearn.compose import make_column_selector
 
-    from sklearn.model_selection import train_test_split
-
     from sklearn.model_selection import GridSearchCV
 
     from sklearn import set_config
+
     set_config(display="diagram")
     set_config(transform_output="pandas")
     return (
@@ -105,7 +104,10 @@ def _(Path, pd, tarfile, urllib):
             urllib.request.urlretrieve(url, tarball_path)
             with tarfile.open(tarball_path) as titanic_tarball:
                 titanic_tarball.extractall(path="datasets", filter="data")
-        return [pd.read_csv(Path("datasets/titanic") / filename) for filename in ("train.csv", "test.csv")]
+        return [
+            pd.read_csv(Path("datasets/titanic") / filename)
+            for filename in ("train.csv", "test.csv")
+        ]
 
     titanic_full = load_titanic_data()
     return (titanic_full,)
@@ -155,15 +157,15 @@ def _(plt, titanic):
 def _(plt, sns, titanic):
     corr_matrix = titanic.corr(numeric_only=True)
     plt.figure(figsize=(12, 10))
-    sns.heatmap(corr_matrix, cmap="coolwarm", annot=True, linewidth=.5)
+    sns.heatmap(corr_matrix, cmap="coolwarm", annot=True, linewidth=0.5)
     plt.show()
     return
 
 
 @app.cell
 def _(plt, scatter_matrix, titanic):
-    attributes = titanic.select_dtypes(include='number').columns
-    scatter_matrix(titanic[attributes], figsize=(12,12))
+    attributes = titanic.select_dtypes(include="number").columns
+    scatter_matrix(titanic[attributes], figsize=(12, 12))
     plt.tight_layout()
     plt.show()
     return
@@ -172,9 +174,9 @@ def _(plt, scatter_matrix, titanic):
 @app.cell
 def _(math, plt, titanic):
     attributes = titanic.select_dtypes(include=object)
-    attributes = [c for c in attributes if titanic[c].nunique()<30]
+    attributes = [c for c in attributes if titanic[c].nunique() < 30]
     num_cols = len(attributes)
-    fig, axes = plt.subplots(math.ceil(num_cols/3), 3, figsize=(12, math.ceil(num_cols/3)*4))
+    _fig, axes = plt.subplots(math.ceil(num_cols / 3), 3, figsize=(12, math.ceil(num_cols / 3) * 4))
     axes = axes.flatten()
 
     for i, col in enumerate(attributes):
@@ -199,13 +201,14 @@ def _(titanic):
 
     titanic["group_size"] = titanic.groupby("group_id")["group_id"].transform("count")
     titanic["group_survival_rate"] = titanic.groupby("group_id")["Survived"].transform("mean")
+
     def group_label(s):
         if s == 1:
-            return 'Alone'
+            return "Alone"
         elif s <= 4:
-            return 'Small'
+            return "Small"
         else:
-            return 'Large'
+            return "Large"
 
     titanic["group_cat"] = titanic["group_size"].apply(group_label)
     return
@@ -287,12 +290,28 @@ def _(ColumnTransformer, FunctionTransformer, pd):
         return ["ticket_code", "ticket_no"]
 
     # Step 1 Transformer
-    step1_fe = ColumnTransformer([
-        ("ticket", "passthrough", ["Ticket"]),
-        ("name_branch", FunctionTransformer(extract_titles, feature_names_out=get_title_names), ["Name"]),
-        ("cabin_branch", FunctionTransformer(extract_cabin, feature_names_out=get_cabin_names), ["Cabin"]),
-        ("ticket_branch", FunctionTransformer(extract_ticket, feature_names_out=get_ticket_names), ["Ticket"])
-    ], remainder="passthrough", verbose_feature_names_out=False)
+    step1_fe = ColumnTransformer(
+        [
+            ("ticket", "passthrough", ["Ticket"]),
+            (
+                "name_branch",
+                FunctionTransformer(extract_titles, feature_names_out=get_title_names),
+                ["Name"],
+            ),
+            (
+                "cabin_branch",
+                FunctionTransformer(extract_cabin, feature_names_out=get_cabin_names),
+                ["Cabin"],
+            ),
+            (
+                "ticket_branch",
+                FunctionTransformer(extract_ticket, feature_names_out=get_ticket_names),
+                ["Ticket"],
+            ),
+        ],
+        remainder="passthrough",
+        verbose_feature_names_out=False,
+    )
     return (step1_fe,)
 
 
@@ -324,9 +343,12 @@ def _(BaseEstimator, TransformerMixin):
             X["group_survival_rate"] = X["group_id"].map(self.group_size_).fillna(0.5)
 
             def group_label(s):
-                if s == 1: return 'Alone'
-                elif s <=4: return 'Small'
-                else: return 'Large'
+                if s == 1:
+                    return "Alone"
+                elif s <= 4:
+                    return "Small"
+                else:
+                    return "Large"
 
             X["group_cat"] = X["group_size"].apply(group_label)
             return X
@@ -336,11 +358,13 @@ def _(BaseEstimator, TransformerMixin):
 
 @app.cell
 def _(GroupStatsTransformer, Pipeline, step1_fe, step2_fe):
-    feature_engineering = Pipeline([
-        ("extraction", step1_fe),
-        ("group_id", step2_fe),
-        ("group_stats", GroupStatsTransformer())
-    ])
+    feature_engineering = Pipeline(
+        [
+            ("extraction", step1_fe),
+            ("group_id", step2_fe),
+            ("group_stats", GroupStatsTransformer()),
+        ]
+    )
     return (feature_engineering,)
 
 
@@ -364,18 +388,15 @@ def _(
     log_pipeline = make_pipeline(
         SimpleImputer(strategy="median"),
         FunctionTransformer(np.log1p, feature_names_out="one-to-one"),
-        StandardScaler()
+        StandardScaler(),
     )
 
     cat_pipeline = make_pipeline(
         SimpleImputer(strategy="most_frequent"),
-        OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False)
+        OneHotEncoder(handle_unknown="ignore", drop="first", sparse_output=False),
     )
 
-    num_pipeline = make_pipeline(
-        SimpleImputer(strategy="median"),
-        StandardScaler()
-    )
+    num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
     return cat_pipeline, log_pipeline, num_pipeline
 
 
@@ -388,29 +409,46 @@ def _(
     make_column_selector,
     num_pipeline,
 ):
-    step1_preprocessing = ColumnTransformer([
-        ("drop", "drop", ["Ticket", "surname", "ticket_no", "ticket_code", "PassengerId", "group_id"]),
-    ], remainder="passthrough", verbose_feature_names_out=False)
+    step1_preprocessing = ColumnTransformer(
+        [
+            (
+                "drop",
+                "drop",
+                [
+                    "Ticket",
+                    "surname",
+                    "ticket_no",
+                    "ticket_code",
+                    "PassengerId",
+                    "group_id",
+                ],
+            ),
+        ],
+        remainder="passthrough",
+        verbose_feature_names_out=False,
+    )
 
-    step2_preprocessing = ColumnTransformer([
-        ("log", log_pipeline, ["Fare"]),
-        ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
-        ("p_class", cat_pipeline, ["Pclass"]),
-    ], remainder=num_pipeline, verbose_feature_names_out=False)
+    step2_preprocessing = ColumnTransformer(
+        [
+            ("log", log_pipeline, ["Fare"]),
+            ("cat", cat_pipeline, make_column_selector(dtype_include=object)),
+            ("p_class", cat_pipeline, ["Pclass"]),
+        ],
+        remainder=num_pipeline,
+        verbose_feature_names_out=False,
+    )
 
-    preprocessing = Pipeline([
-        ("drop", step1_preprocessing),
-        ("encode_and_scale", step2_preprocessing)
-    ])
+    preprocessing = Pipeline(
+        [("drop", step1_preprocessing), ("encode_and_scale", step2_preprocessing)]
+    )
     return (preprocessing,)
 
 
 @app.cell
 def _(Pipeline, feature_engineering, preprocessing):
-    full_cleaning = Pipeline([
-        ("feature_engineering", feature_engineering),
-        ("preprocessing", preprocessing)
-    ])
+    full_cleaning = Pipeline(
+        [("feature_engineering", feature_engineering), ("preprocessing", preprocessing)]
+    )
     return (full_cleaning,)
 
 
@@ -431,17 +469,20 @@ def _(mo):
 @app.cell
 def _():
     from xgboost import XGBClassifier
+
     xgb = XGBClassifier(device="cuda")
     return (xgb,)
 
 
 @app.cell
 def _(Pipeline, feature_engineering, preprocessing, xgb):
-    xgb_pipeline = Pipeline([
-        ("feature_engineering", feature_engineering),
-        ("preprocessing", preprocessing),
-        ("model", xgb)
-    ])
+    xgb_pipeline = Pipeline(
+        [
+            ("feature_engineering", feature_engineering),
+            ("preprocessing", preprocessing),
+            ("model", xgb),
+        ]
+    )
     return (xgb_pipeline,)
 
 
@@ -456,9 +497,9 @@ def _(titanic, titanic_labels, titanic_test, xgb_pipeline):
 @app.cell
 def _(GridSearchCV, titanic, titanic_labels, xgb_pipeline):
     xgb_params = {
-        'model__n_estimators': [100, 200, 300],
-        'model__max_depth': [3, 4, 5],
-        'model__learning_rate': [0.01, 0.05, 0.1]
+        "model__n_estimators": [100, 200, 300],
+        "model__max_depth": [3, 4, 5],
+        "model__learning_rate": [0.01, 0.05, 0.1],
     }
     grid_xgb = GridSearchCV(xgb_pipeline, param_grid=xgb_params, cv=3, verbose=2)
     grid_xgb.fit(titanic, titanic_labels)
@@ -479,10 +520,7 @@ def _(grid_xgb, titanic_test):
 
 @app.cell
 def _(pd, result, titanic_test):
-    submission = pd.DataFrame({
-        "PassengerID": titanic_test["PassengerId"],
-        "Survived": result
-    })
+    submission = pd.DataFrame({"PassengerID": titanic_test["PassengerId"], "Survived": result})
     submission
     return (submission,)
 

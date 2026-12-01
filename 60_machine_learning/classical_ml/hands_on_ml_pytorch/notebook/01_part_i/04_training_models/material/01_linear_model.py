@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -139,9 +139,9 @@ def _(mo):
 @app.cell
 def _(np, plt):
     _rng = np.random.default_rng(seed=42)
-    _m = 1_000 # number of instances
-    X = 2*_rng.random((_m, 1)) # column vector
-    y = 4 + 3*X + _rng.standard_normal((_m, 1)) # column vector
+    _m = 1_000  # number of instances
+    X = 2 * _rng.random((_m, 1))  # column vector
+    y = 4 + 3 * X + _rng.standard_normal((_m, 1))  # column vector
     # since it is 4+3x the expected model parameter should be
     # bias = 4
     # theta_1 = 3

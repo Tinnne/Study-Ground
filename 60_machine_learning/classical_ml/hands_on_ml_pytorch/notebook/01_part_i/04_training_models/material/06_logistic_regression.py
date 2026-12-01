@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -159,6 +159,7 @@ def _(mo):
 @app.cell
 def _():
     from sklearn.datasets import load_iris
+
     iris = load_iris(as_frame=True)
     list(iris)
     return (iris,)
@@ -179,7 +180,7 @@ def _(iris):
 
     X = iris.data[["petal width (cm)"]].values
     _y = iris.target_names[iris.target] == "virginica"
-    X_train, X_test, y_train, y_test = train_test_split(X, _y, random_state=42)
+    X_train, _X_test, y_train, _y_test = train_test_split(X, _y, random_state=42)
 
     log_reg = LogisticRegression(random_state=42)
     log_reg.fit(X_train, y_train)
@@ -201,7 +202,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(X_train, log_reg, np, plt, y_train):
 
-    _X_new = np.linspace(0, 3, 1000).reshape(-1, 1) # reshape to get a column vector
+    _X_new = np.linspace(0, 3, 1000).reshape(-1, 1)  # reshape to get a column vector
     _y_proba = log_reg.predict_proba(_X_new)
     decision_boundary = _X_new[_y_proba[:, 1] >= 0.5][0, 0]
 
@@ -209,9 +210,33 @@ def _(X_train, log_reg, np, plt, y_train):
     plt.plot(_X_new, _y_proba[:, 0], "b--", linewidth=2, label="Not Iris virginica proba")
     plt.plot(_X_new, _y_proba[:, 1], "g-", linewidth=2, label="Iris virginica proba")
 
-    plt.plot([decision_boundary, decision_boundary], [0, 1], "k:", linewidth=2, label="Decision boundary")
-    plt.arrow(x=decision_boundary, y=0.08, dx=-0.3, dy=0, head_width=0.05, head_length=0.1, fc="b", ec="b")
-    plt.arrow(x=decision_boundary, y=0.92, dx=0.3, dy=0, head_width=0.05, head_length=0.1, fc="g", ec="g")
+    plt.plot(
+        [decision_boundary, decision_boundary],
+        [0, 1],
+        "k:",
+        linewidth=2,
+        label="Decision boundary",
+    )
+    plt.arrow(
+        x=decision_boundary,
+        y=0.08,
+        dx=-0.3,
+        dy=0,
+        head_width=0.05,
+        head_length=0.1,
+        fc="b",
+        ec="b",
+    )
+    plt.arrow(
+        x=decision_boundary,
+        y=0.92,
+        dx=0.3,
+        dy=0,
+        head_width=0.05,
+        head_length=0.1,
+        fc="g",
+        ec="g",
+    )
     plt.plot(X_train[y_train == 0], y_train[y_train == 0], "bs")
     plt.plot(X_train[y_train == 1], y_train[y_train == 1], "g^")
 
@@ -237,21 +262,26 @@ def _(mo):
 def _(LogisticRegression, iris, np, plt, train_test_split):
 
     _X = iris.data[["petal length (cm)", "petal width (cm)"]].values
-    _y = iris.target_names[iris.target] == 'virginica'
+    _y = iris.target_names[iris.target] == "virginica"
     _X_train, _X_test, _y_train, _y_test = train_test_split(_X, _y, random_state=42)
 
     _log_reg = LogisticRegression(C=2, random_state=42)
     _log_reg.fit(_X_train, _y_train)
 
     # for the contour plot
-    x0, x1 = np.meshgrid(np.linspace(2.9, 7, 500).reshape(-1, 1), np.linspace(0.8, 2.7, 200).reshape(-1, 1))
+    x0, x1 = np.meshgrid(
+        np.linspace(2.9, 7, 500).reshape(-1, 1),
+        np.linspace(0.8, 2.7, 200).reshape(-1, 1),
+    )
     _X_new = np.c_[x0.ravel(), x1.ravel()]  # one instance per point on the figure
     _y_proba = _log_reg.predict_proba(_X_new)
     _zz = _y_proba[:, 1].reshape(x0.shape)
 
     # for the decision boundary
     left_right = np.array([2.9, 7])
-    boundary = -((_log_reg.coef_[0, 0] * left_right + _log_reg.intercept_[0]) / _log_reg.coef_[0, 1])
+    boundary = -(
+        (_log_reg.coef_[0, 0] * left_right + _log_reg.intercept_[0]) / _log_reg.coef_[0, 1]
+    )
 
     plt.figure(figsize=(10, 4))
     plt.plot(_X_train[_y_train == 0, 0], _X_train[_y_train == 0, 1], "bs")
@@ -335,7 +365,9 @@ def _(LogisticRegression, iris, train_test_split):
     _y = iris["target"]
     _X_train, _X_test, _y_train, _y_test = train_test_split(_X, _y, random_state=42)
 
-    softmax_reg = LogisticRegression(C=30, random_state=42) # C is the alpha for logistic regression, the higher it is the less regularized the model is
+    softmax_reg = LogisticRegression(
+        C=30, random_state=42
+    )  # C is the alpha for logistic regression, the higher it is the less regularized the model is
     softmax_reg.fit(_X_train, _y_train)
     print(softmax_reg.predict([[5, 2]]))
     print(softmax_reg.predict_proba([[5, 2]]).round(4))
@@ -352,7 +384,9 @@ def _(iris, np, plt, softmax_reg):
     _X = iris.data[["petal length (cm)", "petal width (cm)"]].to_numpy()
     _y = iris["target"]
 
-    _x0, _x1 = np.meshgrid(np.linspace(0, 8, 500).reshape(-1, 1), np.linspace(0, 3.5, 200).reshape(-1, 1))
+    _x0, _x1 = np.meshgrid(
+        np.linspace(0, 8, 500).reshape(-1, 1), np.linspace(0, 3.5, 200).reshape(-1, 1)
+    )
     _X_new = np.c_[_x0.ravel(), _x1.ravel()]
 
     _y_proba = softmax_reg.predict_proba(_X_new)

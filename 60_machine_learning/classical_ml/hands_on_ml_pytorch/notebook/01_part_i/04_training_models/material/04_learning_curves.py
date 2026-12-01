@@ -38,11 +38,11 @@ def _(mo):
 
 @app.cell
 def _(plt):
-    plt.rc('font', size=14)
-    plt.rc('axes', labelsize=14, titlesize=14)
-    plt.rc('legend', fontsize=14)
-    plt.rc('xtick', labelsize=10)
-    plt.rc('ytick', labelsize=10)
+    plt.rc("font", size=14)
+    plt.rc("axes", labelsize=14, titlesize=14)
+    plt.rc("legend", fontsize=14)
+    plt.rc("xtick", labelsize=10)
+    plt.rc("ytick", labelsize=10)
     return
 
 
@@ -60,7 +60,7 @@ def _(np):
 
     m = 200  # number of instances
     X = 6 * rng.random((m, 1)) - 3
-    y = 0.5 * X ** 2 + 2* X + 3 + rng.standard_normal((m, 1))
+    y = 0.5 * X**2 + 2 * X + 3 + rng.standard_normal((m, 1))
     return X, y
 
 
@@ -98,7 +98,14 @@ def _(X, np, plt, y):
     from sklearn.linear_model import LinearRegression
     from sklearn.model_selection import learning_curve
 
-    _train_sizes, _train_scores, _valid_scores = learning_curve(LinearRegression(), X, y, train_sizes=np.linspace(0.01, 1.0, 40), cv=5, scoring="neg_root_mean_squared_error")
+    _train_sizes, _train_scores, _valid_scores = learning_curve(
+        LinearRegression(),
+        X,
+        y,
+        train_sizes=np.linspace(0.01, 1.0, 40),
+        cv=5,
+        scoring="neg_root_mean_squared_error",
+    )
     _train_errors = -_train_scores.mean(axis=1)
     _valid_errors = -_valid_scores.mean(axis=1)
 
@@ -139,11 +146,17 @@ def _(LinearRegression, X, learning_curve, np, plt, y):
     from sklearn.pipeline import make_pipeline
 
     polynomial_reg_10 = make_pipeline(
-        PolynomialFeatures(degree=10, include_bias=False),
-        LinearRegression()
+        PolynomialFeatures(degree=10, include_bias=False), LinearRegression()
     )
 
-    _train_sizes, _train_scores, _valid_scores = learning_curve(polynomial_reg_10, X, y, train_sizes=np.linspace(0.01, 1.0, 40), cv=5, scoring="neg_root_mean_squared_error")
+    _train_sizes, _train_scores, _valid_scores = learning_curve(
+        polynomial_reg_10,
+        X,
+        y,
+        train_sizes=np.linspace(0.01, 1.0, 40),
+        cv=5,
+        scoring="neg_root_mean_squared_error",
+    )
     _train_errors = -_train_scores.mean(axis=1)
     _valid_errors = -_valid_scores.mean(axis=1)
 
@@ -193,11 +206,17 @@ def _(
 ):
     # 2nd Degree Polynomial Regression (Optimal Fit)
     polynomial_reg_2 = make_pipeline(
-        PolynomialFeatures(degree=2, include_bias=False),
-        LinearRegression()
+        PolynomialFeatures(degree=2, include_bias=False), LinearRegression()
     )
 
-    _train_sizes, _train_scores, _valid_scores = learning_curve(polynomial_reg_2, X, y, train_sizes=np.linspace(0.01, 1.0, 40), cv=5, scoring="neg_root_mean_squared_error")
+    _train_sizes, _train_scores, _valid_scores = learning_curve(
+        polynomial_reg_2,
+        X,
+        y,
+        train_sizes=np.linspace(0.01, 1.0, 40),
+        cv=5,
+        scoring="neg_root_mean_squared_error",
+    )
     _train_errors = -_train_scores.mean(axis=1)
     _valid_errors = -_valid_scores.mean(axis=1)
 
