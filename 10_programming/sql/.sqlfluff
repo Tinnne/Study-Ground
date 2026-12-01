@@ -1,0 +1,20 @@
+[sqlfluff]
+dialect = mysql
+max_line_length = 110
+exclude_rules = AM04, AL04, RF02, RF04, RF05
+
+# Force SQL keywords (SELECT, FROM, WHERE, JOIN, AND) to UPPERCASE
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+# Force SQL data types (INT, VARCHAR, TIMESTAMP, BOOLEAN) to UPPERCASE
+[sqlfluff:rules:capitalisation.types]
+capitalisation_policy = upper
+
+# Force built-in SQL functions (COUNT, SUM, COALESCE, ROW_NUMBER) to UPPERCASE
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = upper
+
+# Keep table, column, and alias names in lowercase
+[sqlfluff:rules:capitalisation.identifiers]
+capitalisation_policy = lower

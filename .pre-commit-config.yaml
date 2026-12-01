@@ -1,4 +1,4 @@
-exclude: ^(.*/)?(reference|references|data)/
+exclude: ^(.*/)?(reference|data)/
 
 repos:
   # 1. Standard Git & File Hygiene
@@ -6,24 +6,31 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
-        args: ['--maxkb=10240']       # 10 MB limit for datasets
-      - id: end-of-file-fixer           # Ensures files end with a newline
-      - id: trailing-whitespace         # Trims unnecessary whitespace at the end of lines
-      - id: check-yaml                  # Validates YAML syntax (configs)
-      - id: check-toml                  # Validates TOML syntax (pyproject.toml)
-      - id: check-merge-conflict        # Blocks commits with unresolved conflict markers (e.g. <<<<<<<)
+        args: ["--maxkb=10240"] # 10 MB limit for datasets
       - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
 
-  # 2. Modern Python Formatting & Linting (Ruff)
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.1
-    hooks:
-      - id: ruff                       # Linter and import sorter
-        args: [--fix]                  # Automatically fixes issues like unused imports
-      - id: ruff-format                # Code formatter (makes your code look standardized)
-
-  # 3. Jupyter Notebook Cleanliness (Crucial for Data Scientists)
+  # 2. Strip Jupyter notebook outputs
   - repo: https://github.com/kynan/nbstripout
     rev: 0.9.1
     hooks:
-      - id: nbstripout                 # Clears notebook cell outputs before committing to Git
+      - id: nbstripout
+
+  # 3. Python linting & formatting (reads root ruff.toml)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # 4. SQL linting & formatting (reads root .sqlfluff)
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.5.0
+    hooks:
+      - id: sqlfluff-fix
+      - id: sqlfluff-lint
