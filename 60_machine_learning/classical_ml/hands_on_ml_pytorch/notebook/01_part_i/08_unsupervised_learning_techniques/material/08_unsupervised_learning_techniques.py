@@ -933,7 +933,80 @@ def _(gm):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    And here we can see see that `means_` and `covariance_` shows the mean and covariance of each cluster. To find those values, GMM start by initializing clusters randomly. Then it assigns instances to the cluster(expectation step), and then update the clusters(maximization step), a very similar process to k-means. However GMM uses soft cluster assignments, therefore it weights every instance by the probability of the instance belonging to that cluster.
+
+    > Since it goes through the same process as k-means, GMMs are also prone to converging into suboptimal solitions.
+    """)
+    return
+
+
+@app.cell
+def _(gm):
+    gm.converged_
+    return
+
+
+@app.cell
+def _(gm):
+    gm.n_iter_
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that the GMM converged and it took 4 iterations
+    """)
+    return
+
+
+@app.cell
+def _(X_blob_2, gm):
+    gm.predict_proba(X_blob_2).round(2)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Since we have already trained the model we can use `predict` or `predict_proba` to see the assigned cluster or probability for each cluster for every instance. Since GMM is a generative model, we can generate new instance from it.
+    """)
+    return
+
+
+@app.cell
+def _(gm):
+    X_blob_gen, y_blob_gen = gm.sample(6)
+    X_blob_gen
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Since GMM uses gaussian distributions, it will work really well with gaussian distributions. However real data is not always gaussian and low dimensional. There is also the challenge of finding the correct number of clusters. These factors will make it harder for GMM to converge to the optimal solution. We can help the algorithm by limiting the number of parameters it has to learn.
+    One that we can set is the `covariance_type` hyperparameter.
+
+    > The computational complexity of. GMM depends on the number of instances (m), number of dimensions (n), number of clusters (k) and the constraints on the covariance matrices.
+    >
+    > (`covariance_type` == spherical or diag) = $O(kmn)$\
+    > (`covariance_type` == tied or full) = $O(kmn^2 + kn^3)$
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ### Using Gaussian Mixtures for Anomaly Detection
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+
     """)
     return
 
