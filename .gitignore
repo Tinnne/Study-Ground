@@ -17,3 +17,7 @@
 **/.vscode/
 **/__marimo__/
 **/*.mmap
+
+# Mac files
+.DS_Store
+*.code-workspace
