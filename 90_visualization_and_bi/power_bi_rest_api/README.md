@@ -10,7 +10,12 @@
 
 ## Key takeaways
 
-- <Add your main takeaways>
+- RLS roles are data-driven, not hardcoded: in `src/users.csv` every **column name is an
+  RLS role** and the **values in that column are the users**. The UI has two dependent
+  dropdowns (RLS level → user), and the token generator validates membership before
+  minting a token for exactly that role.
+- Embed tokens are minted per dropdown selection with the user's RLS identity, so each
+  viewer only ever sees rows their roles allow.
 
 ## See also
 

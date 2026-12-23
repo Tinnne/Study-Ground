@@ -1,6 +1,7 @@
 import os
 
 import msal
+import pandas as pd
 import requests
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
@@ -21,8 +22,38 @@ CLIENT_ID = os.getenv("CLIENT_ID")
 CLIENT_SECRET = os.getenv("CLIENT_SECRET")
 TENANT_ID = os.getenv("TENANT_ID")
 
+# --- Row-Level Security ---
+# RLS roles are read from `users.csv`: each *column name* is an RLS role and
+# the *values* in that column are the users who belong to it.
+RLS_USERS_CSV = os.path.join(os.path.dirname(__file__), "users.csv")
 
-def get_powerbi_embed_config(rls_role, user_email):
+
+def load_rls_mapping(csv_path=RLS_USERS_CSV):
+    """Build a {user: {role, ...}} lookup from users.csv.
+
+    Column headers are the RLS role names and the cell values are the users.
+    A user may appear under several columns (roles) and then gets all of them.
+    """
+    if not os.path.exists(csv_path):
+        return {}
+
+    df = pd.read_csv(csv_path, dtype=str)
+    mapping = {}
+
+    for column in df.columns:
+        role = column.strip()
+        for raw_value in df[column].dropna():
+            user = str(raw_value).strip()
+            if user:
+                mapping.setdefault(user, set()).add(role)
+
+    return mapping
+
+
+RLS_MAPPING = load_rls_mapping()
+
+
+def get_powerbi_embed_config(rls_roles, user_email):
     """
     Generates a Power BI Embed URL and Embed Token with Dynamic RLS.
     """
@@ -67,7 +98,7 @@ def get_powerbi_embed_config(rls_role, user_email):
         "identities": [
             {
                 "username": user_email,
-                "roles": [rls_role],
+                "roles": rls_roles,
                 "datasets": [DATASET_ID],
             }
         ],
@@ -90,16 +121,27 @@ def get_powerbi_embed_config(rls_role, user_email):
 
 @app.route("/get-embed-config", methods=["POST"])
 def get_config():
-    data = request.json
-    user_email = data.get("email")
+    data = request.json or {}
+    user_email = (data.get("email") or "").strip()
+    rls_level = (data.get("rls_role") or "").strip()
 
     if not user_email:
         return jsonify({"error": "Email is required"}), 400
 
-    # Logic to look up their RLS role (you can expand this later)
-    rls_role = "Dynamic RLS"
+    if not rls_level:
+        return jsonify({"error": "Role is required"}), 400
 
-    config = get_powerbi_embed_config(rls_role, user_email)
+    # Validate against users.csv: the column name is the RLS role and the
+    # (non-empty) values in that column are the users who belong to it.
+    users_roles = RLS_MAPPING.get(user_email, set())
+
+    if not users_roles:
+        return jsonify({"error": f"User '{user_email}' not found in users.csv"}), 404
+
+    if rls_level not in users_roles:
+        return jsonify({"error": f"User '{user_email}' is not a member of role '{rls_level}'"}), 404
+
+    config = get_powerbi_embed_config([rls_level], user_email)
 
     # Return 500 if there's an error in the config generation
     if "error" in config:
