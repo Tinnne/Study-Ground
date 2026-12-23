@@ -999,14 +999,24 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Using Gaussian Mixtures for Anomaly Detection
+
+    To do anomaly detection with GMM, its is pretty easy since we can flag the instances that is located on a area with a low density, the treshold for the density can be defined based on the usecase. Known domain knowledge could also be helpfull, if the amount of fraudulent transactions is around 2%, setting a 2% threshold will be a good baseline. If there are to many false positive, we lower the baseline. To many false negatives we increase the baseline.
     """)
+    return
+
+
+@app.cell
+def _(X_blob_2, gm, np):
+    _densities = gm.score_samples(X_blob_2)
+    _density_threshold = np.percentile(_densities, 2)
+    GMM_anomalies = X_blob_2[_densities < _density_threshold]
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-
+    Another task is novelty detection, which assume that the model is trained on a clean dataset. Therefore all the instance within the training set is not an anomaly, and test instances that is different from the training set, will be detected.
     """)
     return
 
@@ -1015,6 +1025,44 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Selecting the Number of Clusters
+
+    Similar to a k-means algorithm, GMM requires a predetermined number of clusters. We cannot use silhoutte score here since it is not realible when the clusters are not spherical and have different sizes. Therefore for GMMs we use _theoretical information_.
+
+    $Equation$: Bayesian Information Criterion (BIC)
+
+    $BIC = \log{(m)}p-2\log{\widehat{L}} $
+
+    $Equation$: Akaike Information Criterion (AIC)
+
+    $AIC = 2p-2\log{\widehat{L}} $
+
+    Where:
+
+    - $m$ is the number of instances
+    - $p$ is the number of parameters learned by the model
+    - $\widehat{L}$ is the maximized value of the likelihood function of the model
+
+    Both penalize models that have more parameters (more clusters) and reward models that fit the data well. Both usuall end up on the same model, however BIC tends to pick the simpler model, which is good, but it may cause the model to not fit as well as AIC.
+    """)
+    return
+
+
+@app.cell
+def _(X_blob_2, gm):
+    gm.bic(X_blob_2)
+    return
+
+
+@app.cell
+def _(X_blob_2, gm):
+    gm.aic(X_blob_2)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The BIC and AIC value will change depending on the amount of clusters, for both the lower the value, the better the model is.
     """)
     return
 
@@ -1023,6 +1071,26 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Bayesian Gaussian Mixture Models
+
+    The `BayesianGaussianMixture` class solves the problem of searching the optimal number of clusters. It works by giving weights equal or close to zero to unnecessary clusters. With Bayesian GMM, the `n_components` should be filled with a value that we think is greater that the optimal number of clusters, and the algorithm will automatically eliminate the unnecessary clusters.
+    """)
+    return
+
+
+@app.cell
+def _(X_blob_2):
+    from sklearn.mixture import BayesianGaussianMixture
+
+    bgm = BayesianGaussianMixture(n_components=10, n_init=10, max_iter=500, random_state=42)
+    bgm.fit(X_blob_2)
+    bgm.weights_.round(2)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see that it zeroes the weight of 7 clusters, which means that the algorithm think that only three clusters are required to fit the data. One drawback about GMMs is that they do not work well on clusters with different shapes. Since a gaussian distribution is naturally a sphere, datasets that are not, like the moons dataset will not be clustered correctly by a GMM.
     """)
     return
 
@@ -1031,6 +1099,26 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ### Other Algorithms for Anomaly and Novelty Detection
+
+    #### Fast-MCD (Minimum Covariance Determinant)
+
+    Accessible through the `EllipticEnvelope` class, Fast-MCD assumes that the dataset is generated from a single gaussian distribution (not a mixture). THerefore while fitting it will also ignore the instances thate it think is not generated from the same gaussian distribution. This makes the algorithm useful for outlier detection and cleaning a dataset.
+
+    #### Isolation Forest
+
+    Isolation Forest algorith m works by building a random forest algorihtm that splits the data untuk all instances are isolated. Instances that are closer together will require a lot of split to be isolated, while instances that are isolated will only require a couple of splits to be isolated. Isolation forest flagged those isolated instances as an anomaly.
+
+    #### Local Outlier Factor (LOF)
+
+    This algorithm compares the density of instaces around a instance and a given instance. An anomaly will usually have lower density that its neighbors since is it more isolated.
+
+    #### One-Class SVM
+
+    SVMs usually work by creating a decision boundary that seperates two or more class. One-Class SVM works with the same concept, it also creates boundaries, it tries to make a boundary that best fit the training set. To do so, it uses a higher dimension to decide the boundary of the dataset. With the existing boundary, new instances that are outside of the instances are flagged as an anomaly. Since this algorithm assumes that the training set is clean of any anomalies, this is a novelty detection algorithm.
+
+    #### PCA and other dimensionality reduction techniques with `inverse_transform`
+
+    When instances are reconstruced after applying dimensionality reduction, it will have reconstruction errors. Instances that are not an anomaly will have a smaller reconstruction error, we use this information to seperate the anomalies with the normal instances.
     """)
     return
 
