@@ -1,10 +1,7 @@
 import marimo
 
-__generated_with = "0.24.0"
-app = marimo.App(
-    width="full",
-    css_file="/home/tinne/.config/marimo/github-dark-default.css",
-)
+__generated_with = "0.25.2"
+app = marimo.App()
 
 
 @app.cell(hide_code=True)
@@ -18,13 +15,6 @@ def _(mo):
     4. Visualize the clusters and see if each cluster have similar faces
     """)
     return
-
-
-@app.cell
-def _():
-    import marimo as mo
-
-    return (mo,)
 
 
 @app.cell
@@ -102,8 +92,8 @@ def _(mo):
 
 @app.cell
 def _():
-    from sklearn.metrics import silhouette_score
     from sklearn.cluster import KMeans
+    from sklearn.metrics import silhouette_score
 
     return KMeans, silhouette_score
 
@@ -111,7 +101,7 @@ def _():
 @app.cell
 def _(KMeans, SEED, Xtr, silhouette_score):
     inertia = 1
-    for _i in range(1, 21):
+    for _i in range(1, 50):
         _kmeans = KMeans(n_clusters=_i, n_init=10, max_iter=300, random_state=SEED)
         _kmeans.fit(Xtr)
         if _i == 1:
@@ -206,17 +196,17 @@ def _(mo):
 
 @app.cell
 def _():
-    from xgboost import XGBClassifier
     from scipy.stats import randint, uniform
     from sklearn.model_selection import RandomizedSearchCV
+    from xgboost import XGBClassifier
 
     return RandomizedSearchCV, XGBClassifier, randint, uniform
 
 
 @app.cell
 def _():
-    n_iter = 10
-    cv = 3
+    n_iter = 20
+    cv = 5
     return cv, n_iter
 
 
@@ -228,43 +218,43 @@ def _(
     Xtr,
     Xval,
     cv,
-    mo,
     n_iter,
     randint,
     uniform,
     ytr,
     yval,
 ):
-    with mo.persistent_cache(name="xgb_grid"):
-        xgb = XGBClassifier(
-            tree_method="hist",
-            device="cuda",
-            n_jobs=1,
-            eval_metric="mlogloss",
-            random_state=SEED,
-        )
+    xgb = XGBClassifier(
+        tree_method="hist",
+        device="gpu",
+        n_jobs=1,
+        eval_metric="mlogloss",
+        random_state=SEED,
+    )
 
-        _param_grid = {
-            "n_estimators": randint(100, 1000),
-            "max_depth": randint(3, 10),
-            "learning_rate": uniform(0.01, 0.2),
-            "subsample": uniform(0.6, 0.4),
-            "colsample_bytree": uniform(0.6, 0.4),
-        }
+    _param_grid = {
+        "n_estimators": randint(100, 1000),
+        "max_depth": randint(3, 10),
+        "learning_rate": uniform(0.01, 0.2),
+        "subsample": uniform(0.6, 0.4),
+        "colsample_bytree": uniform(0.6, 0.4),
+    }
 
-        xgb_grid = RandomizedSearchCV(
-            xgb,
-            _param_grid,
-            n_iter=n_iter,
-            cv=cv,
-            n_jobs=1,
-            verbose=3,
-            error_score="raise",
-            random_state=SEED,
-        )
-        xgb_grid.fit(Xtr, ytr)
+    xgb_grid = RandomizedSearchCV(
+        xgb,
+        _param_grid,
+        n_iter=n_iter,
+        cv=cv,
+        n_jobs=1,
+        verbose=3,
+        error_score="raise",
+        random_state=SEED,
+    )
+    xgb_grid.fit(Xtr, ytr)
     xgb_grid.score(Xval, yval)
     # 0.8625
+
+    # 0.7625
     return
 
 
@@ -327,6 +317,13 @@ def _():
 
 
 @app.cell
+def _():
+    import marimo as mo
+
+    return (mo,)
+
+
+@app.cell
 def _(
     KMeans,
     RandomizedSearchCV,
@@ -380,6 +377,8 @@ def _(
         xgb_red_grid.fit(Xtr, ytr)
     xgb_red_grid.score(Xval, yval)
     # 0.7875
+
+    # 0.8125
     return (xgb_red_grid,)
 
 
@@ -407,8 +406,8 @@ def _(mo):
 
 @app.cell
 def _():
-    from sklearn.preprocessing import FunctionTransformer
     from sklearn.pipeline import make_union
+    from sklearn.preprocessing import FunctionTransformer
 
     return FunctionTransformer, make_union
 
@@ -425,55 +424,55 @@ def _(
     cv,
     make_pipeline,
     make_union,
-    mo,
     n_iter,
     randint,
     uniform,
     ytr,
     yval,
 ):
-    with mo.persistent_cache(name="xgb_merge_grid"):
-        merge_feature = make_union(
-            FunctionTransformer(),  # replaces "passthrough"
-            KMeans(
-                n_init=10,
-                random_state=SEED,
-            ),
-        )
-
-        xgb_merge_pipe = make_pipeline(
-            merge_feature,
-            XGBClassifier(
-                tree_method="hist",
-                device="cuda",
-                eval_metric="mlogloss",
-                n_jobs=1,
-                random_state=SEED,
-            ),
-        )
-
-        _param_grid = {
-            "featureunion__kmeans__n_clusters": randint(1, 160),
-            "xgbclassifier__n_estimators": randint(100, 1000),
-            "xgbclassifier__max_depth": randint(3, 10),
-            "xgbclassifier__learning_rate": uniform(0.01, 0.2),
-            "xgbclassifier__subsample": uniform(0.6, 0.4),
-            "xgbclassifier__colsample_bytree": uniform(0.6, 0.4),
-        }
-
-        xgb_merge_grid = RandomizedSearchCV(
-            xgb_merge_pipe,
-            _param_grid,
-            n_iter=n_iter,
-            cv=cv,
-            n_jobs=1,
-            verbose=3,
-            error_score="raise",
+    merge_feature = make_union(
+        FunctionTransformer(),  # replaces "passthrough"
+        KMeans(
+            n_init=10,
             random_state=SEED,
-        )
-        xgb_merge_grid.fit(Xtr, ytr)
+        ),
+    )
+
+    xgb_merge_pipe = make_pipeline(
+        merge_feature,
+        XGBClassifier(
+            tree_method="hist",
+            device="cuda",
+            eval_metric="mlogloss",
+            n_jobs=1,
+            random_state=SEED,
+        ),
+    )
+
+    _param_grid = {
+        "featureunion__kmeans__n_clusters": randint(1, 160),
+        "xgbclassifier__n_estimators": randint(100, 1000),
+        "xgbclassifier__max_depth": randint(3, 10),
+        "xgbclassifier__learning_rate": uniform(0.01, 0.2),
+        "xgbclassifier__subsample": uniform(0.6, 0.4),
+        "xgbclassifier__colsample_bytree": uniform(0.6, 0.4),
+    }
+
+    xgb_merge_grid = RandomizedSearchCV(
+        xgb_merge_pipe,
+        _param_grid,
+        n_iter=n_iter,
+        cv=cv,
+        n_jobs=1,
+        verbose=3,
+        error_score="raise",
+        random_state=SEED,
+    )
+    xgb_merge_grid.fit(Xtr, ytr)
     xgb_merge_grid.score(Xval, yval)
     # 0.8375
+
+    # 0.75
     return
 
 
@@ -481,6 +480,282 @@ def _(
 def _(mo):
     mo.md(r"""
     Finally we append the kmeans clusters into the original training set. It reproduces a better performance than the one that is only using the kmeans cluster. However we can see that its performance is still behind the finetuned xgboost. There are actually serveral cases where I find this algorithm leading to a better performance (with cv=5, n_iter=20). Which means that the randomized grid search probably do not enough iteration to find the best parameter for this case.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # 12. GMM on Images
+
+    1. Train a GMM on the olivatti faces dataset. Use PCA to reduce the training time while preserving 99% of the variance.
+    2. Use the model to generate new faces using the `sample()` method, and visualize the results
+    3. Modify some images (rotate, flip, darken) and see if the model can detect the anomalies using `score_samples`
+    """)
+    return
+
+
+@app.cell
+def _():
+    from sklearn.decomposition import PCA
+    from sklearn.mixture import GaussianMixture
+    from sklearn.model_selection import GridSearchCV
+
+    return GaussianMixture, GridSearchCV, PCA
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Train a GMM model on the olivetti faces.
+    """)
+    return
+
+
+@app.cell
+def _():
+
+    return
+
+
+@app.cell
+def _(GaussianMixture, GridSearchCV, PCA, SEED, Xtr, make_pipeline):
+    gmm_pipe = make_pipeline(
+        PCA(random_state=SEED, n_components=0.99),
+        GaussianMixture(
+            n_init=10,
+            max_iter=500,
+            reg_covar=1e-4,
+            random_state=SEED,
+        ),
+    )
+
+    _param_grid = {
+        "gaussianmixture__n_components": range(1, 10),
+        "gaussianmixture__covariance_type": [
+            "full",
+            "tied",
+            "diag",
+        ],
+    }
+
+    gmm_grid = GridSearchCV(
+        gmm_pipe,
+        _param_grid,
+        n_jobs=-1,
+        verbose=3,
+    )
+    gmm_grid.fit(Xtr)
+
+    gmm_grid.best_params_
+    return (gmm_grid,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Use the model to generate new faces
+    """)
+    return
+
+
+@app.cell
+def _():
+    import numpy as np
+
+    return (np,)
+
+
+@app.cell
+def _(gmm_grid, np, plt):
+    best_gmm = gmm_grid.best_estimator_
+    best_gmm_pca = best_gmm.named_steps["pca"]
+    best_gmm_gmm = best_gmm.named_steps["gaussianmixture"]
+
+    gmm_gen, gmm_gen_cluster = best_gmm_gmm.sample(n_samples=10)
+    gmm_gen_inverse = np.clip(best_gmm_pca.inverse_transform(gmm_gen))
+
+    _fig, _axes = plt.subplots(2, 5, figsize=(10, 4))
+    for _ax, _img, _cluster in zip(_axes.flat, gmm_gen_inverse, gmm_gen_cluster):
+        _ax.imshow(_img.reshape(64, 64), cmap="gray")
+        _ax.set_title(f"Cluster {_cluster}")
+        _ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+    return (best_gmm,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now it has generated several images, we can see that it is not so good, its like a mix of multiple person's faces. This is because the dataset consist the photo of 40 peoples, while there are only 5 clusters.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Modify some images and see if the model is able to detect it
+
+    We will take a small sample and then add rotation, flip, and darken on the images
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    rng = np.random.default_rng(seed=42)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Rotate the images
+    """)
+    return
+
+
+@app.cell
+def _(Xtr, np, plt):
+    _imgs = Xtr.reshape(-1, 64, 64)
+
+    Xtr_rotate = np.concatenate(
+        [
+            np.rot90(_imgs, k=1, axes=(1, 2)),
+            np.rot90(_imgs, k=2, axes=(1, 2)),
+            np.rot90(_imgs, k=3, axes=(1, 2)),
+        ],
+        axis=0,
+    ).reshape(-1, 4096)
+
+    _fig, _axes = plt.subplots(1, 3, figsize=(9, 3))
+    for _ax, _img in zip(_axes.flat, Xtr_rotate[[0, 10, 20]]):
+        _ax.imshow(_img.reshape(64, 64), cmap="gray")
+        _ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+    return (Xtr_rotate,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Flip the images
+    """)
+    return
+
+
+@app.cell
+def _(Xtr, np, plt):
+    _imgs = Xtr.reshape(-1, 64, 64)
+
+    Xtr_flip = np.concatenate(
+        [
+            np.flip(_imgs, axis=1),  # Vertical flip (image axis 0)
+            np.flip(_imgs, axis=2),  # Horizontal flip (image axis 1)
+            np.flip(_imgs, axis=(1, 2)),  # Both axes flipped
+        ],
+        axis=0,
+    ).reshape(-1, 4096)
+
+    _fig, _axes = plt.subplots(1, 3, figsize=(9, 3))
+    for _ax, _img in zip(_axes.flat, Xtr_flip[[0, 10, 20]]):
+        _ax.imshow(_img.reshape(64, 64), cmap="gray")
+        _ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+    return (Xtr_flip,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Darken the images
+    """)
+    return
+
+
+@app.cell
+def _(Xtr, np, plt):
+    _imgs = Xtr.reshape(-1, 64, 64)
+
+    Xtr_darken = np.concatenate(
+        [
+            _imgs * 0.8,
+            _imgs * 0.6,
+            _imgs * 0.4,
+            _imgs * 0.2,
+        ],
+        axis=0,
+    ).reshape(-1, 4096)
+
+    _fig, _axes = plt.subplots(1, 4, figsize=(12, 3))
+    for _ax, _img in zip(_axes.flat, Xtr_darken[[0, 10, 20, 30]]):
+        _ax.imshow(_img.reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+        _ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+    return (Xtr_darken,)
+
+
+@app.cell
+def _(Xtr, Xtr_darken, Xtr_flip, Xtr_rotate, best_gmm):
+    print(f"Original Dataset: {-best_gmm.score_samples(Xtr).mean()}")
+    print(f"Rotated Dataset: {-best_gmm.score_samples(Xtr_rotate).mean()}")
+    print(f"Flipped Dataset: {-best_gmm.score_samples(Xtr_flip).mean()}")
+    print(f"Darken Dataset: {-best_gmm.score_samples(Xtr_darken).mean()}")
+    return
+
+
+@app.cell
+def _(Xtr, Xtr_darken, Xtr_flip, Xtr_rotate, best_gmm, np):
+    # Use negative log-likelihood so HIGHER = MORE ANOMALOUS (standard for sklearn metrics)
+    scores_orig = -best_gmm.score_samples(Xtr)
+    scores_rot = -best_gmm.score_samples(Xtr_rotate)
+    scores_flip = -best_gmm.score_samples(Xtr_flip)
+    scores_flip1 = -best_gmm.score_samples(Xtr_flip[0:240])
+    scores_flip2 = -best_gmm.score_samples(Xtr_flip[240:480])
+    scores_flip12 = -best_gmm.score_samples(Xtr_flip[480:])
+    scores_dark = -best_gmm.score_samples(Xtr_darken)
+    scores_dark80 = -best_gmm.score_samples(Xtr_darken[:240])
+    scores_dark60 = -best_gmm.score_samples(Xtr_darken[240:480])
+    scores_dark40 = -best_gmm.score_samples(Xtr_darken[480:720])
+    scores_dark20 = -best_gmm.score_samples(Xtr_darken[720:])
+
+    _low_cut, _high_cut = np.percentile(scores_orig, [2.5, 97.5])
+
+    _list = [
+        ("Original", scores_orig),
+        ("Rotated", scores_rot),
+        ("Flipped", scores_flip),
+        ("Flipped1", scores_flip1),
+        ("Flipped2", scores_flip2),
+        ("Flipped12", scores_flip12),
+        ("Darkened", scores_dark),
+        ("Darkened80", scores_dark80),
+        ("Darkened60", scores_dark60),
+        ("Darkened40", scores_dark40),
+        ("Darkened20", scores_dark20),
+    ]
+
+    for name, s in _list:
+        flagged = (s < _low_cut) | (s > _high_cut)
+        print(f"{name:15}: {flagged.mean():5.1%} flagged (avg score: {s.mean():6.2f})")
+        # print(f"{name:20s}: {(s > _threshold).mean():.1%} flagged")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Now we use a threshold to flag the modified dataset as anomalies. Its performance on each modifications is different. On the rotated dataset, it works really well, i'd assume since it contains an image that is pretty different. Now on flipped images, we can see that it works really well on images that are flipped vertically, however it does not on horizontal flipped images. Since human faces are roughly symmetrical, the horizontal flip does not produce an image that has a large difference from the original dataset, hence its bad performance. Finally on the darked image, it performs badly most of the time, flagging only 12% on average. We can see that its best performance is on the 60% brightness where it has the most density difference, while other brightness have a pretty similar density. It is an interesting fact that after the density increases on 100->80->60, it decreases from 60->40->20. Because GMM creates a center around each cluster with its mean, the brightness of 40% and 20% mirrors the posisition of 80% and 100% on the gaussian distribution which results in them having a pretty similar samples_score.
     """)
     return
 
