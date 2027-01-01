@@ -268,10 +268,10 @@ def _(mo):
 
 @app.cell
 def _(Xtr, Xval, kmeans):
-    Xtr_reduced = kmeans.transform(Xtr)
-    Xval_reduced = kmeans.transform(Xval)
-    print(Xtr.shape, Xtr_reduced.shape)
-    return Xtr_reduced, Xval_reduced
+    Xtr_reduced_kmeans = kmeans.transform(Xtr)
+    Xval_reduced_kmeans = kmeans.transform(Xval)
+    print(Xtr.shape, Xtr_reduced_kmeans.shape)
+    return Xtr_reduced_kmeans, Xval_reduced_kmeans
 
 
 @app.cell(hide_code=True)
@@ -283,12 +283,12 @@ def _(mo):
 
 
 @app.cell
-def _(SEED, XGBClassifier, Xtr_reduced, Xval_reduced, ytr, yval):
-    xgb_reduced = XGBClassifier(tree_method="hist", device="cuda", random_state=SEED)
-    xgb_reduced.fit(Xtr_reduced, ytr)
+def _(SEED, XGBClassifier, Xtr_reduced_kmeans, Xval_reduced_kmeans, ytr, yval):
+    xgb_reduced_kmeans = XGBClassifier(tree_method="hist", device="cuda", random_state=SEED)
+    xgb_reduced_kmeans.fit(Xtr_reduced_kmeans, ytr)
 
-    xgb_reduced.set_params(device="cpu")
-    xgb_reduced.score(Xval_reduced, yval)
+    xgb_reduced_kmeans.set_params(device="cpu")
+    xgb_reduced_kmeans.score(Xval_reduced_kmeans, yval)
     # 0.5
     return
 
@@ -514,12 +514,6 @@ def _(mo):
 
 
 @app.cell
-def _():
-
-    return
-
-
-@app.cell
 def _(GaussianMixture, GridSearchCV, PCA, SEED, Xtr, make_pipeline):
     gmm_pipe = make_pipeline(
         PCA(random_state=SEED, n_components=0.99),
@@ -533,11 +527,7 @@ def _(GaussianMixture, GridSearchCV, PCA, SEED, Xtr, make_pipeline):
 
     _param_grid = {
         "gaussianmixture__n_components": range(1, 10),
-        "gaussianmixture__covariance_type": [
-            "full",
-            "tied",
-            "diag",
-        ],
+        "gaussianmixture__covariance_type": ["full", "tied", "diag"],
     }
 
     gmm_grid = GridSearchCV(
@@ -745,10 +735,9 @@ def _(Xtr, Xtr_darken, Xtr_flip, Xtr_rotate, best_gmm, np):
         ("Darkened20", scores_dark20),
     ]
 
-    for name, s in _list:
-        flagged = (s < _low_cut) | (s > _high_cut)
-        print(f"{name:15}: {flagged.mean():5.1%} flagged (avg score: {s.mean():6.2f})")
-        # print(f"{name:20s}: {(s > _threshold).mean():.1%} flagged")
+    for _name, _s in _list:
+        _flagged = (_s < _low_cut) | (_s > _high_cut)
+        print(f"{_name:15}: {_flagged.mean():5.1%} flagged (avg score: {_s.mean():6.2f})")
     return
 
 
@@ -756,6 +745,195 @@ def _(Xtr, Xtr_darken, Xtr_flip, Xtr_rotate, best_gmm, np):
 def _(mo):
     mo.md(r"""
     Now we use a threshold to flag the modified dataset as anomalies. Its performance on each modifications is different. On the rotated dataset, it works really well, i'd assume since it contains an image that is pretty different. Now on flipped images, we can see that it works really well on images that are flipped vertically, however it does not on horizontal flipped images. Since human faces are roughly symmetrical, the horizontal flip does not produce an image that has a large difference from the original dataset, hence its bad performance. Finally on the darked image, it performs badly most of the time, flagging only 12% on average. We can see that its best performance is on the 60% brightness where it has the most density difference, while other brightness have a pretty similar density. It is an interesting fact that after the density increases on 100->80->60, it decreases from 60->40->20. Because GMM creates a center around each cluster with its mean, the brightness of 40% and 20% mirrors the posisition of 80% and 100% on the gaussian distribution which results in them having a pretty similar samples_score.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # 13. Anomaly Detection with PCA
+
+    1. Reduce the Olivetti faces with PCA (n_components=0.99)
+    2. Compute the reconstruction error for each image
+    3. Take the modified images and look at the reconstruction error
+    4. Compare the reconstructed image to the original image
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Reduce the dimensionality with PCA
+    """)
+    return
+
+
+@app.cell
+def _(PCA, SEED, Xtr):
+    pca = PCA(n_components=0.99, random_state=SEED)
+
+    Xtr_reduced_pca = pca.fit_transform(Xtr)
+    Xtr_reduced_pca
+    return (pca,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Compute the reconstruction error
+    """)
+    return
+
+
+@app.cell
+def _(np):
+    def reconstruct(model, data):
+        return model.inverse_transform(model.transform(data))
+
+    def reconstruction_error(model, data):
+        recons = reconstruct(model, data)
+        return np.mean((data - recons) ** 2, axis=1)
+
+    return reconstruct, reconstruction_error
+
+
+@app.cell
+def _(Xtr, pca, reconstruction_error):
+    reconstruction_error(pca, Xtr).mean()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Look the Reconstruction Error on the Modified Images
+    """)
+    return
+
+
+@app.cell
+def _(Xtr, Xtr_darken, Xtr_flip, Xtr_rotate, np, pca, reconstruction_error):
+    error_orig = reconstruction_error(pca, Xtr)
+    error_rot = reconstruction_error(pca, Xtr_rotate)
+    error_flip = reconstruction_error(pca, Xtr_flip)
+    error_flip1 = reconstruction_error(pca, Xtr_flip[0:240])
+    error_flip2 = reconstruction_error(pca, Xtr_flip[240:480])
+    error_flip12 = reconstruction_error(pca, Xtr_flip[480:])
+    error_dark = reconstruction_error(pca, Xtr_darken)
+    error_dark80 = reconstruction_error(pca, Xtr_darken[:240])
+    error_dark60 = reconstruction_error(pca, Xtr_darken[240:480])
+    error_dark40 = reconstruction_error(pca, Xtr_darken[480:720])
+    error_dark20 = reconstruction_error(pca, Xtr_darken[720:])
+
+    # Two-sided threshold (keeps middle 95% of Original images)
+    _low_cut, _high_cut = np.percentile(error_orig, [2.5, 97.5])
+
+    _list = [
+        ("Original", error_orig),
+        ("Rotated", error_rot),
+        ("Flipped", error_flip),
+        ("Flipped1", error_flip1),
+        ("Flipped2", error_flip2),
+        ("Flipped12", error_flip12),
+        ("Darkened", error_dark),
+        ("Darkened80", error_dark80),
+        ("Darkened60", error_dark60),
+        ("Darkened40", error_dark40),
+        ("Darkened20", error_dark20),
+    ]
+
+    for _name, _s in _list:
+        _flagged = (_s < _low_cut) | (_s > _high_cut)
+        print(f"{_name:15}: {_flagged.mean():5.1%} flagged (avg err: {_s.mean():.5f})")
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    We can see here that most of the modified dataset have a pretty high recostruction error compared to the original dataset, which can be used to do anomaly detection. We can see that is successfully flagged all of the anomalies on the rotated and flipped dataset. While on the darkened dataset, it does not perform well on 80% and 60% since it is pretty similar to the original dataset, and performs well on the 40% and 20% dataset, with no mirroring(which happened on gmm) issues.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Compare the Reconstructed Image
+    """)
+    return
+
+
+@app.cell
+def _(Xtr, np, plt):
+    _imgs = Xtr.reshape(-1, 64, 64)
+
+    Xtr_darken = np.concatenate(
+        [
+            _imgs * 0.8,
+            _imgs * 0.6,
+            _imgs * 0.4,
+            _imgs * 0.2,
+        ],
+        axis=0,
+    ).reshape(-1, 4096)
+
+    _fig, _axes = plt.subplots(1, 4, figsize=(12, 3))
+    for _ax, _img in zip(_axes.flat, Xtr_darken[[0, 10, 20, 30]]):
+        _ax.imshow(_img.reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+        _ax.axis("off")
+
+    plt.tight_layout()
+    plt.show()
+    return (Xtr_darken,)
+
+
+@app.cell
+def _(Xtr_darken, Xtr_flip, Xtr_rotate, pca, plt, reconstruct):
+    _fig, _axes = plt.subplots(4, 5, figsize=(10, 8))
+    _ax = _axes.flat
+
+    # Original Images (1st and 3rd rows)
+    _ax[0].imshow(Xtr_rotate[0].reshape(64, 64), cmap="gray")
+    _ax[1].imshow(Xtr_rotate[240].reshape(64, 64), cmap="gray")
+    _ax[2].imshow(Xtr_rotate[480].reshape(64, 64), cmap="gray")
+    _ax[3].imshow(Xtr_flip[0].reshape(64, 64), cmap="gray")
+    _ax[4].imshow(Xtr_flip[240].reshape(64, 64), cmap="gray")
+    _ax[10].imshow(Xtr_flip[480].reshape(64, 64), cmap="gray")
+    _ax[11].imshow(Xtr_darken[0].reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+    _ax[12].imshow(Xtr_darken[240].reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+    _ax[13].imshow(Xtr_darken[480].reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+    _ax[14].imshow(Xtr_darken[720].reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+
+    # Reconstructed Images (2nd and 4th rows)
+    _ax[5].imshow(reconstruct(pca, Xtr_rotate[0:1]).reshape(64, 64), cmap="gray")
+    _ax[6].imshow(reconstruct(pca, Xtr_rotate[240:241]).reshape(64, 64), cmap="gray")
+    _ax[7].imshow(reconstruct(pca, Xtr_rotate[480:481]).reshape(64, 64), cmap="gray")
+    _ax[8].imshow(reconstruct(pca, Xtr_flip[0:1]).reshape(64, 64), cmap="gray")
+    _ax[9].imshow(reconstruct(pca, Xtr_flip[240:241]).reshape(64, 64), cmap="gray")
+    _ax[15].imshow(reconstruct(pca, Xtr_flip[480:481]).reshape(64, 64), cmap="gray")
+    _ax[16].imshow(reconstruct(pca, Xtr_darken[0:1]).reshape(64, 64), cmap="gray", vmin=0, vmax=1)
+    _ax[17].imshow(
+        reconstruct(pca, Xtr_darken[240:241]).reshape(64, 64), cmap="gray", vmin=0, vmax=1
+    )
+    _ax[18].imshow(
+        reconstruct(pca, Xtr_darken[480:481]).reshape(64, 64), cmap="gray", vmin=0, vmax=1
+    )
+    _ax[19].imshow(
+        reconstruct(pca, Xtr_darken[720:721]).reshape(64, 64), cmap="gray", vmin=0, vmax=1
+    )
+
+    plt.tight_layout()
+    plt.show()
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    From the images above we can see the results of the reconstructed images. As the reconstruction error values shows, the images with a high error are not so recognizebale after the reconstruction is done. And we can see that for the 80% and 60% brightness images the recostruction is also pretty good. One interesting is that the vertically flipped images is also reconstructed pretty well, however the model still successfully tagged them as anomalies.
     """)
     return
 
