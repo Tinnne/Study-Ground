@@ -1123,5 +1123,19 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Additional Material
+
+    ### Likelihood Function
+
+    Probability and likelihood are often used interchangeably in everyday language, however in statistics they have a very different meaning. Probability is used to describe how plausible is an outcome (knowing the parameter values $\theta$), while likelihood describe how plausible a set of parameter values $\theta$, after outcome $\textbf{x}$
+
+    This introduces us to the PDF and likelihood function. PDF is a function of $x$ (with $\theta$ fixed), while likelihood function is a function of $\theta$ (with $x$ fixed). While PDF is a probability distribution, likelihood function is not.
+    """)
+    return
+
+
 if __name__ == "__main__":
     app.run()
