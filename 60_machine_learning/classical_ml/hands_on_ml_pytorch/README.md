@@ -1,7 +1,7 @@
 # Hands-On Machine Learning with Scikit-Learn and PyTorch
 
 - Source: Aurélien Géron — [ageron/handson-mlp](https://github.com/ageron/handson-mlp)
-- Status: in progress (ch. 6 of 19)
+- Status: in progress (ch. 8 of 19)
 
 ## Progress
 
@@ -11,8 +11,8 @@
 - [x] Ch 04: Training Models
 - [x] Ch 05: Decision Trees
 - [x] Ch 06: Ensemble Learning and Random Forests
-- [~] Ch 07: Dimensionality Reduction
-- [ ] Ch 08: Unsupervised Learning Techniques
+- [x] Ch 07: Dimensionality Reduction
+- [x] Ch 08: Unsupervised Learning Techniques
 - [ ] Ch 09: Introduction to Artificial Neural Networks
 - [ ] Ch 10: Building Neural Networks with PyTorch
 - [ ] Ch 11: Training Deep Neural Networks
